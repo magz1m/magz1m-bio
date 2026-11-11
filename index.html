@@ -1,0 +1,1117 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>magz1m — космическое био</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Orbitron:wght@400;600;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  * { 
+    margin: 0; padding: 0; box-sizing: border-box; 
+    user-select: none; -webkit-user-select: none;
+    scrollbar-width: thin; scrollbar-color: #6ea8ff #05060f;
+  }
+  :focus-visible { outline: 2px solid var(--accent-3); outline-offset: 4px; border-radius: 4px; }
+
+  :root {
+    --bg: #05060f;
+    --bg-2: #0a0d1f;
+    --accent: #6ea8ff;
+    --accent-2: #b56bff;
+    --accent-3: #4de2c5;
+    --text: #e8ecff;
+    --muted: #8a93b8;
+    --glass-bg: rgba(20, 26, 54, 0.35);
+    --glass-border: rgba(255, 255, 255, 0.1);
+    --glass-blur: blur(24px);
+    --smooth: cubic-bezier(0.22, 1, 0.36, 1);
+    --glitch-text: 'МАГЗИМ';
+  }
+
+  ::-webkit-scrollbar { width: 10px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { 
+    background: linear-gradient(to bottom, var(--accent), var(--accent-2)); 
+    border-radius: 5px; 
+    border: 2px solid var(--bg);
+    box-shadow: 0 0 10px var(--accent); 
+  }
+
+  html, body {
+    min-height: 100vh;
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+    overflow-x: hidden;
+    scroll-behavior: smooth;
+    cursor: none !important; 
+  }
+
+  /* ===== КРАСИВЫЙ КОСМОС ===== */
+  .bg-gradient {
+    position: fixed; inset: 0; z-index: -2;
+    background: radial-gradient(ellipse at top, #10152e 0%, #05060f 45%, #02030a 100%);
+    transition: background 0.5s ease;
+  }
+
+  .parallax-bg {
+    position: fixed; inset: 0; z-index: -1; pointer-events: none;
+    transition: transform 0.1s ease-out;
+  }
+
+  .nebula {
+    position: absolute; border-radius: 50%; filter: blur(100px); opacity: 0.3;
+    animation: drift 20s infinite alternate ease-in-out;
+  }
+  .nebula.n1 { width: 600px; height: 600px; background: #3d5bff; top: -200px; left: -200px; }
+  .nebula.n2 { width: 500px; height: 500px; background: #a742ff; bottom: -150px; right: -100px; animation-delay: -10s; }
+  @keyframes drift {
+    0% { transform: translate(0, 0) scale(1); }
+    100% { transform: translate(50px, -30px) scale(1.1); }
+  }
+
+  .synthwave-sun {
+    position: fixed; bottom: -15vh; left: 50%; transform: translateX(-50%);
+    width: 600px; height: 600px; border-radius: 50%;
+    background: linear-gradient(to bottom, #ff2d55, #b56bff);
+    z-index: -1; pointer-events: none; opacity: 0.1;
+    -webkit-mask-image: repeating-linear-gradient(to bottom, black 0, black 20px, transparent 20px, transparent 30px);
+    mask-image: repeating-linear-gradient(to bottom, black 0, black 20px, transparent 20px, transparent 30px);
+  }
+
+  #stars { position: fixed; inset: 0; z-index: -1; pointer-events: none; }
+
+  .noise {
+    position: fixed; inset: 0; z-index: 0; pointer-events: none; opacity: 0.03;
+    background-image: url('data:image/svg+xml,%3Csvg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"%3E%3Cfilter id="noiseFilter"%3E%3CfeTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" stitchTiles="stitch"/%3E%3C/filter%3E%3Crect width="100%25" height="100%25" filter="url(%23noiseFilter)"/%3E%3C/svg%3E');
+  }
+
+  /* ===== CLICK WAVES ===== */
+  .click-wave {
+    position: fixed;
+    border: 2px solid var(--accent-3);
+    border-radius: 50%;
+    pointer-events: none;
+    transform: translate(-50%, -50%);
+    animation: waveAnim 0.8s ease-out forwards;
+    z-index: 9998;
+  }
+  @keyframes waveAnim {
+    0% { width: 0px; height: 0px; opacity: 1; }
+    100% { width: 150px; height: 150px; opacity: 0; }
+  }
+
+  /* ===== CUSTOM CURSOR ===== */
+  .cursor-dot {
+    position: fixed; top: 0; left: 0; width: 20px; height: 20px;
+    pointer-events: none; z-index: 10000;
+    transform: translate(-50%, -50%);
+    transition: width 0.2s, height 0.2s;
+  }
+  .cursor-dot::before, .cursor-dot::after {
+    content: ''; position: absolute; background: var(--accent-3); border-radius: 50%;
+  }
+  .cursor-dot::before { top: 50%; left: 0; width: 100%; height: 2px; transform: translateY(-50%); }
+  .cursor-dot::after { top: 0; left: 50%; width: 2px; height: 100%; transform: translateX(-50%); }
+  .cursor-dot .center-dot {
+    position: absolute; top: 50%; left: 50%; width: 6px; height: 6px;
+    background: #fff; border-radius: 50%; transform: translate(-50%, -50%);
+    box-shadow: 0 0 10px var(--accent);
+    transition: transform 0.2s;
+  }
+  .cursor-dot.hovering { width: 30px; height: 30px; }
+  .cursor-dot.hovering .center-dot { background: var(--accent-2); box-shadow: 0 0 15px var(--accent-2); }
+
+  .cursor-glow {
+    position: fixed; top: 0; left: 0; width: 300px; height: 300px;
+    background: radial-gradient(circle, rgba(110,168,255,0.08) 0%, transparent 70%);
+    border-radius: 50%; pointer-events: none; z-index: 9999;
+    transform: translate(-50%, -50%); transition: transform 0.1s ease-out;
+  }
+  a, button, .av, .card, .chip, .social, .terminal, .term-input, .term-body, .thanks-item { cursor: none !important; }
+
+  /* ===== SCROLL PROGRESS ===== */
+  #scroll-progress {
+    position: fixed; top: 0; left: 0; height: 3px; width: 0%;
+    background: linear-gradient(90deg, var(--accent), var(--accent-2), var(--accent-3));
+    z-index: 10001; box-shadow: 0 0 10px var(--accent);
+  }
+
+  /* ===== WIDGETS ===== */
+  .floating-controls {
+    position: fixed; bottom: 30px; right: 30px; z-index: 100;
+    display: flex; flex-direction: column; gap: 15px; align-items: center;
+  }
+  .floating-btn {
+    background: rgba(10,13,31,0.8); border: 1px solid var(--accent);
+    color: var(--accent); padding: 10px 15px; border-radius: 8px;
+    font-weight: 700; font-family: 'Orbitron', sans-serif; backdrop-filter: blur(10px);
+    transition: all 0.3s; display: grid; place-items: center;
+  }
+  .floating-btn:hover { background: var(--accent); color: #000; box-shadow: 0 0 20px var(--accent); }
+  .floating-btn.lang { 
+    width: 44px; height: 44px; padding: 0; 
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.95rem; line-height: 1;
+  }
+  
+  .floating-btn.music { width: 44px; height: 44px; padding: 0; position: relative; display: flex; align-items: center; justify-content: center; }
+  .floating-btn.music svg { width: 20px; height: 20px; fill: currentColor; }
+  
+  .equalizer {
+    position: absolute; bottom: 6px; display: flex; gap: 2px; height: 8px; align-items: flex-end; opacity: 0; transition: opacity 0.3s;
+  }
+  .equalizer span { width: 3px; background: currentColor; border-radius: 1px; animation: bounce 1s infinite alternate; }
+  .equalizer span:nth-child(1) { height: 100%; animation-delay: 0s; }
+  .equalizer span:nth-child(2) { height: 60%; animation-delay: 0.2s; }
+  .equalizer span:nth-child(3) { height: 80%; animation-delay: 0.4s; }
+  
+  .music.playing .equalizer { opacity: 1; }
+  .music.playing .music-icon-play { display: none; }
+  .music:not(.playing) .music-icon-pause { display: none; }
+  .music:not(.playing) .equalizer { display: none; }
+
+  @keyframes bounce { 0% { transform: scaleY(0.3); } 100% { transform: scaleY(1); } }
+
+  .timezone-widget {
+    position: fixed; top: 20px; right: 20px; z-index: 100;
+    background: rgba(10,13,31,0.8); border: 1px solid var(--accent);
+    border-radius: 8px; padding: 8px 12px; text-align: center;
+    backdrop-filter: blur(10px); box-shadow: 0 0 15px rgba(110,168,255,0.2);
+  }
+  .tz-label { font-size: 0.7rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.1em; }
+  .tz-time { font-family: 'JetBrains Mono', monospace; font-size: 1.2rem; font-weight: 700; color: var(--accent-3); }
+
+  /* ===== LAYOUT ===== */
+  .wrap { position: relative; z-index: 2; max-width: 1000px; margin: 0 auto; padding: 60px 22px 100px; }
+
+  /* ===== HERO ===== */
+  .hero { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 40px 0 20px; }
+  .avatars-container { position: relative; margin-bottom: 30px; }
+  
+  .orbit-ring { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); border-radius: 50%; border: 1px dashed rgba(110,168,255,0.3); pointer-events: none; z-index: -1; }
+  .orbit-ring.r1 { width: 260px; height: 260px; animation: spin 30s linear infinite; }
+  .orbit-ring.r2 { width: 340px; height: 340px; border: 1px solid rgba(181,107,255,0.1); animation: spin 45s linear infinite reverse; }
+  @keyframes spin { 100% { transform: translate(-50%, -50%) rotate(360deg); } }
+
+  .avatars { display: flex; align-items: center; justify-content: center; gap: 15px; position: relative; z-index: 2; }
+
+  .av {
+    position: relative; border-radius: 50%; padding: 3px;
+    background: linear-gradient(135deg, rgba(110,168,255,0.5), rgba(181,107,255,0.5), rgba(77,226,197,0.5));
+    transition: transform 0.4s var(--smooth), box-shadow 0.4s var(--smooth);
+    flex-shrink: 0;
+  }
+  .av:hover { transform: scale(1.08) translateY(-5px); box-shadow: 0 15px 35px -10px rgba(110,168,255,0.6); }
+  
+  .av.spin-anim { animation: spinFlip 0.8s cubic-bezier(0.4, 0, 0.2, 1); }
+  @keyframes spinFlip {
+    0% { transform: rotate(0) scale(1); }
+    50% { transform: rotate(180deg) scale(1.2); }
+    100% { transform: rotate(360deg) scale(1); }
+  }
+  
+  .av-inner {
+    border-radius: 50%; overflow: hidden; background: var(--bg-2);
+    width: 100%; height: 100%; display: flex; align-items: center; justify-content: center;
+  }
+  .av-inner img {
+    width: 100%; height: 100%; object-fit: cover; display: block;
+    opacity: 0; transition: opacity 0.8s ease-in-out;
+  }
+  .av-inner img.loaded { opacity: 1; }
+
+  .av.main { z-index: 3; }
+  .av.main .av-inner { width: 120px; height: 120px; }
+  .av.side .av-inner { width: 90px; height: 90px; }
+
+  .av-tag { position: absolute; bottom: -26px; left: 50%; transform: translateX(-50%); font-size: 10px; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase; color: var(--accent); white-space: nowrap; opacity: 0; transition: opacity 0.4s; pointer-events: none; z-index: 3; }
+  .av:hover .av-tag { opacity: 1; }
+
+  /* ===== 3D ЗАГОЛОВОК И ГЛИТЧ ===== */
+  .name-wrapper { position: relative; display: inline-block; margin-top: 15px; }
+  h1.name {
+    font-family: 'Orbitron', sans-serif; font-size: clamp(3rem, 8vw, 5rem); font-weight: 800; letter-spacing: 0.05em; line-height: 1.05;
+    color: #fff;
+    text-shadow: 2px 2px 0 var(--accent-2), 4px 4px 0 #3d5bff, 6px 6px 15px rgba(0,0,0,0.8);
+    transition: all 0.3s ease;
+    position: relative;
+  }
+  h1.name:hover {
+    text-shadow: 2px 2px 0 var(--accent-2), 4px 4px 0 #3d5bff, 8px 8px 25px rgba(110,168,255,0.6);
+    transform: translateY(-2px) scale(1.02);
+  }
+  .name-wrapper::before, .name-wrapper::after {
+    content: var(--glitch-text); position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+    font-family: 'Orbitron', sans-serif; font-size: clamp(3rem, 8vw, 5rem); font-weight: 800; letter-spacing: 0.05em; line-height: 1.05;
+    opacity: 0; pointer-events: none; transition: opacity 0.15s ease;
+  }
+  .name-wrapper:hover::before { opacity: 1; color: #ff5f56; z-index: -1; text-shadow: none; animation: glitchAnim1 0.4s infinite alternate; }
+  .name-wrapper:hover::after { opacity: 1; color: #4de2c5; z-index: -2; text-shadow: none; animation: glitchAnim2 0.4s infinite alternate; }
+  @keyframes glitchAnim1 { 0% { transform: translate(-2px, 1px); } 100% { transform: translate(-4px, 2px); clip-path: polygon(0 0, 100% 0, 100% 40%, 0 40%); } }
+  @keyframes glitchAnim2 { 0% { transform: translate(2px, -1px); } 100% { transform: translate(4px, -2px); clip-path: polygon(0 60%, 100% 60%, 100% 100%, 0 100%); } }
+
+  .typewriter-container { margin-top: 20px; min-height: 60px; max-width: 800px; padding: 0 15px; }
+  .typewriter { color: #b9c2e6; font-size: 1.1rem; line-height: 1.6; border-right: 2px solid var(--accent-3); display: inline-block; padding-right: 5px; animation: caret 1s infinite; }
+  @keyframes caret { 50% { border-color: transparent; } }
+
+  /* ===== SECTIONS & GRADIENT TEXT ===== */
+  section { margin-top: 90px; }
+  .section-title { display: flex; align-items: center; gap: 14px; font-family: 'Orbitron', sans-serif; font-size: 1.2rem; letter-spacing: 0.18em; text-transform: uppercase; color: #cfd8ff; margin-bottom: 30px; transition: text-shadow 0.3s, color 0.3s; }
+  .section-title:hover { color: #fff; text-shadow: 0 0 10px var(--accent), 0 0 20px var(--accent-2); }
+  .section-title::before { content: ''; width: 30px; height: 2px; background: linear-gradient(90deg, var(--accent), var(--accent-2)); border-radius: 2px; box-shadow: 0 0 10px var(--accent); }
+  .section-title::after { content: ''; flex: 1; height: 1px; background: linear-gradient(90deg, rgba(110,168,255,0.3), transparent); }
+
+  .gradient-text {
+    background: linear-gradient(90deg, var(--accent), var(--accent-2), var(--accent-3));
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: shine 3s linear infinite;
+    font-weight: 700;
+  }
+  @keyframes shine { to { background-position: 200% center; } }
+
+  /* ===== CARDS ===== */
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+  .card {
+    position: relative; padding: 26px 24px; border-radius: 20px;
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border); backdrop-filter: var(--glass-blur);
+    overflow: hidden; 
+    transition: border-color 0.4s, box-shadow 0.4s, transform 0.2s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    transform-style: preserve-3d; will-change: transform;
+  }
+  .card.pulse { animation: cardPulse 3s infinite alternate ease-in-out; }
+  @keyframes cardPulse { 0% { box-shadow: 0 0 10px rgba(110,168,255,0.05); } 100% { box-shadow: 0 0 30px rgba(110,168,255,0.2); } }
+  .card::before { content: ''; position: absolute; inset: 0; background: radial-gradient(600px circle at var(--mx, 50%) var(--my, 50%), rgba(110,168,255,0.15), transparent 40%); opacity: 0; transition: opacity 0.4s; pointer-events: none; }
+  .card:hover { border-color: rgba(110,168,255,0.6); box-shadow: 0 0 20px rgba(110,168,255,0.1); }
+  .card:hover::before { opacity: 1; }
+
+  .icon-box { width: 48px; height: 48px; display: grid; place-items: center; border-radius: 14px; background: linear-gradient(135deg, rgba(110,168,255,0.15), rgba(181,107,255,0.15)); border: 1px solid rgba(110,168,255,0.2); margin-bottom: 18px; color: var(--accent); transition: transform 0.4s var(--smooth); }
+  .card:hover .icon-box { transform: scale(1.1) rotate(-5deg); color: var(--accent-3); }
+  .icon-box svg { width: 24px; height: 24px; stroke: currentColor; fill: none; stroke-width: 2; }
+
+  .card h3 { font-size: 1.15rem; font-weight: 600; margin-bottom: 8px; color: #fff; }
+  .card p { font-size: 0.95rem; line-height: 1.6; color: var(--muted); }
+
+  /* ===== AI TOOLS ===== */
+  .ai-tools { display: flex; gap: 20px; flex-wrap: wrap; justify-content: center; margin-top: 20px; }
+  .ai-tool { text-align: center; display: flex; flex-direction: column; align-items: center; }
+  .ai-tool img {
+    width: 50px; height: 50px; flex: 0 0 50px;
+    border-radius: 50%; border: 2px solid var(--accent); padding: 2px;
+    transition: transform 0.3s, opacity 0.8s; object-fit: cover; background: #0a0d1f;
+    display: block; max-width: 50px; max-height: 50px;
+    opacity: 0;
+  }
+  .ai-tool img.loaded { opacity: 1; }
+  .ai-tool:hover img { transform: scale(1.1) rotate(5deg); border-color: var(--accent-3); }
+  .ai-tool span { display: block; margin-top: 8px; font-size: 0.8rem; color: var(--muted); }
+
+  /* ===== CHIPS ===== */
+  .chips { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 20px; }
+  .chip {
+    display: inline-flex; align-items: center; gap: 10px; padding: 10px 18px; border-radius: 999px; font-size: 0.9rem; font-weight: 500; color: #eaf0ff;
+    background: var(--glass-bg); border: 1px solid var(--glass-border); transition: all 0.3s; backdrop-filter: var(--glass-blur); position: relative; overflow: hidden;
+  }
+  .chip::after { content: ''; position: absolute; top: 0; left: -100%; width: 50%; height: 100%; background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent); transform: skewX(-20deg); }
+  .chip:hover::after { left: 200%; transition: left 0.6s; }
+  .chip:hover { transform: translateY(-4px); border-color: var(--accent); box-shadow: 0 10px 25px -10px rgba(110,168,255,0.6); color: #fff; }
+  .chip svg { width: 18px; height: 18px; fill: currentColor; }
+
+  /* ===== ТЕРМИНАЛ ===== */
+  .terminal {
+    background: var(--glass-bg); border-radius: 16px; border: 1px solid var(--glass-border);
+    overflow: hidden; margin-top: 25px; box-shadow: 0 20px 40px -20px rgba(0,0,0,0.9);
+    position: relative; backdrop-filter: var(--glass-blur);
+  }
+  .terminal::after { content: ''; position: absolute; inset: 0; border-radius: 16px; box-shadow: inset 0 0 20px rgba(110,168,255,0.1); pointer-events: none; }
+  .term-header { background: rgba(255,255,255,0.03); padding: 12px 16px; display: flex; align-items: center; gap: 8px; border-bottom: 1px solid var(--glass-border); }
+  .term-dot { width: 10px; height: 10px; border-radius: 50%; }
+  .term-dot.red { background: #ff5f56; } .term-dot.yellow { background: #ffbd2e; } .term-dot.green { background: #27c93f; }
+  .term-body { padding: 20px; font-family: 'JetBrains Mono', 'Courier New', monospace; font-size: 0.9rem; color: #a6b2d1; line-height: 1.6; height: 220px; overflow-y: auto; }
+  .term-body::-webkit-scrollbar { width: 6px; }
+  .term-body::-webkit-scrollbar-thumb { background: rgba(110,168,255,0.3); border-radius: 3px; }
+  .term-line { display: flex; gap: 10px; margin-bottom: 6px; }
+  .term-prompt { color: var(--accent-3); user-select: none; }
+  .term-cmd { color: #fff; }
+  .term-out { color: var(--muted); margin-left: 20px; white-space: pre-wrap; }
+  .term-input-line { display: flex; gap: 10px; margin-top: 5px; }
+  .term-input { background: transparent; border: none; outline: none; color: #fff; font-family: 'JetBrains Mono', monospace; font-size: 0.9rem; flex: 1; }
+  .term-blink { animation: blinkColor 2s step-end infinite; }
+  @keyframes blinkColor {
+    0%, 100% { color: var(--accent-3); opacity: 1; }
+    50% { color: var(--accent-2); opacity: 0; }
+  }
+
+  /* ===== TIMELINE ===== */
+  .timeline { display: flex; flex-direction: column; gap: 20px; position: relative; padding-left: 30px; }
+  .timeline::before {
+    content: ''; position: absolute; left: 8px; top: 0; width: 2px; height: 0;
+    background: linear-gradient(to bottom, var(--accent), var(--accent-2), transparent);
+    transition: height 2s ease-out;
+  }
+  .timeline.drawn::before { height: 100%; }
+  
+  .tl-item { position: relative; background: var(--glass-bg); border: 1px solid var(--glass-border); border-radius: 12px; padding: 16px 20px; backdrop-filter: var(--glass-blur); transition: transform 0.3s; }
+  .tl-item:hover { transform: translateX(5px); border-color: var(--accent); }
+  .tl-item::before { content: ''; position: absolute; left: -27px; top: 24px; width: 10px; height: 10px; background: var(--bg); border: 2px solid var(--accent); border-radius: 50%; box-shadow: 0 0 10px var(--accent); }
+  .tl-year { font-family: 'Orbitron', sans-serif; font-size: 0.85rem; color: var(--accent-3); margin-bottom: 4px; }
+  .tl-item h3 { font-size: 1.05rem; color: #fff; margin-bottom: 4px; }
+  .tl-item p { font-size: 0.9rem; color: var(--muted); }
+
+  /* ===== BIRTHDAY ===== */
+  .birthday-widget {
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    padding: 30px; border-radius: 20px; background: linear-gradient(135deg, rgba(181,107,255,0.1), rgba(110,168,255,0.1));
+    border: 1px solid var(--accent-2); text-align: center; position: relative; overflow: hidden;
+  }
+  .birthday-widget::before { content: '🎂'; position: absolute; top: -20px; left: -20px; font-size: 100px; opacity: 0.05; }
+  .timer-grid { display: flex; gap: 15px; margin-top: 15px; }
+  .timer-box { background: rgba(0,0,0,0.4); padding: 10px 15px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.1); min-width: 70px; }
+  .timer-val { font-family: 'JetBrains Mono', monospace; font-size: 1.5rem; font-weight: 700; color: var(--accent-3); display: block; }
+  .timer-label { font-size: 0.7rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.1em; }
+
+  /* ===== THANKS (Анимация) ===== */
+  .thanks-list { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 20px; }
+  .thanks-item { 
+    padding: 8px 16px; background: rgba(110,168,255,0.1); border: 1px solid var(--accent); border-radius: 999px; font-weight: 600; color: var(--accent-3); 
+    transition: all 0.3s var(--smooth);
+  }
+  .thanks-item:hover { 
+    background: var(--accent); 
+    color: #000; 
+    transform: translateY(-4px) scale(1.05); 
+    box-shadow: 0 10px 20px -5px rgba(110,168,255,0.5); 
+  }
+
+  /* ===== BUTTONS ===== */
+  .action-buttons { display: flex; flex-wrap: wrap; gap: 15px; justify-content: center; margin-top: 20px; }
+  .action-btn {
+    display: inline-flex; align-items: center; gap: 10px; padding: 12px 24px; border-radius: 12px;
+    text-decoration: none; color: #fff; font-weight: 600; font-size: 1rem; border: 1px solid var(--accent);
+    background: linear-gradient(120deg, rgba(110,168,255,0.2), rgba(181,107,255,0.2), rgba(77,226,197,0.2));
+    background-size: 200% 200%;
+    animation: gradientMove 3s ease infinite;
+    transition: all 0.3s; cursor: pointer; position: relative; overflow: hidden;
+  }
+  @keyframes gradientMove {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+  .action-btn:hover { color: #000; box-shadow: 0 0 20px var(--accent); transform: translateY(-3px); background: var(--accent); }
+
+  /* ===== ROCKET ===== */
+  #rocket-btn {
+    position: fixed; bottom: 30px; left: 30px; width: 50px; height: 50px;
+    background: var(--accent); border-radius: 50%; display: grid; place-items: center;
+    z-index: 99; cursor: pointer; box-shadow: 0 0 20px var(--accent);
+    opacity: 0; pointer-events: none; transition: all 0.4s var(--smooth); border: none;
+  }
+  #rocket-btn.show { opacity: 1; pointer-events: auto; }
+  #rocket-btn:hover { transform: translateY(-5px) scale(1.1); box-shadow: 0 0 30px var(--accent); }
+  #rocket-btn svg { width: 24px; height: 24px; fill: #000; transition: transform 0.3s; }
+  #rocket-btn:hover svg { transform: translateY(-2px); }
+  
+  #rocket-btn::after {
+    content: ''; position: absolute; bottom: -5px; left: 50%; transform: translateX(-50%);
+    width: 14px; height: 20px; background: linear-gradient(to top, transparent, rgba(255,255,255,0.8));
+    filter: blur(4px); opacity: 0; transition: opacity 0.3s; border-radius: 50%; z-index: -1;
+  }
+  #rocket-btn:hover::after { opacity: 1; animation: smoke 0.2s infinite alternate; }
+  @keyframes smoke {
+    0% { height: 20px; opacity: 1; width: 14px; }
+    100% { height: 40px; opacity: 0; width: 24px; }
+  }
+
+  /* ===== SOCIALS ===== */
+  .socials { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-top: 30px; }
+  .social {
+    display: flex; align-items: center; gap: 16px; padding: 16px 20px; border-radius: 18px;
+    text-decoration: none; color: var(--text); background: var(--glass-bg);
+    border: 1px solid var(--glass-border); backdrop-filter: var(--glass-blur); 
+    transition: transform 0.3s var(--smooth), box-shadow 0.3s var(--smooth); 
+    position: relative; overflow: hidden;
+  }
+  .social:hover { 
+    transform: translateY(-4px); 
+    outline: 1px solid var(--accent); 
+    outline-offset: -1px; 
+    box-shadow: 0 20px 40px -20px rgba(110,168,255,0.5); 
+  }
+  
+  .social .s-icon { flex: 0 0 44px; width: 44px; height: 44px; display: grid; place-items: center; border-radius: 12px; background: rgba(110,168,255,0.1); border: 1px solid rgba(110,168,255,0.2); color: var(--accent); transition: transform 0.4s var(--smooth); }
+  .social:hover .s-icon { background: rgba(110,168,255,0.2); color: #fff; transform: scale(1.1); }
+  .social .s-icon svg { width: 22px; height: 22px; fill: currentColor; }
+  .social .s-body { flex: 1; min-width: 0; }
+  .social .s-label { font-size: 0.75rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
+  .social .s-value { font-size: 1rem; font-weight: 600; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+  /* Анимации для соцсетей */
+  .social.roblox:hover .s-icon svg { animation: spin3D 1.5s ease-in-out infinite; }
+  .social.steam:hover .s-icon svg { animation: bounce 0.5s infinite alternate; }
+  .social.youtube:hover .s-icon svg { animation: pulse 0.5s infinite alternate; }
+  .social.tiktok:hover .s-icon svg { animation: shake 0.5s infinite; }
+  .social.github:hover .s-icon svg { animation: pop 0.3s forwards; }
+  .social.boosty:hover .s-icon svg { animation: glowIcon 0.5s infinite alternate; }
+  .social.discord:hover .s-icon svg, .social.discord-server:hover .s-icon svg { animation: wobble 0.5s infinite alternate; }
+
+  @keyframes spin3D {
+    0% { transform: rotateY(0) scale(1); }
+    50% { transform: rotateY(180deg) scale(1.2); }
+    100% { transform: rotateY(360deg) scale(1); }
+  }
+  @keyframes pulse { 100% { transform: scale(1.2); } }
+  @keyframes shake { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(10deg); } 75% { transform: rotate(-10deg); } }
+  @keyframes pop { 100% { transform: scale(1.2); } }
+  @keyframes glowIcon { 100% { filter: drop-shadow(0 0 8px var(--accent)); color: var(--accent); } }
+  @keyframes wobble { 0% { transform: rotate(0); } 100% { transform: rotate(15deg); } }
+
+  /* ===== RIPPLE ===== */
+  .ripple {
+    position: absolute; width: 20px; height: 20px;
+    background: rgba(255,255,255,0.4); border-radius: 50%;
+    pointer-events: none; transform: translate(-50%, -50%) scale(0);
+    animation: rippleAnim 0.6s linear;
+  }
+  @keyframes rippleAnim {
+    to { transform: translate(-50%, -50%) scale(10); opacity: 0; }
+  }
+
+  /* ===== FOOTER ===== */
+  footer { margin-top: 80px; padding-top: 30px; border-top: 1px dashed rgba(110,168,255,0.2); text-align: center; font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; color: var(--muted); line-height: 1.8; position: relative; }
+  footer .heart { color: #ff5f56; }
+
+  /* ===== REVEAL ===== */
+  .reveal { opacity: 1; transform: translateY(0); transition: opacity 0.8s var(--smooth), transform 0.8s var(--smooth); }
+  .reveal.hidden-init { opacity: 0; transform: translateY(30px); }
+
+  /* ===== MOBILE ===== */
+  @media (max-width: 768px) {
+    .synthwave-sun, .nebula { display: none; }
+    .av.main .av-inner { width: 95px; height: 95px; }
+    .av.side .av-inner { width: 70px; height: 70px; }
+    .wrap { padding: 40px 16px 60px; }
+    .cursor-dot, .cursor-glow { display: none; }
+    * { cursor: auto !important; }
+    .action-btn { width: 100%; justify-content: center; }
+    .floating-controls { bottom: 20px; right: 20px; }
+    .timezone-widget { top: 15px; right: 15px; }
+    .socials { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Custom Cursor -->
+<div class="cursor-dot"><div class="center-dot"></div></div>
+<div class="cursor-glow"></div>
+
+<!-- Scroll Progress -->
+<div id="scroll-progress"></div>
+
+<!-- Timezone -->
+<div class="timezone-widget">
+  <div class="tz-label">Орёл</div>
+  <div class="tz-time" id="tz-time">00:00</div>
+</div>
+
+<!-- Music Audio -->
+<audio id="bg-music" src="https://raw.githubusercontent.com/magz1m/magz1m-projects-assets/main/bio-music.mp3" loop></audio>
+
+<!-- Floating Controls -->
+<div class="floating-controls">
+  <button id="music-btn" class="floating-btn music" aria-label="Включить музыку">
+    <svg class="music-icon-play" viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3" fill="currentColor"/></svg>
+    <svg class="music-icon-pause" viewBox="0 0 24 24"><rect x="6" y="4" width="4" height="16" fill="currentColor"/><rect x="14" y="4" width="4" height="16" fill="currentColor"/></svg>
+    <div class="equalizer"><span></span><span></span><span></span></div>
+  </button>
+  <button id="lang-toggle" class="floating-btn lang">EN</button>
+</div>
+
+<!-- Backgrounds -->
+<div class="bg-gradient" id="bg-gradient"></div>
+<div class="parallax-bg">
+  <div class="nebula n1"></div>
+  <div class="nebula n2"></div>
+</div>
+<canvas id="stars"></canvas>
+<div class="synthwave-sun"></div>
+<div class="noise"></div>
+
+<!-- Rocket Up -->
+<button id="rocket-btn" aria-label="Наверх" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">
+  <svg viewBox="0 0 24 24"><path d="M12 2L2 22l10-5 10 5-10-20z"/></svg>
+</button>
+
+<div class="wrap">
+
+  <!-- ============ HERO ============ -->
+  <header class="hero">
+    <div class="avatars-container">
+      <div class="orbit-ring r1"></div>
+      <div class="orbit-ring r2"></div>
+      <div class="avatars" id="main-avatars">
+        <div class="av side">
+          <div class="av-inner"><img src="https://raw.githubusercontent.com/magz1m/magz1m-projects-assets/main/deepseek-avatar-fix.png" alt="DeepSeek" onload="this.classList.add('loaded')"></div>
+          <span class="av-tag">DeepSeek</span>
+        </div>
+        <div class="av main">
+          <div class="av-inner"><img src="https://raw.githubusercontent.com/magz1m/quantai-assets/main/magz1m-avatar.png" alt="magz1m" onload="this.classList.add('loaded')"></div>
+          <span class="av-tag">magz1m</span>
+        </div>
+        <div class="av side">
+          <div class="av-inner"><img src="https://raw.githubusercontent.com/magz1m/quantai-assets/main/deepseek-harness-avatar.png" alt="DeepSeek Harness" onload="this.classList.add('loaded')"></div>
+          <span class="av-tag">Harness</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="name-wrapper">
+      <h1 class="name" data-ru="МАГЗИМ" data-en="MAGZIM">МАГЗИМ</h1>
+    </div>
+    
+    <div class="typewriter-container">
+      <span class="typewriter" id="typewriter"></span>
+    </div>
+  </header>
+
+  <!-- ============ ТАЙМЛАЙН ============ -->
+  <section class="reveal">
+    <h2 class="section-title" data-ru="Мой путь в коде" data-en="My Coding Journey">Мой путь в коде</h2>
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-year">2025</div>
+        <h3 data-ru="Roblox Studio" data-en="Roblox Studio">Roblox Studio</h3>
+        <p data-ru="Начало пути в Lua и создание первых игр." data-en="Starting the journey in Lua and creating first games.">Начало пути в <span class="gradient-text">Lua</span> и создание первых игр.</p>
+      </div>
+      <div class="tl-item">
+        <div class="tl-year" data-ru="Начало 2026" data-en="Early 2026">Начало 2026</div>
+        <h3 data-ru="Python" data-en="Python">Python</h3>
+        <p data-ru="Переход на Python, написание скриптов и автоматизация." data-en="Transition to Python, writing scripts and automation.">Переход на <span class="gradient-text">Python</span>, написание скриптов и автоматизация.</p>
+      </div>
+      <div class="tl-item">
+        <div class="tl-year">2026</div>
+        <h3 data-ru="Первый ИИ и Чекеры" data-en="First AI and Checkers">Первый ИИ и Чекеры</h3>
+        <p data-ru="Создание первого ИИ на системных ответах и чекеров для Roblox." data-en="Creating the first AI based on system responses and checkers for Roblox.">Создание первого <span class="gradient-text">ИИ</span> на системных ответах и чекеров для Roblox.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ЧЕМ ЗАНИМАЮСЬ ============ -->
+  <section class="reveal">
+    <h2 class="section-title" data-ru="Чем я занимаюсь" data-en="What I Do">Чем я занимаюсь</h2>
+    <div class="grid">
+      <div class="card pulse tilt">
+        <div class="icon-box"><svg viewBox="0 0 24 24"><path d="M6 12h4m-2-2v4m6-1h.01M18 11h.01M4 6h16a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z"/></svg></div>
+        <h3 data-ru="Игры на Lua" data-en="Lua Games">Игры на Lua</h3>
+        <p data-ru="Создаю игры в Roblox Studio. Пишу скрипты и придумываю геймплей." data-en="Creating games in Roblox Studio. Scripting and gameplay design.">Создаю игры в Roblox Studio. Пишу скрипты и придумываю геймплей.</p>
+      </div>
+      <div class="card pulse tilt">
+        <div class="icon-box"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></div>
+        <h3 data-ru="Сайты" data-en="Websites">Сайты</h3>
+        <p data-ru="Верстаю лендинги и интерфейсы на HTML/CSS. Этот сайт — живой пример." data-en="Building landing pages and UIs with HTML/CSS. This site is a live example.">Верстаю лендинги и интерфейсы на HTML/CSS. Этот сайт — живой пример.</p>
+      </div>
+      <div class="card pulse tilt">
+        <div class="icon-box"><svg viewBox="0 0 24 24"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg></div>
+        <h3 data-ru="Программы" data-en="Software">Программы</h3>
+        <p data-ru="Пишу утилиты на Python для автоматизации и работы с данными." data-en="Writing Python utilities for automation and data processing.">Пишу утилиты на Python для автоматизации и работы с данными.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ DEEPSEEK ============ -->
+  <section class="reveal">
+    <h2 class="section-title" data-ru="Как я использую DeepSeek" data-en="How I use DeepSeek">Как я использую DeepSeek</h2>
+    <div class="card tilt" style="margin-bottom: 20px;">
+      <p style="margin-bottom: 15px;" data-ru="Нейросети — мои главные помощники. Вот примеры промптов, которые я использую:" data-en="Neural networks are my main assistants. Here are examples of prompts I use:">Нейросети — мои главные помощники. Вот примеры промптов, которые я использую:</p>
+      <div class="chips">
+        <span class="chip" data-ru='"Сделай мне 3D игру на Html"' data-en='"Make me a 3D game in Html"'>"Сделай мне 3D игру на Html"</span>
+        <span class="chip" data-ru='"Сделай мне как-бы Checker для Roblox Executor(ов)"' data-en='"Make me a Checker for Roblox Executors"'>"Сделай мне как-бы Checker для Roblox Executor(ов)"</span>
+        <span class="chip" data-ru='"Напиши скрипт на Python для автоматизации"' data-en='"Write a Python script for automation"'>"Напиши скрипт на Python для автоматизации"</span>
+      </div>
+      <div class="ai-tools">
+        <div class="ai-tool"><img src="https://raw.githubusercontent.com/magz1m/magz1m-projects-assets/main/deepseek-avatar-fix.png" alt="DeepSeek" onload="this.classList.add('loaded')"><span>DeepSeek</span></div>
+        <div class="ai-tool"><img src="https://raw.githubusercontent.com/magz1m/magz1m-projects-assets/main/chatgpt-avatar.png" alt="ChatGPT" onload="this.classList.add('loaded')"><span>ChatGPT</span></div>
+        <div class="ai-tool"><img src="https://raw.githubusercontent.com/magz1m/magz1m-projects-assets/main/claude-avatar.png" alt="Claude" onload="this.classList.add('loaded')"><span>Claude</span></div>
+        <div class="ai-tool"><img src="https://raw.githubusercontent.com/magz1m/magz1m-projects-assets/main/gemini-avatar.png" alt="Gemini" onload="this.classList.add('loaded')"><span>Gemini</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ СТЕК ============ -->
+  <section class="reveal">
+    <h2 class="section-title" data-ru="Мой стек" data-en="My Stack">Мой стек</h2>
+    <div class="chips">
+      <!-- Python -->
+      <span class="chip">
+        <svg viewBox="0 0 24 24"><path d="M11.914 0C5.82 0 6.2 2.656 6.2 2.656l.007 2.752h5.814v.826H3.9S0 5.789 0 11.969c0 6.18 3.403 5.96 3.403 5.96h2.03v-2.867s-.109-3.403 3.35-3.403h5.768s3.238.052 3.238-3.132V3.191S18.25 0 11.914 0zM8.708 1.85c.578 0 1.046.469 1.046 1.047 0 .578-.468 1.046-1.046 1.046-.578 0-1.047-.468-1.047-1.046 0-.578.469-1.047 1.047-1.047zM12.086 24c6.094 0 5.714-2.656 5.714-2.656l-.007-2.752h-5.814v-.826h8.121S24 18.211 24 12.031c0-6.18-3.403-5.96-3.403-5.96h-2.03v2.867s.109 3.403-3.35 3.403H9.45s-3.238-.052-3.238 3.132v5.336S5.75 24 12.086 24zm3.206-1.85c-.578 0-1.046-.469-1.046-1.047 0-.578.468-1.046 1.046-1.046.578 0 1.047.468 1.047 1.046 0 .578-.469 1.047-1.047 1.047z"/></svg> Python
+      </span>
+      <!-- Lua (Fixed Icon) -->
+      <span class="chip">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M15.5 8.5a3.5 3.5 0 1 0 0 7 7 7 0 1 1 0-7z" fill="currentColor"/></svg> Lua
+      </span>
+      <!-- HTML5 -->
+      <span class="chip">
+        <svg viewBox="0 0 24 24"><path d="M1.5 0h21l-1.91 21.563L11.977 24l-8.565-2.438L1.5 0zm7.031 9.75l-.232-2.718 10.059.003.23-2.622L5.412 4.41l.698 8.01h9.126l-.326 3.426-2.91.804-2.955-.81-.188-2.11H6.248l.33 4.171L12 19.351l5.379-1.443.744-8.157H8.531z"/></svg> HTML/CSS
+      </span>
+      <!-- Batch -->
+      <span class="chip">
+        <svg viewBox="0 0 24 24"><path d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zm3 5l-3 3 3 3 1.5-1.5L7 12l1.5-1.5L7 9zm6 6v2h5v-2h-5z"/></svg> Batch
+      </span>
+      <!-- DeepSeek (Fixed Icon) -->
+      <span class="chip">
+        <svg viewBox="0 0 24 24"><path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.08 2.45 7.58 5.94 9.13l1.5-2.58C6.8 17.35 5 14.86 5 12c0-3.86 3.14-7 7-7s7 3.14 7 7c0 2.86-1.8 5.35-4.44 6.55l1.5 2.58C19.55 19.58 22 16.08 22 12z"/><path d="M12 8c-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4-1.79-4-4-4z"/></svg> DeepSeek
+      </span>
+    </div>
+    
+    <!-- ТЕРМИНАЛ -->
+    <div class="terminal" id="terminal">
+      <div class="term-header">
+        <div class="term-dot red"></div>
+        <div class="term-dot yellow"></div>
+        <div class="term-dot green"></div>
+      </div>
+      <div class="term-body" id="term-body">
+        <div class="term-line"><span class="term-prompt">sys@magz1m:~$</span> <span class="term-cmd">Welcome to MagzimOS v1.0</span></div>
+        <div class="term-out" data-ru="Введите 'help', чтобы увидеть доступные команды." data-en="Type 'help' to see available commands.">Введите 'help', чтобы увидеть доступные команды.</div>
+        <div class="term-input-line">
+          <span class="term-prompt">sys@magz1m:~$</span>
+          <input type="text" class="term-input" id="term-input" autocomplete="off" spellcheck="false" autofocus>
+          <span class="term-blink">_</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ДРУЗЬЯ ============ -->
+  <section class="reveal">
+    <h2 class="section-title" data-ru="Спасибо этим людям" data-en="Thanks to these people">Спасибо этим людям</h2>
+    <p style="text-align: center; color: var(--muted); margin-bottom: 15px;" data-ru="За поддержку, идеи и просто хорошее настроение:" data-en="For support, ideas and good vibes:">За поддержку, идеи и просто хорошее настроение:</p>
+    <div class="thanks-list">
+      <span class="thanks-item">Heisenburger</span>
+      <span class="thanks-item">kitfuns</span>
+      <span class="thanks-item">Werbex</span>
+      <span class="thanks-item">vanya238xx</span>
+      <span class="thanks-item">Shv3ps</span>
+      <span class="thanks-item">pene4ek</span>
+      <span class="thanks-item">Xini</span>
+    </div>
+  </section>
+
+  <!-- ============ ТАЙМЕР ДР ============ -->
+  <section class="reveal">
+    <h2 class="section-title" data-ru="До моего Дня Рождения" data-en="Countdown to my Birthday">До моего Дня Рождения</h2>
+    <div class="birthday-widget">
+      <h3 style="font-size: 1.5rem; color: #fff; margin-bottom: 5px;" data-ru="31 Января" data-en="January 31st">31 Января</h3>
+      <p style="color: var(--muted); font-size: 0.9rem;" data-ru="Осталось совсем немного!" data-en="Not long left!">Осталось совсем немного!</p>
+      <div class="timer-grid" id="countdown">
+        <div class="timer-box"><span class="timer-val" id="days">0</span><span class="timer-label" data-ru="Дней" data-en="Days">Дней</span></div>
+        <div class="timer-box"><span class="timer-val" id="hours">0</span><span class="timer-label" data-ru="Часов" data-en="Hours">Часов</span></div>
+        <div class="timer-box"><span class="timer-val" id="minutes">0</span><span class="timer-label" data-ru="Минут" data-en="Minutes">Минут</span></div>
+        <div class="timer-box"><span class="timer-val" id="seconds">0</span><span class="timer-label" data-ru="Секунд" data-en="Seconds">Секунд</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ССЫЛКИ ============ -->
+  <section class="reveal">
+    <h2 class="section-title" data-ru="Где меня найти" data-en="Where to find me">Где меня найти</h2>
+    
+    <div class="socials">
+      <!-- Discord -->
+      <div class="social discord" id="discord-card" onclick="copyDiscord()">
+        <div class="s-icon"><svg viewBox="0 0 24 24"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189z"/></svg></div>
+        <div class="s-body">
+          <div class="s-label" data-ru="Discord" data-en="Discord">Discord</div>
+          <div class="s-value">real_magzim</div>
+        </div>
+      </div>
+
+      <!-- Discord Server -->
+      <a href="https://discord.gg/na9D9WtbK" target="_blank" class="social discord-server">
+        <div class="s-icon">
+          <svg viewBox="0 0 24 24"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/></svg>
+        </div>
+        <div class="s-body">
+          <div class="s-label" data-ru="Discord Сервер" data-en="Discord Server">Discord Сервер</div>
+          <div class="s-value" data-ru="Мой сервер" data-en="My Server">Мой сервер</div>
+        </div>
+      </a>
+
+      <!-- Roblox (Fixed Standard Icon) -->
+      <a href="https://www.roblox.com/users/9611647975/profile" target="_blank" class="social roblox">
+        <div class="s-icon">
+          <svg viewBox="0 0 24 24"><path d="M5.165 1L1 22.835 18.834 23 23 1.165zM10.127 9.34l4.062-.714.714 4.062-4.062.714z"/></svg>
+        </div>
+        <div class="s-body">
+          <div class="s-label">Roblox</div>
+          <div class="s-value">IMIN_EDIT</div>
+        </div>
+      </a>
+
+      <!-- Steam -->
+      <a href="https://steamcommunity.com/profiles/76561199565929943/" target="_blank" class="social steam">
+        <div class="s-icon">
+          <svg viewBox="0 0 24 24"><path d="M11.979 0C5.678 0 .511 4.86.022 11.037l6.432 2.658c.545-.371 1.203-.59 1.912-.59.063 0 .125.004.188.006l2.861-4.142V8.91c0-2.495 2.028-4.524 4.524-4.524 2.494 0 4.524 2.031 4.524 4.527s-2.03 4.525-4.524 4.525h-.105l-4.076 2.911c0 .052.004.105.004.159 0 1.875-1.515 3.396-3.39 3.396-1.635 0-3.016-1.173-3.331-2.727L.436 15.27C1.862 20.307 6.486 24 11.979 24c6.627 0 11.999-5.373 11.999-12S18.605 0 11.979 0zM7.54 18.21l-1.473-.61c.262.543.714.999 1.314 1.25 1.297.539 2.793-.076 3.332-1.375.263-.63.264-1.319.005-1.949s-.75-1.121-1.377-1.383c-.624-.26-1.29-.249-1.878-.03l1.523.63c.956.4 1.409 1.5 1.009 2.455-.397.957-1.497 1.41-2.454 1.012zm11.415-9.303c0-1.662-1.353-3.015-3.015-3.015-1.665 0-3.015 1.353-3.015 3.015 0 1.665 1.35 3.015 3.015 3.015 1.663 0 3.015-1.35 3.015-3.015zm-5.273-.005c0-1.252 1.013-2.266 2.265-2.266 1.249 0 2.266 1.014 2.266 2.266 0 1.251-1.017 2.265-2.266 2.265-1.253 0-2.265-1.014-2.265-2.265z"/></svg>
+        </div>
+        <div class="s-body">
+          <div class="s-label">Steam</div>
+          <div class="s-value">magz1m</div>
+        </div>
+      </a>
+
+      <!-- YouTube -->
+      <a href="https://www.youtube.com/@real_magz1m" target="_blank" class="social youtube">
+        <div class="s-icon"><svg viewBox="0 0 24 24"><path fill-rule="evenodd" clip-rule="evenodd" d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></div>
+        <div class="s-body">
+          <div class="s-label">YouTube</div>
+          <div class="s-value">real_magz1m</div>
+        </div>
+      </a>
+
+      <!-- TikTok -->
+      <a href="https://www.tiktok.com/@_magzim" target="_blank" class="social tiktok">
+        <div class="s-icon"><svg viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg></div>
+        <div class="s-body">
+          <div class="s-label">TikTok</div>
+          <div class="s-value">_magzim</div>
+        </div>
+      </a>
+
+      <!-- GitHub -->
+      <a href="https://github.com/magz1m" target="_blank" class="social github">
+        <div class="s-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+        </div>
+        <div class="s-body">
+          <div class="s-label">GitHub</div>
+          <div class="s-value">magz1m</div>
+        </div>
+      </a>
+
+      <!-- Boosty (Fixed Icon & Style) -->
+      <a href="https://boosty.to/magz1m" target="_blank" class="social boosty">
+        <div class="s-icon">
+          <svg viewBox="0 0 24 24"><path d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zm8.5 4h-4v12h4c3 0 5-2 5-5 0-2.5-1.5-4-3.5-4.5 1-.5 1.5-1.5 1.5-2.5 0-1.5-1-2-2-2zm-1 2h1c.5 0 1 .3 1 1 0 .7-.5 1-1 1h-1V8zm0 4.5h1c1 0 2 .5 2 1.5s-1 1.5-2 1.5h-1v-3z"/></svg>
+        </div>
+        <div class="s-body">
+          <div class="s-label">Boosty</div>
+          <div class="s-value">magz1m</div>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <footer>
+    <div data-ru="[SYS] Сделано с ♥ и магией космоса · magz1m" data-en="[SYS] Made with ♥ and space magic · magz1m">[SYS] Сделано с ♥ и магией космоса · magz1m</div>
+    <div style="margin-top: 10px; opacity: 0.6;" data-ru="[INFO] Дизайн и код созданы с помощью DeepSeek AI" data-en="[INFO] Design and code created with DeepSeek AI">[INFO] Дизайн и код созданы с помощью DeepSeek AI</div>
+    <div style="margin-top: 10px; font-size: 0.75rem; opacity: 0.6;" data-ru="Последнее обновление: 11 Ноября 2026" data-en="Last updated: November 11, 2026">Последнее обновление: 11 Ноября 2026</div>
+  </footer>
+
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  // ================= CLICK WAVES =================
+  document.addEventListener('click', (e) => {
+    if (!e.target.closest('.action-btn, .social, .card')) {
+      const wave = document.createElement('div');
+      wave.className = 'click-wave';
+      wave.style.left = e.clientX + 'px';
+      wave.style.top = e.clientY + 'px';
+      document.body.appendChild(wave);
+      setTimeout(() => wave.remove(), 800);
+    }
+  });
+
+  // ================= SMART CURSOR =================
+  const dot = document.querySelector('.cursor-dot');
+  const glow = document.querySelector('.cursor-glow');
+  let mouseX = 0, mouseY = 0, glowX = 0, glowY = 0;
+  
+  if (window.innerWidth > 768) {
+    window.addEventListener('mousemove', (e) => {
+      mouseX = e.clientX; mouseY = e.clientY;
+      dot.style.left = mouseX + 'px'; dot.style.top = mouseY + 'px';
+    });
+    function animateGlow() {
+      glowX += (mouseX - glowX) * 0.1; glowY += (mouseY - glowY) * 0.1;
+      glow.style.left = glowX + 'px'; glow.style.top = glowY + 'px';
+      requestAnimationFrame(animateGlow);
+    }
+    animateGlow();
+    
+    // Умный курсор на ссылки, картинки и новые кнопки
+    document.querySelectorAll('a, button, .av, .card, .chip, .social, .thanks-item').forEach(el => {
+      el.addEventListener('mouseenter', () => dot.classList.add('hovering'));
+      el.addEventListener('mouseleave', () => dot.classList.remove('hovering'));
+    });
+  }
+
+  // ================= PARALLAX =================
+  const parallaxBg = document.querySelector('.parallax-bg');
+  if (parallaxBg) {
+    window.addEventListener('mousemove', (e) => {
+      const x = (e.clientX / window.innerWidth - 0.5) * 30;
+      const y = (e.clientY / window.innerHeight - 0.5) * 30;
+      parallaxBg.style.transform = `translate(${x}px, ${y}px)`;
+    });
+  }
+
+  // ================= TIMELINE DRAW =================
+  const timelineObs = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('drawn');
+        timelineObs.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.2 });
+  document.querySelectorAll('.timeline').forEach(tl => timelineObs.observe(tl));
+
+  // ================= RIPPLE =================
+  document.addEventListener('click', function(e) {
+    const target = e.target.closest('.action-btn, .social, .card');
+    if (!target) return;
+    const rect = target.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+    const ripple = document.createElement('span');
+    ripple.className = 'ripple';
+    ripple.style.left = x + 'px';
+    ripple.style.top = y + 'px';
+    target.appendChild(ripple);
+    setTimeout(() => ripple.remove(), 600);
+  });
+
+  // ================= AVATAR SPIN =================
+  document.querySelectorAll('.av').forEach(av => {
+    av.addEventListener('click', function() {
+      this.classList.add('spin-anim');
+      setTimeout(() => this.classList.remove('spin-anim'), 800);
+    });
+  });
+
+  // ================= TIMEZONE =================
+  function updateTimezone() {
+    const el = document.getElementById('tz-time');
+    if (el) {
+      const now = new Date();
+      const formatted = now.toLocaleTimeString('ru-RU', { timeZone: 'Europe/Moscow', hour: '2-digit', minute: '2-digit' });
+      el.textContent = formatted;
+    }
+  }
+  setInterval(updateTimezone, 1000);
+  updateTimezone();
+
+  // ================= MUSIC =================
+  const audio = document.getElementById('bg-music');
+  const musicBtn = document.getElementById('music-btn');
+  let userPaused = false;
+
+  musicBtn.addEventListener('click', () => {
+    if (audio.paused) { audio.play(); musicBtn.classList.add('playing'); userPaused = false; }
+    else { audio.pause(); musicBtn.classList.remove('playing'); userPaused = true; }
+  });
+
+  document.body.addEventListener('click', (e) => {
+    if (!e.target.closest('#music-btn') && audio.paused && !userPaused) {
+      audio.play().then(() => musicBtn.classList.add('playing')).catch(() => {});
+    }
+  }, { once: true });
+
+  // ================= REVEAL =================
+  const revealElements = document.querySelectorAll('.reveal');
+  revealElements.forEach(el => el.classList.add('hidden-init'));
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(en => {
+      if (en.isIntersecting) { en.target.classList.remove('hidden-init'); io.unobserve(en.target); }
+    });
+  }, { threshold: 0.1 });
+  revealElements.forEach(el => io.observe(el));
+
+  // ================= TRANSLATION =================
+  let currentLang = 'ru';
+  const bioRu = "Меня зовут Максим, в сети — магзим. Делаю игры, сайты и другие штуки вместе с ИИ DeepSeek. Живу в космосе кода.";
+  const bioEn = "My name is Maxim, online I'm magzim. I make games, websites and other stuff with DeepSeek AI. Living in the code space.";
+  let typeWriterTimeout, charIndex = 0;
+
+  function startTypewriter(text) {
+    clearTimeout(typeWriterTimeout);
+    const tw = document.getElementById("typewriter");
+    if (!tw) return;
+    tw.innerHTML = "";
+    charIndex = 0;
+    function type() {
+      if (charIndex < text.length) {
+        tw.innerHTML += text.charAt(charIndex);
+        charIndex++;
+        typeWriterTimeout = setTimeout(type, 40);
+      }
+    }
+    type();
+  }
+
+  document.getElementById('lang-toggle').addEventListener('click', () => {
+    currentLang = currentLang === 'ru' ? 'en' : 'ru';
+    document.getElementById('lang-toggle').textContent = currentLang === 'ru' ? 'EN' : 'RU';
+    document.querySelectorAll('[data-ru]').forEach(el => {
+      const text = el.getAttribute(currentLang === 'en' ? 'data-en' : 'data-ru');
+      if (text) el.textContent = text;
+    });
+    document.documentElement.style.setProperty('--glitch-text', `'${currentLang === 'ru' ? 'МАГЗИМ' : 'MAGZIM'}'`);
+    startTypewriter(currentLang === 'ru' ? bioRu : bioEn);
+  });
+
+  setTimeout(() => startTypewriter(bioRu), 500);
+
+  // ================= COUNTDOWN =================
+  let targetDate = new Date(new Date().getFullYear(), 0, 31).getTime();
+  if (Date.now() > targetDate) targetDate = new Date(new Date().getFullYear() + 1, 0, 31).getTime();
+  setInterval(() => {
+    const diff = targetDate - Date.now();
+    if (diff < 0) return;
+    document.getElementById('days').textContent = Math.floor(diff / (1000 * 60 * 60 * 24));
+    document.getElementById('hours').textContent = Math.floor((diff / (1000 * 60 * 60)) % 24);
+    document.getElementById('minutes').textContent = Math.floor((diff / 1000 / 60) % 60);
+    document.getElementById('seconds').textContent = Math.floor((diff / 1000) % 60);
+  }, 1000);
+
+  // ================= SCROLL =================
+  window.addEventListener('scroll', () => {
+    const h = document.documentElement;
+    const p = (h.scrollTop / (h.scrollHeight - h.clientHeight)) * 100;
+    document.getElementById('scroll-progress').style.width = p + '%';
+    const rocket = document.getElementById('rocket-btn');
+    if (h.scrollTop > 300) rocket.classList.add('show'); else rocket.classList.remove('show');
+    const bg = document.getElementById('bg-gradient');
+    const hue = 220 + (h.scrollTop / 10);
+    bg.style.background = `radial-gradient(ellipse at top, hsl(${hue}, 40%, 15%) 0%, #05060f 45%, #02030a 100%)`;
+  });
+
+  // ================= 3D TILT =================
+  document.querySelectorAll('.tilt').forEach(card => {
+    card.addEventListener('mousemove', e => {
+      const r = card.getBoundingClientRect();
+      const x = e.clientX - r.left, y = e.clientY - r.top;
+      const cx = r.width / 2, cy = r.height / 2;
+      const rotX = ((y - cy) / cy) * -10, rotY = ((x - cx) / cx) * 10;
+      card.style.transform = `perspective(1000px) rotateX(${rotX}deg) rotateY(${rotY}deg) scale3d(1.02, 1.02, 1.02)`;
+    });
+    card.addEventListener('mouseleave', () => {
+      card.style.transform = `perspective(1000px) rotateX(0) rotateY(0) scale3d(1,1,1)`;
+    });
+  });
+
+  // ================= DISCORD COPY =================
+  window.copyDiscord = function() {
+    navigator.clipboard.writeText('real_magzim');
+    const card = document.getElementById('discord-card');
+    const el = card.querySelector('.s-value');
+    const original = el.textContent;
+    el.textContent = currentLang === 'ru' ? 'Скопировано!' : 'Copied!';
+    el.style.color = '#27c93f';
+    setTimeout(() => { el.textContent = original; el.style.color = '#fff'; }, 2000);
+  };
+
+  // ================= ТЕРМИНАЛ =================
+  const input = document.getElementById('term-input');
+  const body = document.getElementById('term-body');
+  const terminal = document.getElementById('terminal');
+  const inputLine = document.querySelector('.term-input-line');
+  let commandHistory = [];
+
+  if (terminal) {
+    terminal.addEventListener('click', () => input.focus());
+
+    const commands = {
+      'help': 'Доступные команды: help, about, stack, clear, date, echo, ascii, history, sudo, secret',
+      'about': 'magz1m (Максим) — разработчик игр и сайтов. Использует DeepSeek для генерации кода.',
+      'stack': 'Python, Lua, HTML, CSS, Batch, PowerShell.',
+      'date': new Date().toLocaleString(),
+      'ascii': `
+   _____   _____   _____   _____  ______  __  __
+  / ____| /  _  \\ |  __ \\ |___  / |  ____| |  \\/  |
+ | |  __  | |_| | | |  \\ \\   / /  | |__    | \\  / |
+ | | |_ | |  _  | | |  | |  / /   |  __|   | |\\/| |
+ | |__| | | | | | | |__/ / / /_   | |____  | |  | |
+  \\_____| |_| |_| |_____/ /_____| |______| |_|  |_|
+      `,
+      'sudo': 'Permission denied. You are not the creator.',
+      'secret': (() => {
+        const now = new Date();
+        const month = now.getMonth();
+        const date = now.getDate();
+        
+        if (month === 11) {
+          if (date >= 12 && date <= 30) return 'скоро новый год йоу';
+          if (date === 31) return 'с новым годом гайс';
+        } else if (month === 0) {
+          if (date >= 12 && date <= 30) return 'скоро мой др!!!!';
+          if (date === 31) return 'это моё день рожденье! (задонатьте на бусти :( )';
+        }
+        return 'йоу гайс';
+      })()
+    };
+
+    function typeOutput(text, color = null) {
+      return new Promise(resolve => {
+        const outLine = document.createElement('div');
+        outLine.className = 'term-out';
+        if (color) outLine.style.color = color;
+        body.insertBefore(outLine, inputLine);
+        
+        let i = 0;
+        function typeChar() {
+          if (i < text.length) {
+            outLine.textContent += text.charAt(i);
+            i++;
+            body.scrollTop = body.scrollHeight;
+            setTimeout(typeChar, 15);
+          } else {
+            resolve();
+          }
+        }
+        typeChar();
+      });
+    }
+
+    input.addEventListener('keydown', async (e) => {
+      if (e.key === 'Enter') {
+        const val = input.value.trim().toLowerCase();
+        if (!val) return;
+
+        commandHistory.push(val);
+
+        const userLine = document.createElement('div');
+        userLine.className = 'term-line';
+        userLine.innerHTML = `<span class="term-prompt">sys@magz1m:~$</span> <span class="term-cmd">${input.value}</span>`;
+        body.insertBefore(userLine, inputLine);
+        input.value = '';
+
+        if (val === 'clear') {
+          while (body.firstChild && body.firstChild !== inputLine) body.removeChild(body.firstChild);
+        } else if (val === 'history') {
+          await typeOutput(`История: ${commandHistory.join(', ')}`);
+        } else if (val === 'sudo' || val === 'secret' || val === 'ascii') {
+          await typeOutput(commands[val], val === 'sudo' ? '#ff5f56' : (val === 'secret' ? '#4de2c5' : '#a6b2d1'));
+        } else if (commands[val]) {
+          await typeOutput(commands[val]);
+        } else if (val.startsWith('echo ')) {
+          await typeOutput(val.substring(5));
+        } else {
+          await typeOutput(`Command not found: ${val}. Type 'help' for a list.`, '#ff5f56');
+        }
+      }
+    });
+  }
+});
+</script>
+</body>
+</html>
