@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>magz1m — космическое био</title>
+<title>magz1m Био</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Orbitron:wght@400;600;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
@@ -28,6 +28,7 @@
     --glass-blur: blur(24px);
     --smooth: cubic-bezier(0.22, 1, 0.36, 1);
     --glitch-text: 'МАГЗИМ';
+    --danger: #ff2a2a;
   }
 
   ::-webkit-scrollbar { width: 10px; }
@@ -90,13 +91,9 @@
 
   /* ===== CLICK WAVES ===== */
   .click-wave {
-    position: fixed;
-    border: 2px solid var(--accent-3);
-    border-radius: 50%;
-    pointer-events: none;
-    transform: translate(-50%, -50%);
-    animation: waveAnim 0.8s ease-out forwards;
-    z-index: 9998;
+    position: fixed; border: 2px solid var(--accent-3); border-radius: 50%;
+    pointer-events: none; transform: translate(-50%, -50%);
+    animation: waveAnim 0.8s ease-out forwards; z-index: 9998;
   }
   @keyframes waveAnim {
     0% { width: 0px; height: 0px; opacity: 1; }
@@ -106,7 +103,7 @@
   /* ===== CUSTOM CURSOR ===== */
   .cursor-dot {
     position: fixed; top: 0; left: 0; width: 20px; height: 20px;
-    pointer-events: none; z-index: 10000;
+    pointer-events: none; z-index: 1000000;
     transform: translate(-50%, -50%);
     transition: width 0.2s, height 0.2s;
   }
@@ -118,8 +115,7 @@
   .cursor-dot .center-dot {
     position: absolute; top: 50%; left: 50%; width: 6px; height: 6px;
     background: #fff; border-radius: 50%; transform: translate(-50%, -50%);
-    box-shadow: 0 0 10px var(--accent);
-    transition: transform 0.2s;
+    box-shadow: 0 0 10px var(--accent); transition: transform 0.2s;
   }
   .cursor-dot.hovering { width: 30px; height: 30px; }
   .cursor-dot.hovering .center-dot { background: var(--accent-2); box-shadow: 0 0 15px var(--accent-2); }
@@ -127,10 +123,10 @@
   .cursor-glow {
     position: fixed; top: 0; left: 0; width: 300px; height: 300px;
     background: radial-gradient(circle, rgba(110,168,255,0.08) 0%, transparent 70%);
-    border-radius: 50%; pointer-events: none; z-index: 9999;
+    border-radius: 50%; pointer-events: none; z-index: 999999;
     transform: translate(-50%, -50%); transition: transform 0.1s ease-out;
   }
-  a, button, .av, .card, .chip, .social, .terminal, .term-input, .term-body, .thanks-item { cursor: none !important; }
+  a, button, .av, .card, .chip, .social, .terminal, .term-input, .term-body, .thanks-item, .modal-close, .action-btn, input, .reg-input, .reg-submit, .ban-btn, .tech-item { cursor: none !important; }
 
   /* ===== SCROLL PROGRESS ===== */
   #scroll-progress {
@@ -148,16 +144,11 @@
     background: rgba(10,13,31,0.8); border: 1px solid var(--accent);
     color: var(--accent); padding: 10px 15px; border-radius: 8px;
     font-weight: 700; font-family: 'Orbitron', sans-serif; backdrop-filter: blur(10px);
-    transition: all 0.3s; display: grid; place-items: center;
+    transition: all 0.3s; display: flex; align-items: center; justify-content: center;
   }
   .floating-btn:hover { background: var(--accent); color: #000; box-shadow: 0 0 20px var(--accent); }
-  .floating-btn.lang { 
-    width: 44px; height: 44px; padding: 0; 
-    display: flex; align-items: center; justify-content: center;
-    font-size: 0.95rem; line-height: 1;
-  }
-  
-  .floating-btn.music { width: 44px; height: 44px; padding: 0; position: relative; display: flex; align-items: center; justify-content: center; }
+  .floating-btn.lang { width: 44px; height: 44px; font-size: 0.95rem; line-height: 1; }
+  .floating-btn.music { width: 44px; height: 44px; padding: 0; position: relative; }
   .floating-btn.music svg { width: 20px; height: 20px; fill: currentColor; }
   
   .equalizer {
@@ -167,12 +158,10 @@
   .equalizer span:nth-child(1) { height: 100%; animation-delay: 0s; }
   .equalizer span:nth-child(2) { height: 60%; animation-delay: 0.2s; }
   .equalizer span:nth-child(3) { height: 80%; animation-delay: 0.4s; }
-  
   .music.playing .equalizer { opacity: 1; }
   .music.playing .music-icon-play { display: none; }
   .music:not(.playing) .music-icon-pause { display: none; }
   .music:not(.playing) .equalizer { display: none; }
-
   @keyframes bounce { 0% { transform: scaleY(0.3); } 100% { transform: scaleY(1); } }
 
   .timezone-widget {
@@ -202,10 +191,9 @@
     position: relative; border-radius: 50%; padding: 3px;
     background: linear-gradient(135deg, rgba(110,168,255,0.5), rgba(181,107,255,0.5), rgba(77,226,197,0.5));
     transition: transform 0.4s var(--smooth), box-shadow 0.4s var(--smooth);
-    flex-shrink: 0;
+    flex-shrink: 0; cursor: pointer;
   }
   .av:hover { transform: scale(1.08) translateY(-5px); box-shadow: 0 15px 35px -10px rgba(110,168,255,0.6); }
-  
   .av.spin-anim { animation: spinFlip 0.8s cubic-bezier(0.4, 0, 0.2, 1); }
   @keyframes spinFlip {
     0% { transform: rotate(0) scale(1); }
@@ -236,8 +224,7 @@
     font-family: 'Orbitron', sans-serif; font-size: clamp(3rem, 8vw, 5rem); font-weight: 800; letter-spacing: 0.05em; line-height: 1.05;
     color: #fff;
     text-shadow: 2px 2px 0 var(--accent-2), 4px 4px 0 #3d5bff, 6px 6px 15px rgba(0,0,0,0.8);
-    transition: all 0.3s ease;
-    position: relative;
+    transition: all 0.3s ease; position: relative;
   }
   h1.name:hover {
     text-shadow: 2px 2px 0 var(--accent-2), 4px 4px 0 #3d5bff, 8px 8px 25px rgba(110,168,255,0.6);
@@ -266,12 +253,8 @@
 
   .gradient-text {
     background: linear-gradient(90deg, var(--accent), var(--accent-2), var(--accent-3));
-    background-size: 200% auto;
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
-    animation: shine 3s linear infinite;
-    font-weight: 700;
+    background-size: 200% auto; -webkit-background-clip: text; background-clip: text;
+    -webkit-text-fill-color: transparent; animation: shine 3s linear infinite; font-weight: 700;
   }
   @keyframes shine { to { background-position: 200% center; } }
 
@@ -279,10 +262,8 @@
   .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
   .card {
     position: relative; padding: 26px 24px; border-radius: 20px;
-    background: var(--glass-bg);
-    border: 1px solid var(--glass-border); backdrop-filter: var(--glass-blur);
-    overflow: hidden; 
-    transition: border-color 0.4s, box-shadow 0.4s, transform 0.2s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    background: var(--glass-bg); border: 1px solid var(--glass-border); backdrop-filter: var(--glass-blur);
+    overflow: hidden; transition: border-color 0.4s, box-shadow 0.4s, transform 0.2s cubic-bezier(0.25, 0.46, 0.45, 0.94);
     transform-style: preserve-3d; will-change: transform;
   }
   .card.pulse { animation: cardPulse 3s infinite alternate ease-in-out; }
@@ -298,36 +279,53 @@
   .card h3 { font-size: 1.15rem; font-weight: 600; margin-bottom: 8px; color: #fff; }
   .card p { font-size: 0.95rem; line-height: 1.6; color: var(--muted); }
 
-  /* ===== AI TOOLS ===== */
-  .ai-tools { display: flex; gap: 20px; flex-wrap: wrap; justify-content: center; margin-top: 20px; }
-  .ai-tool { text-align: center; display: flex; flex-direction: column; align-items: center; }
-  .ai-tool img {
-    width: 50px; height: 50px; flex: 0 0 50px;
-    border-radius: 50%; border: 2px solid var(--accent); padding: 2px;
-    transition: transform 0.3s, opacity 0.8s; object-fit: cover; background: #0a0d1f;
-    display: block; max-width: 50px; max-height: 50px;
-    opacity: 0;
+  /* ===== КРАСИВОЕ МЕНЮ ТЕХНОЛОГИЙ (КЛИКАБЕЛЬНОЕ) ===== */
+  .tech-menu { display: flex; flex-direction: column; gap: 30px; }
+  .tech-category-title {
+    font-family: 'Orbitron', sans-serif; font-size: 0.9rem; color: var(--accent-3);
+    text-transform: uppercase; letter-spacing: 0.15em; margin-bottom: 15px; display: flex; align-items: center; gap: 10px;
   }
-  .ai-tool img.loaded { opacity: 1; }
-  .ai-tool:hover img { transform: scale(1.1) rotate(5deg); border-color: var(--accent-3); }
-  .ai-tool span { display: block; margin-top: 8px; font-size: 0.8rem; color: var(--muted); }
+  .tech-category-title::after { content: ''; flex: 1; height: 1px; background: linear-gradient(90deg, rgba(77,226,197,0.3), transparent); }
 
-  /* ===== CHIPS ===== */
-  .chips { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 20px; }
-  .chip {
-    display: inline-flex; align-items: center; gap: 10px; padding: 10px 18px; border-radius: 999px; font-size: 0.9rem; font-weight: 500; color: #eaf0ff;
-    background: var(--glass-bg); border: 1px solid var(--glass-border); transition: all 0.3s; backdrop-filter: var(--glass-blur); position: relative; overflow: hidden;
+  .tech-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 15px;
   }
-  .chip::after { content: ''; position: absolute; top: 0; left: -100%; width: 50%; height: 100%; background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent); transform: skewX(-20deg); }
-  .chip:hover::after { left: 200%; transition: left 0.6s; }
-  .chip:hover { transform: translateY(-4px); border-color: var(--accent); box-shadow: 0 10px 25px -10px rgba(110,168,255,0.6); color: #fff; }
-  .chip svg { width: 18px; height: 18px; fill: currentColor; }
+
+  .tech-item {
+    display: flex; align-items: center; gap: 15px; padding: 15px 20px;
+    background: var(--glass-bg); border: 1px solid var(--glass-border); border-radius: 16px;
+    backdrop-filter: var(--glass-blur); transition: all 0.3s var(--smooth);
+    position: relative; overflow: hidden; cursor: pointer;
+  }
+  .tech-item:hover {
+    transform: translateY(-5px) scale(1.02);
+    border-color: var(--accent);
+    box-shadow: 0 10px 30px -10px rgba(110,168,255,0.4);
+    background: rgba(110, 168, 255, 0.05);
+  }
+  .tech-item::before {
+    content: ''; position: absolute; inset: 0; background: radial-gradient(circle at 100% 0%, rgba(110,168,255,0.1), transparent 50%); opacity: 0; transition: opacity 0.3s;
+  }
+  .tech-item:hover::before { opacity: 1; }
+
+  .tech-icon {
+    width: 48px; height: 48px; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    border-radius: 12px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.1);
+    transition: transform 0.3s;
+  }
+  .tech-item:hover .tech-icon { transform: scale(1.1) rotate(-5deg); }
+  .tech-icon svg { width: 26px; height: 26px; fill: currentColor; }
+  .tech-icon img { width: 100%; height: 100%; border-radius: 10px; object-fit: cover; }
+
+  .tech-info h4 { font-size: 1.05rem; color: #fff; margin-bottom: 2px; }
+  .tech-info p { font-size: 0.75rem; color: var(--muted); }
 
   /* ===== ТЕРМИНАЛ ===== */
   .terminal {
     background: var(--glass-bg); border-radius: 16px; border: 1px solid var(--glass-border);
     overflow: hidden; margin-top: 25px; box-shadow: 0 20px 40px -20px rgba(0,0,0,0.9);
-    position: relative; backdrop-filter: var(--glass-blur);
+    position: relative; backdrop-filter: var(--glass-blur); cursor: text !important;
   }
   .terminal::after { content: ''; position: absolute; inset: 0; border-radius: 16px; box-shadow: inset 0 0 20px rgba(110,168,255,0.1); pointer-events: none; }
   .term-header { background: rgba(255,255,255,0.03); padding: 12px 16px; display: flex; align-items: center; gap: 8px; border-bottom: 1px solid var(--glass-border); }
@@ -341,22 +339,14 @@
   .term-cmd { color: #fff; }
   .term-out { color: var(--muted); margin-left: 20px; white-space: pre-wrap; }
   .term-input-line { display: flex; gap: 10px; margin-top: 5px; }
-  .term-input { background: transparent; border: none; outline: none; color: #fff; font-family: 'JetBrains Mono', monospace; font-size: 0.9rem; flex: 1; }
+  .term-input { background: transparent; border: none; outline: none; color: #fff; font-family: 'JetBrains Mono', monospace; font-size: 0.9rem; flex: 1; cursor: none !important; }
   .term-blink { animation: blinkColor 2s step-end infinite; }
-  @keyframes blinkColor {
-    0%, 100% { color: var(--accent-3); opacity: 1; }
-    50% { color: var(--accent-2); opacity: 0; }
-  }
+  @keyframes blinkColor { 0%, 100% { color: var(--accent-3); opacity: 1; } 50% { color: var(--accent-2); opacity: 0; } }
 
   /* ===== TIMELINE ===== */
   .timeline { display: flex; flex-direction: column; gap: 20px; position: relative; padding-left: 30px; }
-  .timeline::before {
-    content: ''; position: absolute; left: 8px; top: 0; width: 2px; height: 0;
-    background: linear-gradient(to bottom, var(--accent), var(--accent-2), transparent);
-    transition: height 2s ease-out;
-  }
+  .timeline::before { content: ''; position: absolute; left: 8px; top: 0; width: 2px; height: 0; background: linear-gradient(to bottom, var(--accent), var(--accent-2), transparent); transition: height 2s ease-out; }
   .timeline.drawn::before { height: 100%; }
-  
   .tl-item { position: relative; background: var(--glass-bg); border: 1px solid var(--glass-border); border-radius: 12px; padding: 16px 20px; backdrop-filter: var(--glass-blur); transition: transform 0.3s; }
   .tl-item:hover { transform: translateX(5px); border-color: var(--accent); }
   .tl-item::before { content: ''; position: absolute; left: -27px; top: 24px; width: 10px; height: 10px; background: var(--bg); border: 2px solid var(--accent); border-radius: 50%; box-shadow: 0 0 10px var(--accent); }
@@ -365,85 +355,41 @@
   .tl-item p { font-size: 0.9rem; color: var(--muted); }
 
   /* ===== BIRTHDAY ===== */
-  .birthday-widget {
-    display: flex; flex-direction: column; align-items: center; justify-content: center;
-    padding: 30px; border-radius: 20px; background: linear-gradient(135deg, rgba(181,107,255,0.1), rgba(110,168,255,0.1));
-    border: 1px solid var(--accent-2); text-align: center; position: relative; overflow: hidden;
-  }
+  .birthday-widget { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 30px; border-radius: 20px; background: linear-gradient(135deg, rgba(181,107,255,0.1), rgba(110,168,255,0.1)); border: 1px solid var(--accent-2); text-align: center; position: relative; overflow: hidden; }
   .birthday-widget::before { content: '🎂'; position: absolute; top: -20px; left: -20px; font-size: 100px; opacity: 0.05; }
   .timer-grid { display: flex; gap: 15px; margin-top: 15px; }
   .timer-box { background: rgba(0,0,0,0.4); padding: 10px 15px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.1); min-width: 70px; }
   .timer-val { font-family: 'JetBrains Mono', monospace; font-size: 1.5rem; font-weight: 700; color: var(--accent-3); display: block; }
   .timer-label { font-size: 0.7rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.1em; }
 
-  /* ===== THANKS (Анимация) ===== */
+  /* ===== THANKS ===== */
   .thanks-list { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 20px; }
-  .thanks-item { 
-    padding: 8px 16px; background: rgba(110,168,255,0.1); border: 1px solid var(--accent); border-radius: 999px; font-weight: 600; color: var(--accent-3); 
-    transition: all 0.3s var(--smooth);
-  }
-  .thanks-item:hover { 
-    background: var(--accent); 
-    color: #000; 
-    transform: translateY(-4px) scale(1.05); 
-    box-shadow: 0 10px 20px -5px rgba(110,168,255,0.5); 
-  }
+  .thanks-item { padding: 8px 16px; background: rgba(110,168,255,0.1); border: 1px solid var(--accent); border-radius: 999px; font-weight: 600; color: var(--accent-3); transition: all 0.3s var(--smooth); cursor: pointer; }
+  .thanks-item:hover { background: var(--accent); color: #000; transform: translateY(-4px) scale(1.05); box-shadow: 0 10px 20px -5px rgba(110,168,255,0.5); }
 
-  /* ===== BUTTONS ===== */
+  /* ===== BUTTONS & SOCIALS ===== */
   .action-buttons { display: flex; flex-wrap: wrap; gap: 15px; justify-content: center; margin-top: 20px; }
   .action-btn {
     display: inline-flex; align-items: center; gap: 10px; padding: 12px 24px; border-radius: 12px;
     text-decoration: none; color: #fff; font-weight: 600; font-size: 1rem; border: 1px solid var(--accent);
     background: linear-gradient(120deg, rgba(110,168,255,0.2), rgba(181,107,255,0.2), rgba(77,226,197,0.2));
-    background-size: 200% 200%;
-    animation: gradientMove 3s ease infinite;
+    background-size: 200% 200%; animation: gradientMove 3s ease infinite;
     transition: all 0.3s; cursor: pointer; position: relative; overflow: hidden;
   }
-  @keyframes gradientMove {
-    0% { background-position: 0% 50%; }
-    50% { background-position: 100% 50%; }
-    100% { background-position: 0% 50%; }
-  }
+  @keyframes gradientMove { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
   .action-btn:hover { color: #000; box-shadow: 0 0 20px var(--accent); transform: translateY(-3px); background: var(--accent); }
+  .action-btn.boosty { border-color: #ff8b5c; background: rgba(255,139,92,0.1); }
+  .action-btn.boosty:hover { background: #ff8b5c; box-shadow: 0 0 20px #ff8b5c; }
 
-  /* ===== ROCKET ===== */
-  #rocket-btn {
-    position: fixed; bottom: 30px; left: 30px; width: 50px; height: 50px;
-    background: var(--accent); border-radius: 50%; display: grid; place-items: center;
-    z-index: 99; cursor: pointer; box-shadow: 0 0 20px var(--accent);
-    opacity: 0; pointer-events: none; transition: all 0.4s var(--smooth); border: none;
-  }
-  #rocket-btn.show { opacity: 1; pointer-events: auto; }
-  #rocket-btn:hover { transform: translateY(-5px) scale(1.1); box-shadow: 0 0 30px var(--accent); }
-  #rocket-btn svg { width: 24px; height: 24px; fill: #000; transition: transform 0.3s; }
-  #rocket-btn:hover svg { transform: translateY(-2px); }
-  
-  #rocket-btn::after {
-    content: ''; position: absolute; bottom: -5px; left: 50%; transform: translateX(-50%);
-    width: 14px; height: 20px; background: linear-gradient(to top, transparent, rgba(255,255,255,0.8));
-    filter: blur(4px); opacity: 0; transition: opacity 0.3s; border-radius: 50%; z-index: -1;
-  }
-  #rocket-btn:hover::after { opacity: 1; animation: smoke 0.2s infinite alternate; }
-  @keyframes smoke {
-    0% { height: 20px; opacity: 1; width: 14px; }
-    100% { height: 40px; opacity: 0; width: 24px; }
-  }
-
-  /* ===== SOCIALS ===== */
   .socials { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-top: 30px; }
   .social {
     display: flex; align-items: center; gap: 16px; padding: 16px 20px; border-radius: 18px;
     text-decoration: none; color: var(--text); background: var(--glass-bg);
     border: 1px solid var(--glass-border); backdrop-filter: var(--glass-blur); 
     transition: transform 0.3s var(--smooth), box-shadow 0.3s var(--smooth); 
-    position: relative; overflow: hidden;
+    position: relative; overflow: hidden; cursor: pointer;
   }
-  .social:hover { 
-    transform: translateY(-4px); 
-    outline: 1px solid var(--accent); 
-    outline-offset: -1px; 
-    box-shadow: 0 20px 40px -20px rgba(110,168,255,0.5); 
-  }
+  .social:hover { transform: translateY(-4px); outline: 1px solid var(--accent); outline-offset: -1px; box-shadow: 0 20px 40px -20px rgba(110,168,255,0.5); }
   
   .social .s-icon { flex: 0 0 44px; width: 44px; height: 44px; display: grid; place-items: center; border-radius: 12px; background: rgba(110,168,255,0.1); border: 1px solid rgba(110,168,255,0.2); color: var(--accent); transition: transform 0.4s var(--smooth); }
   .social:hover .s-icon { background: rgba(110,168,255,0.2); color: #fff; transform: scale(1.1); }
@@ -452,36 +398,22 @@
   .social .s-label { font-size: 0.75rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
   .social .s-value { font-size: 1rem; font-weight: 600; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
-  /* Анимации для соцсетей */
+  /* Roblox специфичный размер и уменьшенный ромбик */
+  .social.roblox .s-icon svg { width: 30px; height: 30px; }
+
   .social.roblox:hover .s-icon svg { animation: spin3D 1.5s ease-in-out infinite; }
   .social.steam:hover .s-icon svg { animation: bounce 0.5s infinite alternate; }
   .social.youtube:hover .s-icon svg { animation: pulse 0.5s infinite alternate; }
   .social.tiktok:hover .s-icon svg { animation: shake 0.5s infinite; }
   .social.github:hover .s-icon svg { animation: pop 0.3s forwards; }
-  .social.boosty:hover .s-icon svg { animation: glowIcon 0.5s infinite alternate; }
   .social.discord:hover .s-icon svg, .social.discord-server:hover .s-icon svg { animation: wobble 0.5s infinite alternate; }
 
-  @keyframes spin3D {
-    0% { transform: rotateY(0) scale(1); }
-    50% { transform: rotateY(180deg) scale(1.2); }
-    100% { transform: rotateY(360deg) scale(1); }
-  }
+  @keyframes spin3D { 0% { transform: rotateY(0) scale(1); } 50% { transform: rotateY(180deg) scale(1.2); } 100% { transform: rotateY(360deg) scale(1); } }
   @keyframes pulse { 100% { transform: scale(1.2); } }
   @keyframes shake { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(10deg); } 75% { transform: rotate(-10deg); } }
   @keyframes pop { 100% { transform: scale(1.2); } }
   @keyframes glowIcon { 100% { filter: drop-shadow(0 0 8px var(--accent)); color: var(--accent); } }
   @keyframes wobble { 0% { transform: rotate(0); } 100% { transform: rotate(15deg); } }
-
-  /* ===== RIPPLE ===== */
-  .ripple {
-    position: absolute; width: 20px; height: 20px;
-    background: rgba(255,255,255,0.4); border-radius: 50%;
-    pointer-events: none; transform: translate(-50%, -50%) scale(0);
-    animation: rippleAnim 0.6s linear;
-  }
-  @keyframes rippleAnim {
-    to { transform: translate(-50%, -50%) scale(10); opacity: 0; }
-  }
 
   /* ===== FOOTER ===== */
   footer { margin-top: 80px; padding-top: 30px; border-top: 1px dashed rgba(110,168,255,0.2); text-align: center; font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; color: var(--muted); line-height: 1.8; position: relative; }
@@ -490,6 +422,96 @@
   /* ===== REVEAL ===== */
   .reveal { opacity: 1; transform: translateY(0); transition: opacity 0.8s var(--smooth), transform 0.8s var(--smooth); }
   .reveal.hidden-init { opacity: 0; transform: translateY(30px); }
+
+  /* ================= МОДАЛЬНЫЕ ОКНА ================= */
+  .overlay {
+    position: fixed; inset: 0; display: flex; align-items: center; justify-content: center;
+    opacity: 0; pointer-events: none; transition: opacity 0.3s var(--smooth); z-index: 100000;
+  }
+  .overlay.active { opacity: 1; pointer-events: auto; }
+  .modal-box {
+    padding: 30px; border-radius: 20px; text-align: center; position: relative;
+    transform: translateY(20px) scale(0.95); transition: transform 0.3s var(--smooth);
+    width: 90%; max-width: 400px;
+  }
+  .overlay.active .modal-box { transform: translateY(0) scale(1); }
+  
+  .modal-close {
+    position: absolute; top: 15px; right: 20px; background: none; border: none;
+    color: var(--muted); font-size: 28px; line-height: 1; cursor: pointer; transition: color 0.3s, transform 0.3s; z-index: 10;
+  }
+  .modal-close:hover { color: #ff5f56; transform: rotate(90deg); }
+
+  /* --- ПРОФИЛИ --- */
+  .profile-overlay { background: rgba(5, 6, 15, 0.7); backdrop-filter: blur(12px); }
+  .profile-content {
+    background: var(--glass-bg); border: 1px solid var(--accent);
+    box-shadow: 0 20px 60px rgba(110, 168, 255, 0.15); padding: 40px 30px;
+  }
+  .modal-avatar-wrap { width: 100px; height: 100px; margin: 0 auto 20px; border-radius: 50%; padding: 3px; background: linear-gradient(135deg, var(--accent), var(--accent-2)); box-shadow: 0 0 20px rgba(110, 168, 255, 0.4); }
+  .modal-avatar-wrap img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; background: var(--bg-2); }
+  
+  .modal-name { font-family: 'Orbitron', sans-serif; font-size: 1.6rem; color: #fff; margin-bottom: 5px; display: flex; align-items: center; justify-content: center; gap: 10px; }
+  .modal-role { font-size: 0.85rem; color: var(--accent-3); text-transform: uppercase; letter-spacing: 0.1em; font-weight: 600; margin-bottom: 15px; }
+  .modal-desc { font-size: 0.95rem; color: var(--muted); line-height: 1.6; margin-bottom: 15px; }
+
+  .magz-quote { background: rgba(0, 0, 0, 0.3); border-left: 3px solid var(--accent-2); padding: 10px 15px; border-radius: 0 8px 8px 0; text-align: left; margin-top: 15px; display: none; }
+  .magz-quote.active { display: block; }
+  .magz-quote .quote-label { font-size: 0.75rem; color: var(--accent-2); font-weight: 700; text-transform: uppercase; margin-bottom: 5px; }
+  .magz-quote .quote-text { font-style: italic; color: #fff; font-size: 1rem; }
+
+  /* --- ГАЛОЧКИ --- */
+  .badge { width: 24px; height: 24px; display: none; justify-content: center; align-items: center; flex-shrink: 0; }
+  .badge.active { display: flex; }
+  .badge svg { width: 16px; height: 16px; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; fill: none; }
+
+  .badge-crystal { background: linear-gradient(135deg, var(--accent), var(--accent-2)); border-radius: 4px; transform: rotate(45deg); color: #000; }
+  .badge-crystal svg { transform: rotate(-45deg); }
+  .badge-holo { border-radius: 50%; border: 2px solid var(--accent-3); background: rgba(77, 226, 197, 0.1); color: var(--accent-3); box-shadow: 0 0 10px rgba(77, 226, 197, 0.2); position: relative; overflow: hidden; }
+  .badge-holo::after { content: ''; position: absolute; top: -50%; left: -50%; width: 200%; height: 200%; background: linear-gradient(to right, transparent, rgba(255,255,255,0.4), transparent); transform: rotate(45deg); animation: shimmer 2s infinite; }
+  @keyframes shimmer { 0% { transform: translateX(-100%) rotate(45deg); } 100% { transform: translateX(100%) rotate(45deg); } }
+  
+  .badge-star { width: 28px; height: 28px; background: linear-gradient(135deg, #ffffff 0%, var(--accent) 40%, var(--accent-2) 100%); clip-path: polygon(50% 0%, 61% 39%, 100% 50%, 61% 61%, 50% 100%, 39% 61%, 0% 50%, 39% 39%); animation: starSpin 6s linear infinite, starPulse 2s ease-in-out infinite alternate; filter: drop-shadow(0 0 8px rgba(110, 168, 255, 0.8)); }
+  @keyframes starSpin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+  @keyframes starPulse { 0% { transform: scale(0.9); filter: drop-shadow(0 0 4px rgba(110,168,255,0.5)); } 100% { transform: scale(1.15); filter: drop-shadow(0 0 15px rgba(181,107,255,0.9)); } }
+  .badge-star svg { display: none; }
+
+  .badge-minimal { border-radius: 50%; background: var(--accent); color: #fff; box-shadow: 0 0 10px var(--accent); }
+  .badge-orbit { border-radius: 50%; border: 2px solid var(--accent-2); color: #fff; position: relative; }
+  .badge-orbit::before { content: ''; position: absolute; inset: -5px; border-radius: 50%; border: 2px dashed var(--accent-3); animation: spinOrbit 3s linear infinite; }
+  @keyframes spinOrbit { 100% { transform: rotate(360deg); } }
+
+  /* --- РЕГИСТРАЦИЯ --- */
+  .reg-overlay { background: rgba(5, 6, 15, 0.8); backdrop-filter: blur(12px); }
+  .reg-box { background: linear-gradient(160deg, rgba(20, 26, 54, 0.8), rgba(10, 13, 31, 0.9)); border: 1px solid rgba(110, 168, 255, 0.3); box-shadow: 0 20px 60px rgba(0,0,0,0.6), inset 0 0 30px rgba(110, 168, 255, 0.05); }
+  .reg-box::before { content: ''; position: absolute; inset: -2px; z-index: -1; border-radius: 22px; background: linear-gradient(45deg, var(--accent), var(--accent-2), var(--accent-3), var(--accent)); background-size: 300% 300%; animation: borderGlow 4s linear infinite; opacity: 0.4; filter: blur(8px); }
+  @keyframes borderGlow { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+  .reg-icon { font-size: 3rem; margin-bottom: 15px; color: var(--accent); filter: drop-shadow(0 0 10px var(--accent)); }
+  .reg-box h2 { font-family: 'Orbitron', sans-serif; margin-bottom: 25px; color: #fff; letter-spacing: 0.05em; }
+  .reg-input { width: 100%; padding: 15px; background: rgba(0,0,0,0.4); border: 2px solid rgba(110, 168, 255, 0.2); border-radius: 10px; color: #fff; font-family: 'JetBrains Mono', monospace; font-size: 1rem; outline: none; margin-bottom: 25px; transition: all 0.3s var(--smooth); }
+  .reg-input:focus { border-color: var(--accent); box-shadow: 0 0 20px rgba(110, 168, 255, 0.2); background: rgba(0,0,0,0.6); }
+  .reg-submit { width: 100%; padding: 15px; background: linear-gradient(90deg, var(--accent), var(--accent-2)); color: #000; font-weight: 800; border: none; border-radius: 10px; cursor: pointer; font-family: 'Orbitron', sans-serif; font-size: 1rem; transition: all 0.3s var(--smooth); letter-spacing: 0.05em; }
+  .reg-submit:hover { box-shadow: 0 0 25px rgba(110, 168, 255, 0.6); transform: translateY(-2px); background: linear-gradient(90deg, #fff, #fff); }
+  .reg-success { display: none; flex-direction: column; align-items: center; justify-content: center; }
+  .reg-success .spinner { width: 40px; height: 40px; border: 3px solid rgba(77, 226, 197, 0.2); border-top-color: var(--accent-3); border-radius: 50%; animation: spin 1s linear infinite; margin-bottom: 20px; }
+  @keyframes spin { 100% { transform: rotate(360deg); } }
+  .reg-success h2 { color: var(--accent-3); margin-bottom: 10px; font-size: 1.2rem; }
+  .joke-text { font-size: 0.7rem; margin-top: 20px; opacity: 0.4; font-family: 'JetBrains Mono', monospace; }
+
+  /* --- БАН --- */
+  .ban-overlay { background: rgba(50, 50, 50, 0.5); backdrop-filter: blur(4px); z-index: 100001; }
+  .ban-box { background: #0a0000; border: 2px solid var(--danger); box-shadow: 0 0 60px rgba(255, 42, 42, 0.4), inset 0 0 40px rgba(255, 42, 42, 0.1); color: #fff; overflow: hidden; animation: shake 0.6s cubic-bezier(.36,.07,.19,.97) both; }
+  .ban-box::before { content: ''; position: absolute; inset: 0; z-index: 0; pointer-events: none; background: repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,0,0,0.3) 2px, rgba(0,0,0,0.3) 4px); opacity: 0.5; }
+  .ban-box::after { content: ''; position: absolute; inset: 0; z-index: 0; pointer-events: none; box-shadow: inset 0 0 80px rgba(255, 42, 42, 0.3); }
+  .ban-content { position: relative; z-index: 1; }
+  .ban-header { background: var(--danger); color: #000; font-family: 'JetBrains Mono', monospace; padding: 8px 15px; font-weight: bold; font-size: 0.8rem; text-align: left; display: flex; justify-content: space-between; margin: -30px -30px 25px -30px; border-radius: 18px 18px 0 0; letter-spacing: 0.1em; }
+  .ban-box h2 { font-family: 'Orbitron', sans-serif; font-size: 1.8rem; color: var(--danger); margin-bottom: 15px; text-shadow: 0 0 15px rgba(255, 42, 42, 0.6); animation: glitchText 2s infinite alternate; }
+  @keyframes glitchText { 0% { text-shadow: 0 0 10px var(--danger); transform: translate(0); } 20% { text-shadow: -2px 0 var(--accent-3), 2px 0 var(--danger); transform: translate(1px, 1px); } 40% { text-shadow: 2px 0 var(--accent-3), -2px 0 var(--danger); transform: translate(-1px, -1px); } 60% { text-shadow: 0 0 15px var(--danger); transform: translate(0); } 100% { text-shadow: 0 0 15px var(--danger); transform: translate(0); } }
+  .ban-box p { font-size: 0.95rem; line-height: 1.6; margin-bottom: 25px; color: #ffcccc; font-family: 'JetBrains Mono', monospace; }
+  .ban-btn { background: transparent; border: 2px solid var(--danger); color: var(--danger); padding: 12px 30px; font-weight: bold; border-radius: 8px; cursor: pointer; transition: all 0.3s; font-family: 'Orbitron', sans-serif; letter-spacing: 0.1em; animation: btnPulse 1.5s infinite alternate; }
+  @keyframes btnPulse { 0% { box-shadow: 0 0 5px rgba(255, 42, 42, 0.2); } 100% { box-shadow: 0 0 20px rgba(255, 42, 42, 0.6); } }
+  .ban-btn:hover { background: var(--danger); color: #000; animation: none; box-shadow: 0 0 30px var(--danger); }
+  @keyframes shake { 10%, 90% { transform: translate3d(-2px, 0, 0); } 20%, 80% { transform: translate3d(4px, 0, 0); } 30%, 50%, 70% { transform: translate3d(-6px, 0, 0); } 40%, 60% { transform: translate3d(6px, 0, 0); } }
 
   /* ===== MOBILE ===== */
   @media (max-width: 768px) {
@@ -503,6 +525,7 @@
     .floating-controls { bottom: 20px; right: 20px; }
     .timezone-widget { top: 15px; right: 15px; }
     .socials { grid-template-columns: 1fr; }
+    .tech-grid { grid-template-columns: 1fr; }
   }
 </style>
 </head>
@@ -545,8 +568,8 @@
 <div class="noise"></div>
 
 <!-- Rocket Up -->
-<button id="rocket-btn" aria-label="Наверх" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">
-  <svg viewBox="0 0 24 24"><path d="M12 2L2 22l10-5 10 5-10-20z"/></svg>
+<button id="rocket-btn" aria-label="Наверх" onclick="window.scrollTo({top: 0, behavior: 'smooth'})" style="position: fixed; bottom: 30px; left: 30px; width: 50px; height: 50px; background: var(--accent); border-radius: 50%; display: grid; place-items: center; z-index: 99; cursor: pointer; box-shadow: 0 0 20px var(--accent); opacity: 0; pointer-events: none; transition: all 0.4s var(--smooth); border: none;">
+  <svg viewBox="0 0 24 24" style="width: 24px; height: 24px; fill: #000;"><path d="M12 2L2 22l10-5 10 5-10-20z"/></svg>
 </button>
 
 <div class="wrap">
@@ -557,15 +580,15 @@
       <div class="orbit-ring r1"></div>
       <div class="orbit-ring r2"></div>
       <div class="avatars" id="main-avatars">
-        <div class="av side">
+        <div class="av side" data-profile="deepseek">
           <div class="av-inner"><img src="https://raw.githubusercontent.com/magz1m/magz1m-projects-assets/main/deepseek-avatar-fix.png" alt="DeepSeek" onload="this.classList.add('loaded')"></div>
           <span class="av-tag">DeepSeek</span>
         </div>
-        <div class="av main">
+        <div class="av main" data-profile="magz1m">
           <div class="av-inner"><img src="https://raw.githubusercontent.com/magz1m/quantai-assets/main/magz1m-avatar.png" alt="magz1m" onload="this.classList.add('loaded')"></div>
           <span class="av-tag">magz1m</span>
         </div>
-        <div class="av side">
+        <div class="av side" data-profile="harness">
           <div class="av-inner"><img src="https://raw.githubusercontent.com/magz1m/quantai-assets/main/deepseek-harness-avatar.png" alt="DeepSeek Harness" onload="this.classList.add('loaded')"></div>
           <span class="av-tag">Harness</span>
         </div>
@@ -635,41 +658,112 @@
         <span class="chip" data-ru='"Сделай мне как-бы Checker для Roblox Executor(ов)"' data-en='"Make me a Checker for Roblox Executors"'>"Сделай мне как-бы Checker для Roblox Executor(ов)"</span>
         <span class="chip" data-ru='"Напиши скрипт на Python для автоматизации"' data-en='"Write a Python script for automation"'>"Напиши скрипт на Python для автоматизации"</span>
       </div>
-      <div class="ai-tools">
-        <div class="ai-tool"><img src="https://raw.githubusercontent.com/magz1m/magz1m-projects-assets/main/deepseek-avatar-fix.png" alt="DeepSeek" onload="this.classList.add('loaded')"><span>DeepSeek</span></div>
-        <div class="ai-tool"><img src="https://raw.githubusercontent.com/magz1m/magz1m-projects-assets/main/chatgpt-avatar.png" alt="ChatGPT" onload="this.classList.add('loaded')"><span>ChatGPT</span></div>
-        <div class="ai-tool"><img src="https://raw.githubusercontent.com/magz1m/magz1m-projects-assets/main/claude-avatar.png" alt="Claude" onload="this.classList.add('loaded')"><span>Claude</span></div>
-        <div class="ai-tool"><img src="https://raw.githubusercontent.com/magz1m/magz1m-projects-assets/main/gemini-avatar.png" alt="Gemini" onload="this.classList.add('loaded')"><span>Gemini</span></div>
-      </div>
     </div>
   </section>
 
-  <!-- ============ СТЕК ============ -->
+  <!-- ============ СТЕК (КЛИКАБЕЛЬНОЕ МЕНЮ) ============ -->
   <section class="reveal">
     <h2 class="section-title" data-ru="Мой стек" data-en="My Stack">Мой стек</h2>
-    <div class="chips">
-      <!-- Python -->
-      <span class="chip">
-        <svg viewBox="0 0 24 24"><path d="M11.914 0C5.82 0 6.2 2.656 6.2 2.656l.007 2.752h5.814v.826H3.9S0 5.789 0 11.969c0 6.18 3.403 5.96 3.403 5.96h2.03v-2.867s-.109-3.403 3.35-3.403h5.768s3.238.052 3.238-3.132V3.191S18.25 0 11.914 0zM8.708 1.85c.578 0 1.046.469 1.046 1.047 0 .578-.468 1.046-1.046 1.046-.578 0-1.047-.468-1.047-1.046 0-.578.469-1.047 1.047-1.047zM12.086 24c6.094 0 5.714-2.656 5.714-2.656l-.007-2.752h-5.814v-.826h8.121S24 18.211 24 12.031c0-6.18-3.403-5.96-3.403-5.96h-2.03v2.867s.109 3.403-3.35 3.403H9.45s-3.238-.052-3.238 3.132v5.336S5.75 24 12.086 24zm3.206-1.85c-.578 0-1.046-.469-1.046-1.047 0-.578.468-1.046 1.046-1.046.578 0 1.047.468 1.047 1.046 0 .578-.469 1.047-1.047 1.047z"/></svg> Python
-      </span>
-      <!-- Lua (Fixed Icon) -->
-      <span class="chip">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M15.5 8.5a3.5 3.5 0 1 0 0 7 7 7 0 1 1 0-7z" fill="currentColor"/></svg> Lua
-      </span>
-      <!-- HTML5 -->
-      <span class="chip">
-        <svg viewBox="0 0 24 24"><path d="M1.5 0h21l-1.91 21.563L11.977 24l-8.565-2.438L1.5 0zm7.031 9.75l-.232-2.718 10.059.003.23-2.622L5.412 4.41l.698 8.01h9.126l-.326 3.426-2.91.804-2.955-.81-.188-2.11H6.248l.33 4.171L12 19.351l5.379-1.443.744-8.157H8.531z"/></svg> HTML/CSS
-      </span>
-      <!-- Batch -->
-      <span class="chip">
-        <svg viewBox="0 0 24 24"><path d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zm3 5l-3 3 3 3 1.5-1.5L7 12l1.5-1.5L7 9zm6 6v2h5v-2h-5z"/></svg> Batch
-      </span>
-      <!-- DeepSeek (Fixed Icon) -->
-      <span class="chip">
-        <svg viewBox="0 0 24 24"><path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.08 2.45 7.58 5.94 9.13l1.5-2.58C6.8 17.35 5 14.86 5 12c0-3.86 3.14-7 7-7s7 3.14 7 7c0 2.86-1.8 5.35-4.44 6.55l1.5 2.58C19.55 19.58 22 16.08 22 12z"/><path d="M12 8c-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4-1.79-4-4-4z"/></svg> DeepSeek
-      </span>
-    </div>
     
+    <div class="tech-menu">
+      
+      <!-- Категория 1: Языки -->
+      <div class="tech-category">
+        <h3 class="tech-category-title" data-ru="Языки программирования" data-en="Programming Languages">Языки программирования</h3>
+        <div class="tech-grid">
+          
+          <div class="tech-item" data-profile="python">
+            <div class="tech-icon" style="color: #ffe873;">
+              <svg viewBox="0 0 24 24"><path d="M11.914 0C5.82 0 6.2 2.656 6.2 2.656l.007 2.752h5.814v.826H3.9S0 5.789 0 11.969c0 6.18 3.403 5.96 3.403 5.96h2.03v-2.867s-.109-3.403 3.35-3.403h5.768s3.238.052 3.238-3.132V3.191S18.25 0 11.914 0zM8.708 1.85c.578 0 1.046.469 1.046 1.047 0 .578-.468 1.046-1.046 1.046-.578 0-1.047-.468-1.047-1.046 0-.578.469-1.047 1.047-1.047zM12.086 24c6.094 0 5.714-2.656 5.714-2.656l-.007-2.752h-5.814v-.826h8.121S24 18.211 24 12.031c0-6.18-3.403-5.96-3.403-5.96h-2.03v2.867s.109 3.403-3.35 3.403H9.45s-3.238-.052-3.238 3.132v5.336S5.75 24 12.086 24zm3.206-1.85c-.578 0-1.046-.469-1.046-1.047 0-.578.468-1.046 1.046-1.046.578 0 1.047.468 1.047 1.046 0 .578-.469 1.047-1.047 1.047z"/></svg>
+            </div>
+            <div class="tech-info">
+              <h4>Python</h4>
+              <p data-ru="Скрипты и автоматизация" data-en="Scripts and automation">Скрипты и автоматизация</p>
+            </div>
+          </div>
+
+          <div class="tech-item" data-profile="lua">
+            <div class="tech-icon" style="color: #6ea8ff;">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M15.5 8.5a3.5 3.5 0 1 0 0 7 7 7 0 1 1 0-7z" fill="currentColor"/></svg>
+            </div>
+            <div class="tech-info">
+              <h4>Lua</h4>
+              <p data-ru="Roblox Studio и игры" data-en="Roblox Studio and games">Roblox Studio и игры</p>
+            </div>
+          </div>
+
+          <div class="tech-item" data-profile="html">
+            <div class="tech-icon" style="color: #ff8b5c;">
+              <svg viewBox="0 0 24 24"><path d="M1.5 0h21l-1.91 21.563L11.977 24l-8.565-2.438L1.5 0zm7.031 9.75l-.232-2.718 10.059.003.23-2.622L5.412 4.41l.698 8.01h9.126l-.326 3.426-2.91.804-2.955-.81-.188-2.11H6.248l.33 4.171L12 19.351l5.379-1.443.744-8.157H8.531z"/></svg>
+            </div>
+            <div class="tech-info">
+              <h4>HTML/CSS</h4>
+              <p data-ru="Вёрстка сайтов" data-en="Website layout">Вёрстка сайтов</p>
+            </div>
+          </div>
+
+          <div class="tech-item" data-profile="batch">
+            <div class="tech-icon" style="color: #4de2c5;">
+              <svg viewBox="0 0 24 24"><path d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zm3 5l-3 3 3 3 1.5-1.5L7 12l1.5-1.5L7 9zm6 6v2h5v-2h-5z"/></svg>
+            </div>
+            <div class="tech-info">
+              <h4>Batch</h4>
+              <p data-ru="Скрипты для Windows" data-en="Windows scripts">Скрипты для Windows</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Категория 2: Нейросети -->
+      <div class="tech-category">
+        <h3 class="tech-category-title" data-ru="Нейросети" data-en="Neural Networks">Нейросети</h3>
+        <div class="tech-grid">
+          
+          <div class="tech-item" data-profile="deepseek">
+            <div class="tech-icon">
+              <img src="https://raw.githubusercontent.com/magz1m/magz1m-projects-assets/main/deepseek-avatar-fix.png" alt="DeepSeek">
+            </div>
+            <div class="tech-info">
+              <h4>DeepSeek</h4>
+              <p data-ru="Генерация кода" data-en="Code generation">Генерация кода</p>
+            </div>
+          </div>
+
+          <div class="tech-item" data-profile="chatgpt">
+            <div class="tech-icon">
+              <img src="https://raw.githubusercontent.com/magz1m/magz1m-projects-assets/main/chatgpt-avatar.png" alt="ChatGPT">
+            </div>
+            <div class="tech-info">
+              <h4>ChatGPT</h4>
+              <p data-ru="Помощь с идеями" data-en="Idea assistance">Помощь с идеями</p>
+            </div>
+          </div>
+
+          <div class="tech-item" data-profile="claude">
+            <div class="tech-icon">
+              <img src="https://raw.githubusercontent.com/magz1m/magz1m-projects-assets/main/claude-avatar.png" alt="Claude">
+            </div>
+            <div class="tech-info">
+              <h4>Claude</h4>
+              <p data-ru="Работа с текстом" data-en="Text processing">Работа с текстом</p>
+            </div>
+          </div>
+
+          <div class="tech-item" data-profile="gemini">
+            <div class="tech-icon">
+              <img src="https://raw.githubusercontent.com/magz1m/magz1m-projects-assets/main/gemini-avatar.png" alt="Gemini">
+            </div>
+            <div class="tech-info">
+              <h4>Gemini</h4>
+              <p data-ru="Мультимодальный ИИ" data-en="Multimodal AI">Мультимодальный ИИ</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
     <!-- ТЕРМИНАЛ -->
     <div class="terminal" id="terminal">
       <div class="term-header">
@@ -694,13 +788,11 @@
     <h2 class="section-title" data-ru="Спасибо этим людям" data-en="Thanks to these people">Спасибо этим людям</h2>
     <p style="text-align: center; color: var(--muted); margin-bottom: 15px;" data-ru="За поддержку, идеи и просто хорошее настроение:" data-en="For support, ideas and good vibes:">За поддержку, идеи и просто хорошее настроение:</p>
     <div class="thanks-list">
-      <span class="thanks-item">Heisenburger</span>
-      <span class="thanks-item">kitfuns</span>
-      <span class="thanks-item">Werbex</span>
-      <span class="thanks-item">vanya238xx</span>
-      <span class="thanks-item">Shv3ps</span>
-      <span class="thanks-item">pene4ek</span>
-      <span class="thanks-item">Xini</span>
+      <span class="thanks-item" data-profile="ribasos">Ribasos</span>
+      <span class="thanks-item" data-profile="kitfuns">kitfuns</span>
+      <span class="thanks-item" data-profile="werbex">Werbex</span>
+      <span class="thanks-item" data-profile="vanya238xx">vanya238xx</span>
+      <span class="thanks-item" data-profile="xini">Xini</span>
     </div>
   </section>
 
@@ -723,6 +815,22 @@
   <section class="reveal">
     <h2 class="section-title" data-ru="Где меня найти" data-en="Where to find me">Где меня найти</h2>
     
+    <div class="action-buttons">
+      <a href="https://boosty.to/magz1m" target="_blank" class="action-btn boosty">
+        <img src="https://raw.githubusercontent.com/magz1m/magz1m-projects-assets/main/boosty-avatar.png" style="width: 24px; height: 24px; border-radius: 50%;">
+        <span data-ru="Поддержать на Boosty" data-en="Support on Boosty">Поддержать на Boosty</span>
+      </a>
+      <button class="action-btn" onclick="shareSite()">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92 1.61 0 2.92-1.31 2.92-2.92s-1.31-2.92-2.92-2.92z"/></svg>
+        <span data-ru="Поделиться" data-en="Share">Поделиться</span>
+      </button>
+      <!-- КНОПКА РЕГИСТРАЦИИ -->
+      <button class="action-btn" onclick="document.getElementById('reg-overlay').classList.add('active')">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+        <span data-ru="Регистрация" data-en="Register">Регистрация</span>
+      </button>
+    </div>
+
     <div class="socials">
       <!-- Discord -->
       <div class="social discord" id="discord-card" onclick="copyDiscord()">
@@ -744,10 +852,10 @@
         </div>
       </a>
 
-      <!-- Roblox (Fixed Standard Icon) -->
+      <!-- Roblox (УВЕЛИЧЕНА ИКОНКА И УМЕНЬШЕН РОМБИК) -->
       <a href="https://www.roblox.com/users/9611647975/profile" target="_blank" class="social roblox">
         <div class="s-icon">
-          <svg viewBox="0 0 24 24"><path d="M5.165 1L1 22.835 18.834 23 23 1.165zM10.127 9.34l4.062-.714.714 4.062-4.062.714z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2L2 12l10 10 10-10L12 2zm0 7l3 3-3 3-3-3 3-3z"/></svg>
         </div>
         <div class="s-body">
           <div class="s-label">Roblox</div>
@@ -794,17 +902,6 @@
           <div class="s-value">magz1m</div>
         </div>
       </a>
-
-      <!-- Boosty (Fixed Icon & Style) -->
-      <a href="https://boosty.to/magz1m" target="_blank" class="social boosty">
-        <div class="s-icon">
-          <svg viewBox="0 0 24 24"><path d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zm8.5 4h-4v12h4c3 0 5-2 5-5 0-2.5-1.5-4-3.5-4.5 1-.5 1.5-1.5 1.5-2.5 0-1.5-1-2-2-2zm-1 2h1c.5 0 1 .3 1 1 0 .7-.5 1-1 1h-1V8zm0 4.5h1c1 0 2 .5 2 1.5s-1 1.5-2 1.5h-1v-3z"/></svg>
-        </div>
-        <div class="s-body">
-          <div class="s-label">Boosty</div>
-          <div class="s-value">magz1m</div>
-        </div>
-      </a>
     </div>
   </section>
 
@@ -816,11 +913,74 @@
 
 </div>
 
+<!-- ================= МОДАЛЬНЫЕ ОКНА ================= -->
+
+<!-- Окно Профиля -->
+<div id="profile-modal" class="overlay profile-overlay">
+  <div class="modal-box profile-content">
+    <button class="modal-close" id="modal-close" aria-label="Закрыть">&times;</button>
+    <div class="modal-avatar-wrap">
+      <img id="modal-avatar" src="" alt="Avatar">
+    </div>
+    <h2 id="modal-name" class="modal-name">
+      <span id="modal-name-text">Имя</span>
+      <div id="badge-crystal" class="badge badge-crystal"><svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg></div>
+      <div id="badge-holo" class="badge badge-holo"><svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg></div>
+      <div id="badge-star" class="badge badge-star"></div>
+      <div id="badge-minimal" class="badge badge-minimal"><svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg></div>
+      <div id="badge-orbit" class="badge badge-orbit"><svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg></div>
+    </h2>
+    <div id="modal-role" class="modal-role">Роль</div>
+    <p id="modal-desc" class="modal-desc">Описание профиля</p>
+    <div id="magz-quote" class="magz-quote">
+      <div class="quote-label">Комментарий от magz1m:</div>
+      <div id="magz-quote-text" class="quote-text">Текст</div>
+    </div>
+  </div>
+</div>
+
+<!-- Окно Регистрации -->
+<div class="overlay reg-overlay" id="reg-overlay">
+  <div class="modal-box reg-box">
+    <button class="modal-close" onclick="document.getElementById('reg-overlay').classList.remove('active')" aria-label="Закрыть">&times;</button>
+    <div id="reg-form">
+      <div class="reg-icon">&lt;/&gt;</div>
+      <h2>Создать аккаунт</h2>
+      <input type="text" class="reg-input" id="nick-input" placeholder="Введите ваш ник..." autocomplete="off">
+      <button class="reg-submit" id="submit-reg">Зарегистрироваться</button>
+    </div>
+    <div id="reg-success" class="reg-success">
+      <div class="spinner"></div>
+      <h2>Регистрация в разработке...</h2>
+      <span class="joke-text">[ STATUS: JOKE ]</span>
+      <button class="reg-submit" style="margin-top: 25px; background: var(--accent-3);" onclick="document.getElementById('reg-overlay').classList.remove('active')">Закрыть</button>
+    </div>
+  </div>
+</div>
+
+<!-- Окно Бана -->
+<div class="overlay ban-overlay" id="ban-overlay">
+  <div class="modal-box ban-box">
+    <button class="modal-close" onclick="document.getElementById('ban-overlay').classList.remove('active')" aria-label="Закрыть" style="color: var(--danger);">&times;</button>
+    <div class="ban-content">
+      <div class="ban-header">
+        <span>[ FATAL_ERROR ]</span>
+        <span>ACCESS_DENIED</span>
+      </div>
+      <h2>ДОСТУП ЗАПРЕЩЕН</h2>
+      <p>Попытка входа под аккаунтом создателя.<br>Ваш IP-адрес записан и передан в отдел кибербезопасности.</p>
+      <span class="joke-text" style="color: var(--danger); opacity: 0.7;">[ SYSTEM: JOKE ]</span>
+      <br>
+      <button class="ban-btn" onclick="document.getElementById('ban-overlay').classList.remove('active')">Вернуться</button>
+    </div>
+  </div>
+</div>
+
 <script>
 document.addEventListener('DOMContentLoaded', () => {
   // ================= CLICK WAVES =================
   document.addEventListener('click', (e) => {
-    if (!e.target.closest('.action-btn, .social, .card')) {
+    if (!e.target.closest('.action-btn, .social, .card, .av, .thanks-item, .modal-close, .reg-submit, .ban-btn, .reg-input, .tech-item')) {
       const wave = document.createElement('div');
       wave.className = 'click-wave';
       wave.style.left = e.clientX + 'px';
@@ -847,8 +1007,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
     animateGlow();
     
-    // Умный курсор на ссылки, картинки и новые кнопки
-    document.querySelectorAll('a, button, .av, .card, .chip, .social, .thanks-item').forEach(el => {
+    document.querySelectorAll('a, button, .av, .card, .chip, .social, .thanks-item, .term-input, input, .modal-close, .tech-item').forEach(el => {
       el.addEventListener('mouseenter', () => dot.classList.add('hovering'));
       el.addEventListener('mouseleave', () => dot.classList.remove('hovering'));
     });
@@ -913,18 +1072,12 @@ document.addEventListener('DOMContentLoaded', () => {
   // ================= MUSIC =================
   const audio = document.getElementById('bg-music');
   const musicBtn = document.getElementById('music-btn');
-  let userPaused = false;
 
-  musicBtn.addEventListener('click', () => {
-    if (audio.paused) { audio.play(); musicBtn.classList.add('playing'); userPaused = false; }
-    else { audio.pause(); musicBtn.classList.remove('playing'); userPaused = true; }
+  musicBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    if (audio.paused) { audio.play(); musicBtn.classList.add('playing'); }
+    else { audio.pause(); musicBtn.classList.remove('playing'); }
   });
-
-  document.body.addEventListener('click', (e) => {
-    if (!e.target.closest('#music-btn') && audio.paused && !userPaused) {
-      audio.play().then(() => musicBtn.classList.add('playing')).catch(() => {});
-    }
-  }, { once: true });
 
   // ================= REVEAL =================
   const revealElements = document.querySelectorAll('.reveal');
@@ -1110,6 +1263,224 @@ document.addEventListener('DOMContentLoaded', () => {
         }
       }
     });
+  }
+
+  // ================= МОДАЛЬНЫЕ ОКНА (ПРОФИЛИ) =================
+  const profileModal = document.getElementById('profile-modal');
+  const modalClose = document.getElementById('modal-close');
+  const modalAvatar = document.getElementById('modal-avatar');
+  const modalNameText = document.getElementById('modal-name-text');
+  const modalRole = document.getElementById('modal-role');
+  const modalDesc = document.getElementById('modal-desc');
+  const magzQuote = document.getElementById('magz-quote');
+  const magzQuoteText = document.getElementById('magz-quote-text');
+
+  const badges = {
+    crystal: document.getElementById('badge-crystal'),
+    holo: document.getElementById('badge-holo'),
+    star: document.getElementById('badge-star'),
+    minimal: document.getElementById('badge-minimal'),
+    orbit: document.getElementById('badge-orbit')
+  };
+
+  const profiles = {
+    // Люди
+    'magz1m': {
+      name: 'magz1m', role: 'Создатель', desc: 'Главный по тарелочкам. Пишет на Python, Lua, HTML. Любит космос и DeepSeek.',
+      badge: 'star', avatar: 'https://raw.githubusercontent.com/magz1m/quantai-assets/main/magz1m-avatar.png'
+    },
+    'deepseek': {
+      name: 'DeepSeek', role: 'Искусственный интеллект', desc: 'Нейросеть, которая генерирует код, подсказывает идеи и спасает от багов.',
+      badge: 'holo', avatar: 'https://raw.githubusercontent.com/magz1m/magz1m-projects-assets/main/deepseek-avatar-fix.png'
+    },
+    'harness': {
+      name: 'DeepSeek Harness', role: 'Экспериментальный ИИ', desc: 'Продвинутая версия DeepSeek. Очень мощная, но у создателя нет на неё токенов :(',
+      badge: 'holo', avatar: 'https://raw.githubusercontent.com/magz1m/quantai-assets/main/deepseek-harness-avatar.png'
+    },
+    'kitfuns': {
+      name: 'kitfuns', role: 'ЛУЧШИЙ друг', desc: 'Помогает с идеями для Roblox Studio и не только.',
+      quote: 'ТЫ ОСВИНЕЛ?', badge: 'minimal', avatar: 'https://raw.githubusercontent.com/magz1m/magz1m-projects-assets/main/kitfuns-avatar.png'
+    },
+    'werbex': {
+      name: 'Werbex', role: 'ЛУЧШИЙ друг', desc: 'Подкидывает крутые задачи и дает советы по коду.',
+      quote: 'хрюч', badge: 'crystal', avatar: 'https://raw.githubusercontent.com/magz1m/magz1m-projects-assets/main/werbex-avatar.png'
+    },
+    'vanya238xx': {
+      name: 'vanya238xx', role: 'ЛУЧШИЙ друг', desc: 'Находит баги там, где их не должно быть.',
+      quote: 'вп', badge: 'orbit', avatar: 'https://raw.githubusercontent.com/magz1m/magz1m-projects-assets/main/vanya238xx-avatar.png'
+    },
+    'ribasos': {
+      name: 'Ribasos', role: 'Интернет-друг', desc: 'Человек, который всегда поддержит и поможет с тестированием.',
+      quote: 'фембой', badge: 'none', avatar: 'https://raw.githubusercontent.com/magz1m/magz1m-projects-assets/main/ribasos-avatar.png'
+    },
+    'xini': {
+      name: 'Xini', role: 'Интернет-друг', desc: 'Просто хороший человек.',
+      badge: 'none', avatar: 'https://raw.githubusercontent.com/magz1m/magz1m-projects-assets/main/xini-avatar.png'
+    },
+    // Стек
+    'python': {
+      name: 'Python', role: 'Язык программирования', desc: 'Использую для написания скриптов автоматизации и работы с данными.',
+      badge: 'none', avatar: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg'
+    },
+    'lua': {
+      name: 'Lua', role: 'Язык программирования', desc: 'Основной язык для создания игр в Roblox Studio.',
+      badge: 'none', avatar: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/lua/lua-original.svg'
+    },
+    'html': {
+      name: 'HTML/CSS', role: 'Языки разметки', desc: 'С их помощью я верстаю сайты, в том числе этот.',
+      badge: 'none', avatar: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg'
+    },
+    'batch': {
+      name: 'Batch', role: 'Скриптовый язык', desc: 'Пишу простые системные скрипты для Windows.',
+      badge: 'none', avatar: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/windows8/windows8-original.svg'
+    },
+    'chatgpt': {
+      name: 'ChatGPT', role: 'Нейросеть', desc: 'Использую для генерации идей и помощи в сложных задачах.',
+      badge: 'none', avatar: 'https://raw.githubusercontent.com/magz1m/magz1m-projects-assets/main/chatgpt-avatar.png'
+    },
+    'claude': {
+      name: 'Claude', role: 'Нейросеть', desc: 'Отлично справляется с работой с большими текстами.',
+      badge: 'none', avatar: 'https://raw.githubusercontent.com/magz1m/magz1m-projects-assets/main/claude-avatar.png'
+    },
+    'gemini': {
+      name: 'Gemini', role: 'Нейросеть', desc: 'Мультимодальный ИИ от Google.',
+      badge: 'none', avatar: 'https://raw.githubusercontent.com/magz1m/magz1m-projects-assets/main/gemini-avatar.png'
+    }
+  };
+
+  function openProfile(profileKey) {
+    const data = profiles[profileKey];
+    if (!data) return;
+
+    Object.values(badges).forEach(b => b.classList.remove('active'));
+    magzQuote.classList.remove('active');
+
+    modalAvatar.src = data.avatar;
+    modalNameText.textContent = data.name;
+    modalRole.textContent = data.role;
+    modalDesc.textContent = data.desc;
+
+    if (data.badge && data.badge !== 'none') {
+      badges[data.badge].classList.add('active');
+    }
+
+    if (data.quote) {
+      magzQuoteText.textContent = `"${data.quote}"`;
+      magzQuote.classList.add('active');
+    }
+
+    profileModal.classList.add('active');
+  }
+
+  function closeProfile() { profileModal.classList.remove('active'); }
+
+  modalClose.addEventListener('click', closeProfile);
+  profileModal.addEventListener('click', (e) => { if (e.target === profileModal) closeProfile(); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && profileModal.classList.contains('active')) closeProfile(); });
+
+  document.querySelectorAll('[data-profile]').forEach(el => {
+    el.addEventListener('click', (e) => {
+      e.preventDefault(); 
+      openProfile(el.getAttribute('data-profile'));
+    });
+  });
+
+  // ================= ШУТОЧНАЯ РЕГИСТРАЦИЯ =================
+  const regOverlay = document.getElementById('reg-overlay');
+  const banOverlay = document.getElementById('ban-overlay');
+  const regForm = document.getElementById('reg-form');
+  const regSuccess = document.getElementById('reg-success');
+  const nickInput = document.getElementById('nick-input');
+  const submitBtn = document.getElementById('submit-reg');
+
+  // Открытие окна регистрации
+  document.querySelectorAll('button').forEach(btn => {
+    if (btn.textContent.includes('Регистрация') || btn.textContent.includes('Register')) {
+      btn.addEventListener('click', () => {
+        regForm.style.display = 'block';
+        regSuccess.style.display = 'none';
+        nickInput.value = '';
+        regOverlay.classList.add('active');
+        setTimeout(() => nickInput.focus(), 100);
+      });
+    }
+  });
+
+  // Обработка кнопки "Зарегистрироваться"
+  if (submitBtn) {
+    submitBtn.addEventListener('click', () => {
+      const nick = nickInput.value.trim();
+      if (!nick) return;
+
+      const lowerNick = nick.toLowerCase();
+      const bannedNicks = ['magz1m', 'magzim', 'магзим'];
+
+      if (bannedNicks.includes(lowerNick)) {
+        regOverlay.classList.remove('active');
+        setTimeout(() => {
+          banOverlay.classList.add('active');
+          const banBox = document.querySelector('.ban-box');
+          if (banBox) {
+            banBox.style.animation = 'none';
+            banBox.offsetHeight; 
+            banBox.style.animation = null; 
+          }
+        }, 300);
+      } else {
+        regForm.style.display = 'none';
+        regSuccess.style.display = 'flex';
+      }
+    });
+  }
+
+  if (nickInput) {
+    nickInput.addEventListener('keypress', (e) => {
+      if (e.key === 'Enter') submitBtn.click();
+    });
+  }
+
+  if (regOverlay) {
+    regOverlay.addEventListener('click', (e) => {
+      if (e.target === regOverlay) regOverlay.classList.remove('active');
+    });
+  }
+  
+  if (banOverlay) {
+    banOverlay.addEventListener('click', (e) => {
+      if (e.target === banOverlay) banOverlay.classList.remove('active');
+    });
+  }
+
+  // ================= SHARE =================
+  window.shareSite = function() {
+    if (navigator.share) {
+      navigator.share({ title: 'magz1m Био', text: 'Космическое био magz1m', url: window.location.href });
+    } else {
+      navigator.clipboard.writeText(window.location.href);
+      alert(currentLang === 'ru' ? 'Ссылка скопирована!' : 'Link copied!');
+    }
+  };
+
+  // ================= STARFIELD =================
+  const sCanvas = document.getElementById('stars');
+  if (sCanvas) {
+    const sCtx = sCanvas.getContext('2d');
+    let W, H, stars = [];
+    function resizeStars() {
+      W = sCanvas.width = window.innerWidth; H = sCanvas.height = window.innerHeight;
+      stars = [];
+      for (let i = 0; i < 150; i++) stars.push({ x: Math.random()*W, y: Math.random()*H, r: Math.random()*1.5, a: Math.random() });
+    }
+    window.addEventListener('resize', resizeStars); resizeStars();
+    function drawStars() {
+      sCtx.clearRect(0, 0, W, H);
+      stars.forEach(s => {
+        s.a += 0.02; sCtx.beginPath(); sCtx.fillStyle = `rgba(255,255,255,${Math.abs(Math.sin(s.a))})`;
+        sCtx.arc(s.x, s.y, s.r, 0, Math.PI*2); sCtx.fill();
+      });
+      requestAnimationFrame(drawStars);
+    }
+    drawStars();
   }
 });
 </script>
