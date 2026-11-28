@@ -102,11 +102,13 @@
 
   /* ===== CUSTOM CURSOR ===== */
   .cursor-dot {
-    position: fixed; top: 0; left: 0; width: 20px; height: 20px;
+    position: fixed; top: -100px; left: -100px; width: 20px; height: 20px;
     pointer-events: none; z-index: 1000000;
     transform: translate(-50%, -50%);
-    transition: width 0.2s, height 0.2s;
+    transition: width 0.2s, height 0.2s, opacity 0.2s;
+    opacity: 0;
   }
+  .cursor-dot.visible, .cursor-glow.visible { opacity: 1; }
   .cursor-dot::before, .cursor-dot::after {
     content: ''; position: absolute; background: var(--accent-3); border-radius: 50%;
   }
@@ -121,12 +123,13 @@
   .cursor-dot.hovering .center-dot { background: var(--accent-2); box-shadow: 0 0 15px var(--accent-2); }
 
   .cursor-glow {
-    position: fixed; top: 0; left: 0; width: 300px; height: 300px;
+    position: fixed; top: -300px; left: -300px; width: 300px; height: 300px;
     background: radial-gradient(circle, rgba(110,168,255,0.08) 0%, transparent 70%);
     border-radius: 50%; pointer-events: none; z-index: 999999;
-    transform: translate(-50%, -50%); transition: transform 0.1s ease-out;
+    transform: translate(-50%, -50%); transition: opacity 0.2s;
+    opacity: 0;
   }
-  a, button, .av, .card, .chip, .social, .terminal, .term-input, .term-body, .thanks-item, .modal-close, .action-btn, input, .reg-input, .reg-submit, .ban-btn, .tech-item { cursor: none !important; }
+  *, *::before, *::after { cursor: none !important; }
 
   /* ===== SCROLL PROGRESS ===== */
   #scroll-progress {
@@ -419,6 +422,15 @@
   footer { margin-top: 80px; padding-top: 30px; border-top: 1px dashed rgba(110,168,255,0.2); text-align: center; font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; color: var(--muted); line-height: 1.8; position: relative; }
   footer .heart { color: #ff5f56; }
 
+  /* ===== CHIPS & ROCKET ===== */
+  .chips { display: flex; flex-wrap: wrap; gap: 10px; }
+  .chip {
+    padding: 8px 14px; border-radius: 10px; font-family: 'JetBrains Mono', monospace; font-size: 0.85rem;
+    background: rgba(110, 168, 255, 0.1); border: 1px solid rgba(110, 168, 255, 0.3); color: var(--accent-3);
+  }
+  #rocket-btn.show { opacity: 1 !important; pointer-events: auto !important; }
+  #rocket-btn.show:hover { transform: translateY(-4px) scale(1.08); }
+
   /* ===== REVEAL ===== */
   .reveal { opacity: 1; transform: translateY(0); transition: opacity 0.8s var(--smooth), transform 0.8s var(--smooth); }
   .reveal.hidden-init { opacity: 0; transform: translateY(30px); }
@@ -493,8 +505,8 @@
   .reg-submit { width: 100%; padding: 15px; background: linear-gradient(90deg, var(--accent), var(--accent-2)); color: #000; font-weight: 800; border: none; border-radius: 10px; cursor: pointer; font-family: 'Orbitron', sans-serif; font-size: 1rem; transition: all 0.3s var(--smooth); letter-spacing: 0.05em; }
   .reg-submit:hover { box-shadow: 0 0 25px rgba(110, 168, 255, 0.6); transform: translateY(-2px); background: linear-gradient(90deg, #fff, #fff); }
   .reg-success { display: none; flex-direction: column; align-items: center; justify-content: center; }
-  .reg-success .spinner { width: 40px; height: 40px; border: 3px solid rgba(77, 226, 197, 0.2); border-top-color: var(--accent-3); border-radius: 50%; animation: spin 1s linear infinite; margin-bottom: 20px; }
-  @keyframes spin { 100% { transform: rotate(360deg); } }
+  .reg-success .spinner { width: 40px; height: 40px; border: 3px solid rgba(77, 226, 197, 0.2); border-top-color: var(--accent-3); border-radius: 50%; animation: spinnerSpin 1s linear infinite; margin-bottom: 20px; }
+  @keyframes spinnerSpin { 100% { transform: rotate(360deg); } }
   .reg-success h2 { color: var(--accent-3); margin-bottom: 10px; font-size: 1.2rem; }
   .joke-text { font-size: 0.7rem; margin-top: 20px; opacity: 0.4; font-family: 'JetBrains Mono', monospace; }
 
@@ -776,7 +788,7 @@
         <div class="term-out" data-ru="Введите 'help', чтобы увидеть доступные команды." data-en="Type 'help' to see available commands.">Введите 'help', чтобы увидеть доступные команды.</div>
         <div class="term-input-line">
           <span class="term-prompt">sys@magz1m:~$</span>
-          <input type="text" class="term-input" id="term-input" autocomplete="off" spellcheck="false" autofocus>
+          <input type="text" class="term-input" id="term-input" autocomplete="off" spellcheck="false">
           <span class="term-blink">_</span>
         </div>
       </div>
@@ -825,7 +837,7 @@
         <span data-ru="Поделиться" data-en="Share">Поделиться</span>
       </button>
       <!-- КНОПКА РЕГИСТРАЦИИ -->
-      <button class="action-btn" onclick="document.getElementById('reg-overlay').classList.add('active')">
+      <button class="action-btn" id="open-reg-btn">.classList.add('active')">
         <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
         <span data-ru="Регистрация" data-en="Register">Регистрация</span>
       </button>
@@ -993,20 +1005,30 @@ document.addEventListener('DOMContentLoaded', () => {
   // ================= SMART CURSOR =================
   const dot = document.querySelector('.cursor-dot');
   const glow = document.querySelector('.cursor-glow');
-  let mouseX = 0, mouseY = 0, glowX = 0, glowY = 0;
-  
-  if (window.innerWidth > 768) {
+  let mouseX = -100, mouseY = -100, glowX = -100, glowY = -100;
+  const isTouch = window.matchMedia('(pointer: coarse)').matches;
+
+  if (!isTouch && dot && glow) {
     window.addEventListener('mousemove', (e) => {
       mouseX = e.clientX; mouseY = e.clientY;
-      dot.style.left = mouseX + 'px'; dot.style.top = mouseY + 'px';
+      dot.style.left = mouseX + 'px';
+      dot.style.top = mouseY + 'px';
+      dot.classList.add('visible');
+      glow.classList.add('visible');
+    });
+    document.addEventListener('mouseleave', () => {
+      dot.classList.remove('visible');
+      glow.classList.remove('visible');
     });
     function animateGlow() {
-      glowX += (mouseX - glowX) * 0.1; glowY += (mouseY - glowY) * 0.1;
-      glow.style.left = glowX + 'px'; glow.style.top = glowY + 'px';
+      glowX += (mouseX - glowX) * 0.12;
+      glowY += (mouseY - glowY) * 0.12;
+      glow.style.left = glowX + 'px';
+      glow.style.top = glowY + 'px';
       requestAnimationFrame(animateGlow);
     }
     animateGlow();
-    
+
     document.querySelectorAll('a, button, .av, .card, .chip, .social, .thanks-item, .term-input, input, .modal-close, .tech-item').forEach(el => {
       el.addEventListener('mouseenter', () => dot.classList.add('hovering'));
       el.addEventListener('mouseleave', () => dot.classList.remove('hovering'));
