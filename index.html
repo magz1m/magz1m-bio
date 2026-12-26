@@ -543,6 +543,232 @@
 </head>
 <body>
 
+<!-- === НАЧАЛО ЗАГЛУШКИ MAGZIM === -->
+<style>
+  #magz-lock-screen {
+    position: fixed;
+    inset: 0;
+    z-index: 999999;
+    background-color: #0d0d12;
+    background-image: radial-gradient(circle at 18% 22%, rgba(239, 68, 68, 0.14) 0%, transparent 45%);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: flex-start;
+    padding: 12vh 10vw;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Inter, sans-serif;
+    user-select: none;
+    transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.8s;
+  }
+
+  #magz-lock-screen.hidden {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+
+  /* Плавное появление элементов при загрузке */
+  .magz-fade-in {
+    opacity: 0;
+    transform: translateY(18px);
+    animation: magzAppear 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+  .magz-delay-1 { animation-delay: 0.1s; }
+  .magz-delay-2 { animation-delay: 0.25s; }
+  .magz-delay-3 { animation-delay: 0.4s; }
+
+  @keyframes magzAppear {
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* Аккуратная минималистичная иконка */
+  .magz-lock-icon {
+    width: 48px;
+    height: 48px;
+    margin-bottom: 24px;
+    color: #ef4444;
+    filter: drop-shadow(0 0 16px rgba(239, 68, 68, 0.35));
+  }
+
+  .magz-lock-title {
+    margin: 0 0 12px 0;
+    font-size: clamp(2.2rem, 5vw, 3.8rem);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: #ef4444;
+    line-height: 1.1;
+  }
+
+  .magz-lock-sub {
+    margin: 0;
+    font-size: clamp(1.05rem, 2vw, 1.35rem);
+    font-weight: 400;
+    color: #d4d4d8;
+    line-height: 1.5;
+  }
+
+  #magz-secret-word {
+    cursor: default;
+    transition: color 0.2s;
+  }
+
+  /* Скрытое поле ввода пароля */
+  #magz-pass-box {
+    margin-top: 28px;
+    display: none;
+    align-items: center;
+    gap: 10px;
+    opacity: 0;
+    transform: translateY(8px);
+    transition: opacity 0.35s ease, transform 0.35s ease;
+  }
+
+  #magz-pass-box.visible {
+    display: flex;
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  #magz-pass-input {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 8px;
+    padding: 10px 14px;
+    color: #ffffff;
+    font-size: 0.95rem;
+    outline: none;
+    width: 210px;
+    transition: border-color 0.25s, box-shadow 0.25s;
+  }
+
+  #magz-pass-input:focus {
+    border-color: rgba(239, 68, 68, 0.6);
+    box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.15);
+  }
+
+  #magz-pass-input.error {
+    border-color: #ef4444;
+    animation: magzShake 0.35s ease;
+  }
+
+  #magz-pass-btn {
+    background: #ef4444;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 16px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.15s;
+  }
+
+  #magz-pass-btn:hover {
+    background: #dc2626;
+  }
+
+  #magz-pass-btn:active {
+    transform: scale(0.96);
+  }
+
+  @keyframes magzShake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-6px); }
+    75% { transform: translateX(6px); }
+  }
+</style>
+
+<div id="magz-lock-screen">
+  <!-- Иконка отключённого сервера / домена -->
+  <svg class="magz-lock-icon magz-fade-in magz-delay-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="12" cy="12" r="10"></circle>
+    <line x1="4.93" y1="4.93" x2="19.07" y2="19.07"></line>
+  </svg>
+
+  <h1 class="magz-lock-title magz-fade-in magz-delay-2">Сайт недоступен.</h1>
+  <p class="magz-lock-sub magz-fade-in magz-delay-3">
+    <span id="magz-secret-word">магзим</span> закрыл этот домен.
+  </p>
+
+  <div id="magz-pass-box">
+    <input type="password" id="magz-pass-input" placeholder="Пароль доступа..." autocomplete="off">
+    <button id="magz-pass-btn">Войти</button>
+  </div>
+</div>
+
+<script>
+  (function() {
+    // === ГЛАВНЫЙ ПЕРЕКЛЮЧАТЕЛЬ (true = сайт закрыт, false = сайт открыт) ===
+    const SITE_CLOSED = true;
+
+    const lockScreen = document.getElementById('magz-lock-screen');
+    const secretWord = document.getElementById('magz-secret-word');
+    const passBox = document.getElementById('magz-pass-box');
+    const passInput = document.getElementById('magz-pass-input');
+    const passBtn = document.getElementById('magz-pass-btn');
+
+    // Хеш SHA-256 (сам пароль в коде не хранится)
+    const TARGET_HASH = "fa9ced7de0c39e344b6695158a430d53026802a7a278962c6b7ca94b51a68a95";
+
+    function unlockSite() {
+      lockScreen.classList.add('hidden');
+      document.body.style.overflow = '';
+      setTimeout(() => lockScreen.remove(), 850);
+    }
+
+    if (!SITE_CLOSED) {
+      lockScreen.remove();
+      return;
+    }
+
+    // Блокируем прокрутку основного сайта, пока висит заглушка
+    document.body.style.overflow = 'hidden';
+
+    // Счётчик 10 кликов по слову "магзим"
+    let clicks = 0;
+    let resetTimer = null;
+
+    secretWord.addEventListener('click', () => {
+      clicks++;
+      clearTimeout(resetTimer);
+      resetTimer = setTimeout(() => { clicks = 0; }, 3000);
+
+      if (clicks >= 10) {
+        passBox.style.display = 'flex';
+        requestAnimationFrame(() => passBox.classList.add('visible'));
+        passInput.focus();
+      }
+    });
+
+    // Криптографическая проверка пароля через Web Crypto API
+    async function checkPassword() {
+      const val = passInput.value;
+      const msgBuffer = new TextEncoder().encode(val);
+      const hashBuffer = await crypto.subtle.digest('SHA-256', msgBuffer);
+      const hashArray = Array.from(new Uint8Array(hashBuffer));
+      const hashHex = hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
+
+      if (hashHex === TARGET_HASH) {
+        unlockSite();
+      } else {
+        passInput.classList.remove('error');
+        void passInput.offsetWidth; // перезапуск анимации тряски
+        passInput.classList.add('error');
+        passInput.value = '';
+      }
+    }
+
+    passBtn.addEventListener('click', checkPassword);
+    passInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') checkPassword();
+    });
+  })();
+</script>
+<!-- === КОНЕЦ ЗАГЛУШКИ MAGZIM === -->
+
 <!-- Custom Cursor -->
 <div class="cursor-dot"><div class="center-dot"></div></div>
 <div class="cursor-glow"></div>
