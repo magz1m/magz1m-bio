@@ -1,1736 +1,1055 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>magz1m Био</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Orbitron:wght@400;600;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<style>
-  * { 
-    margin: 0; padding: 0; box-sizing: border-box; 
-    user-select: none; -webkit-user-select: none;
-    scrollbar-width: thin; scrollbar-color: #6ea8ff #05060f;
-  }
-  :focus-visible { outline: 2px solid var(--accent-3); outline-offset: 4px; border-radius: 4px; }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>magz1m Био</title>
+  <link id="dynamic-favicon" rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><circle cx=%2250%22 cy=%2250%22 r=%2245%22 fill=%22%238b5cf6%22/></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #09090e;
+      --card-bg: rgba(19, 19, 28, 0.85);
+      --card-border: rgba(139, 92, 246, 0.22);
+      --accent: #8b5cf6;
+      --accent-glow: rgba(139, 92, 246, 0.35);
+      --text-main: #f4f4f6;
+      --text-muted: #a1a1aa;
+    }
 
-  :root {
-    --bg: #05060f;
-    --bg-2: #0a0d1f;
-    --accent: #6ea8ff;
-    --accent-2: #b56bff;
-    --accent-3: #4de2c5;
-    --text: #e8ecff;
-    --muted: #8a93b8;
-    --glass-bg: rgba(20, 26, 54, 0.35);
-    --glass-border: rgba(255, 255, 255, 0.1);
-    --glass-blur: blur(24px);
-    --smooth: cubic-bezier(0.22, 1, 0.36, 1);
-    --glitch-text: 'МАГЗИМ';
-    --danger: #ff2a2a;
-  }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-  ::-webkit-scrollbar { width: 10px; }
-  ::-webkit-scrollbar-track { background: var(--bg); }
-  ::-webkit-scrollbar-thumb { 
-    background: linear-gradient(to bottom, var(--accent), var(--accent-2)); 
-    border-radius: 5px; 
-    border: 2px solid var(--bg);
-    box-shadow: 0 0 10px var(--accent); 
-  }
+    html {
+      scroll-behavior: smooth;
+    }
 
-  html, body {
-    min-height: 100vh;
-    background: var(--bg);
-    color: var(--text);
-    font-family: 'Space Grotesk', system-ui, -apple-system, sans-serif;
-    overflow-x: hidden;
-    scroll-behavior: smooth;
-    cursor: none !important; 
-  }
+    body {
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.6;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
 
-  /* ===== КРАСИВЫЙ КОСМОС ===== */
-  .bg-gradient {
-    position: fixed; inset: 0; z-index: -2;
-    background: radial-gradient(ellipse at top, #10152e 0%, #05060f 45%, #02030a 100%);
-    transition: background 0.5s ease;
-  }
+    /* === СТИЛИ ЗАГЛУШКИ (Пункты 1, 3, 10, 12, 13) === */
+    body.site-is-locked {
+      overflow: hidden !important;
+      cursor: auto !important;
+    }
 
-  .parallax-bg {
-    position: fixed; inset: 0; z-index: -1; pointer-events: none;
-    transition: transform 0.1s ease-out;
-  }
+    body.site-is-locked .cursor-dot,
+    body.site-is-locked .cursor-glow {
+      display: none !important;
+    }
 
-  .nebula {
-    position: absolute; border-radius: 50%; filter: blur(100px); opacity: 0.3;
-    animation: drift 20s infinite alternate ease-in-out;
-  }
-  .nebula.n1 { width: 600px; height: 600px; background: #3d5bff; top: -200px; left: -200px; }
-  .nebula.n2 { width: 500px; height: 500px; background: #a742ff; bottom: -150px; right: -100px; animation-delay: -10s; }
-  @keyframes drift {
-    0% { transform: translate(0, 0) scale(1); }
-    100% { transform: translate(50px, -30px) scale(1.1); }
-  }
+    #magz-lock-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 999999;
+      background-color: #0d0d12;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: flex-start;
+      padding: 12vh 10vw 6vh 10vw;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      user-select: none;
+      cursor: auto;
+      transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.65s;
+    }
 
-  .synthwave-sun {
-    position: fixed; bottom: -15vh; left: 50%; transform: translateX(-50%);
-    width: 600px; height: 600px; border-radius: 50%;
-    background: linear-gradient(to bottom, #ff2d55, #b56bff);
-    z-index: -1; pointer-events: none; opacity: 0.1;
-    -webkit-mask-image: repeating-linear-gradient(to bottom, black 0, black 20px, transparent 20px, transparent 30px);
-    mask-image: repeating-linear-gradient(to bottom, black 0, black 20px, transparent 20px, transparent 30px);
-  }
+    #magz-lock-screen.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
 
-  #stars { position: fixed; inset: 0; z-index: -1; pointer-events: none; }
+    /* Пункт 3: Лёгкое дыхание красного света на GPU (не грузит телефон) */
+    .magz-red-breath {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 18% 24%, rgba(239, 68, 68, 0.22) 0%, transparent 52%);
+      pointer-events: none;
+      will-change: opacity;
+      animation: magzBreath 7s ease-in-out infinite alternate;
+    }
 
-  .noise {
-    position: fixed; inset: 0; z-index: 0; pointer-events: none; opacity: 0.03;
-    background-image: url('data:image/svg+xml,%3Csvg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"%3E%3Cfilter id="noiseFilter"%3E%3CfeTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" stitchTiles="stitch"/%3E%3C/filter%3E%3Crect width="100%25" height="100%25" filter="url(%23noiseFilter)"/%3E%3C/svg%3E');
-  }
+    @keyframes magzBreath {
+      0% { opacity: 0.45; }
+      100% { opacity: 1; }
+    }
 
-  /* ===== CLICK WAVES ===== */
-  .click-wave {
-    position: fixed; border: 2px solid var(--accent-3); border-radius: 50%;
-    pointer-events: none; transform: translate(-50%, -50%);
-    animation: waveAnim 0.8s ease-out forwards; z-index: 9998;
-  }
-  @keyframes waveAnim {
-    0% { width: 0px; height: 0px; opacity: 1; }
-    100% { width: 150px; height: 150px; opacity: 0; }
-  }
+    .magz-lock-content {
+      position: relative;
+      z-index: 2;
+    }
 
-  /* ===== CUSTOM CURSOR ===== */
-  .cursor-dot {
-    position: fixed; top: -100px; left: -100px; width: 20px; height: 20px;
-    pointer-events: none; z-index: 1000000;
-    transform: translate(-50%, -50%);
-    transition: width 0.2s, height 0.2s, opacity 0.2s;
-    opacity: 0;
-  }
-  .cursor-dot.visible, .cursor-glow.visible { opacity: 1; }
-  .cursor-dot::before, .cursor-dot::after {
-    content: ''; position: absolute; background: var(--accent-3); border-radius: 50%;
-  }
-  .cursor-dot::before { top: 50%; left: 0; width: 100%; height: 2px; transform: translateY(-50%); }
-  .cursor-dot::after { top: 0; left: 50%; width: 2px; height: 100%; transform: translateX(-50%); }
-  .cursor-dot .center-dot {
-    position: absolute; top: 50%; left: 50%; width: 6px; height: 6px;
-    background: #fff; border-radius: 50%; transform: translate(-50%, -50%);
-    box-shadow: 0 0 10px var(--accent); transition: transform 0.2s;
-  }
-  .cursor-dot.hovering { width: 30px; height: 30px; }
-  .cursor-dot.hovering .center-dot { background: var(--accent-2); box-shadow: 0 0 15px var(--accent-2); }
+    .magz-fade-in {
+      opacity: 0;
+      transform: translateY(16px);
+      animation: magzAppear 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    .magz-delay-1 { animation-delay: 0.08s; }
+    .magz-delay-2 { animation-delay: 0.2s; }
+    .magz-delay-3 { animation-delay: 0.32s; }
 
-  .cursor-glow {
-    position: fixed; top: -300px; left: -300px; width: 300px; height: 300px;
-    background: radial-gradient(circle, rgba(110,168,255,0.08) 0%, transparent 70%);
-    border-radius: 50%; pointer-events: none; z-index: 999999;
-    transform: translate(-50%, -50%); transition: opacity 0.2s;
-    opacity: 0;
-  }
-  *, *::before, *::after { cursor: none !important; }
+    @keyframes magzAppear {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
 
-  /* ===== SCROLL PROGRESS ===== */
-  #scroll-progress {
-    position: fixed; top: 0; left: 0; height: 3px; width: 0%;
-    background: linear-gradient(90deg, var(--accent), var(--accent-2), var(--accent-3));
-    z-index: 10001; box-shadow: 0 0 10px var(--accent);
-  }
+    .magz-lock-icon {
+      width: 46px;
+      height: 46px;
+      margin-bottom: 22px;
+      color: #ef4444;
+    }
 
-  /* ===== WIDGETS ===== */
-  .floating-controls {
-    position: fixed; bottom: 30px; right: 30px; z-index: 100;
-    display: flex; flex-direction: column; gap: 15px; align-items: center;
-  }
-  .floating-btn {
-    background: rgba(10,13,31,0.8); border: 1px solid var(--accent);
-    color: var(--accent); padding: 10px 15px; border-radius: 8px;
-    font-weight: 700; font-family: 'Orbitron', sans-serif; backdrop-filter: blur(10px);
-    transition: all 0.3s; display: flex; align-items: center; justify-content: center;
-  }
-  .floating-btn:hover { background: var(--accent); color: #000; box-shadow: 0 0 20px var(--accent); }
-  .floating-btn.lang { width: 44px; height: 44px; font-size: 0.95rem; line-height: 1; }
-  .floating-btn.music { width: 44px; height: 44px; padding: 0; position: relative; }
-  .floating-btn.music svg { width: 20px; height: 20px; fill: currentColor; }
-  
-  .equalizer {
-    position: absolute; bottom: 6px; display: flex; gap: 2px; height: 8px; align-items: flex-end; opacity: 0; transition: opacity 0.3s;
-  }
-  .equalizer span { width: 3px; background: currentColor; border-radius: 1px; animation: bounce 1s infinite alternate; }
-  .equalizer span:nth-child(1) { height: 100%; animation-delay: 0s; }
-  .equalizer span:nth-child(2) { height: 60%; animation-delay: 0.2s; }
-  .equalizer span:nth-child(3) { height: 80%; animation-delay: 0.4s; }
-  .music.playing .equalizer { opacity: 1; }
-  .music.playing .music-icon-play { display: none; }
-  .music:not(.playing) .music-icon-pause { display: none; }
-  .music:not(.playing) .equalizer { display: none; }
-  @keyframes bounce { 0% { transform: scaleY(0.3); } 100% { transform: scaleY(1); } }
+    .magz-lock-title {
+      margin: 0 0 12px 0;
+      font-size: clamp(2.1rem, 5vw, 3.8rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #ef4444;
+      line-height: 1.1;
+    }
 
-  .timezone-widget {
-    position: fixed; top: 20px; right: 20px; z-index: 100;
-    background: rgba(10,13,31,0.8); border: 1px solid var(--accent);
-    border-radius: 8px; padding: 8px 12px; text-align: center;
-    backdrop-filter: blur(10px); box-shadow: 0 0 15px rgba(110,168,255,0.2);
-  }
-  .tz-label { font-size: 0.7rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.1em; }
-  .tz-time { font-family: 'JetBrains Mono', monospace; font-size: 1.2rem; font-weight: 700; color: var(--accent-3); }
+    .magz-lock-sub {
+      margin: 0;
+      font-size: clamp(1.05rem, 2vw, 1.35rem);
+      font-weight: 400;
+      color: #d4d4d8;
+      line-height: 1.5;
+    }
 
-  /* ===== LAYOUT ===== */
-  .wrap { position: relative; z-index: 2; max-width: 1000px; margin: 0 auto; padding: 60px 22px 100px; }
+    #magz-secret-word {
+      cursor: default;
+    }
 
-  /* ===== HERO ===== */
-  .hero { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 40px 0 20px; }
-  .avatars-container { position: relative; margin-bottom: 30px; }
-  
-  .orbit-ring { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); border-radius: 50%; border: 1px dashed rgba(110,168,255,0.3); pointer-events: none; z-index: -1; }
-  .orbit-ring.r1 { width: 260px; height: 260px; animation: spin 30s linear infinite; }
-  .orbit-ring.r2 { width: 340px; height: 340px; border: 1px solid rgba(181,107,255,0.1); animation: spin 45s linear infinite reverse; }
-  @keyframes spin { 100% { transform: translate(-50%, -50%) rotate(360deg); } }
+    #magz-pass-box {
+      margin-top: 26px;
+      display: none;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity 0.3s ease, transform 0.3s ease;
+    }
 
-  .avatars { display: flex; align-items: center; justify-content: center; gap: 15px; position: relative; z-index: 2; }
-
-  .av {
-    position: relative; border-radius: 50%; padding: 3px;
-    background: linear-gradient(135deg, rgba(110,168,255,0.5), rgba(181,107,255,0.5), rgba(77,226,197,0.5));
-    transition: transform 0.4s var(--smooth), box-shadow 0.4s var(--smooth);
-    flex-shrink: 0; cursor: pointer;
-  }
-  .av:hover { transform: scale(1.08) translateY(-5px); box-shadow: 0 15px 35px -10px rgba(110,168,255,0.6); }
-  .av.spin-anim { animation: spinFlip 0.8s cubic-bezier(0.4, 0, 0.2, 1); }
-  @keyframes spinFlip {
-    0% { transform: rotate(0) scale(1); }
-    50% { transform: rotate(180deg) scale(1.2); }
-    100% { transform: rotate(360deg) scale(1); }
-  }
-  
-  .av-inner {
-    border-radius: 50%; overflow: hidden; background: var(--bg-2);
-    width: 100%; height: 100%; display: flex; align-items: center; justify-content: center;
-  }
-  .av-inner img {
-    width: 100%; height: 100%; object-fit: cover; display: block;
-    opacity: 0; transition: opacity 0.8s ease-in-out;
-  }
-  .av-inner img.loaded { opacity: 1; }
-
-  .av.main { z-index: 3; }
-  .av.main .av-inner { width: 120px; height: 120px; }
-  .av.side .av-inner { width: 90px; height: 90px; }
-
-  .av-tag { position: absolute; bottom: -26px; left: 50%; transform: translateX(-50%); font-size: 10px; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase; color: var(--accent); white-space: nowrap; opacity: 0; transition: opacity 0.4s; pointer-events: none; z-index: 3; }
-  .av:hover .av-tag { opacity: 1; }
-
-  /* ===== 3D ЗАГОЛОВОК И ГЛИТЧ ===== */
-  .name-wrapper { position: relative; display: inline-block; margin-top: 15px; }
-  h1.name {
-    font-family: 'Orbitron', sans-serif; font-size: clamp(3rem, 8vw, 5rem); font-weight: 800; letter-spacing: 0.05em; line-height: 1.05;
-    color: #fff;
-    text-shadow: 2px 2px 0 var(--accent-2), 4px 4px 0 #3d5bff, 6px 6px 15px rgba(0,0,0,0.8);
-    transition: all 0.3s ease; position: relative;
-  }
-  h1.name:hover {
-    text-shadow: 2px 2px 0 var(--accent-2), 4px 4px 0 #3d5bff, 8px 8px 25px rgba(110,168,255,0.6);
-    transform: translateY(-2px) scale(1.02);
-  }
-  .name-wrapper::before, .name-wrapper::after {
-    content: var(--glitch-text); position: absolute; top: 0; left: 0; width: 100%; height: 100%;
-    font-family: 'Orbitron', sans-serif; font-size: clamp(3rem, 8vw, 5rem); font-weight: 800; letter-spacing: 0.05em; line-height: 1.05;
-    opacity: 0; pointer-events: none; transition: opacity 0.15s ease;
-  }
-  .name-wrapper:hover::before { opacity: 1; color: #ff5f56; z-index: -1; text-shadow: none; animation: glitchAnim1 0.4s infinite alternate; }
-  .name-wrapper:hover::after { opacity: 1; color: #4de2c5; z-index: -2; text-shadow: none; animation: glitchAnim2 0.4s infinite alternate; }
-  @keyframes glitchAnim1 { 0% { transform: translate(-2px, 1px); } 100% { transform: translate(-4px, 2px); clip-path: polygon(0 0, 100% 0, 100% 40%, 0 40%); } }
-  @keyframes glitchAnim2 { 0% { transform: translate(2px, -1px); } 100% { transform: translate(4px, -2px); clip-path: polygon(0 60%, 100% 60%, 100% 100%, 0 100%); } }
-
-  .typewriter-container { margin-top: 20px; min-height: 60px; max-width: 800px; padding: 0 15px; }
-  .typewriter { color: #b9c2e6; font-size: 1.1rem; line-height: 1.6; border-right: 2px solid var(--accent-3); display: inline-block; padding-right: 5px; animation: caret 1s infinite; }
-  @keyframes caret { 50% { border-color: transparent; } }
-
-  /* ===== SECTIONS & GRADIENT TEXT ===== */
-  section { margin-top: 90px; }
-  .section-title { display: flex; align-items: center; gap: 14px; font-family: 'Orbitron', sans-serif; font-size: 1.2rem; letter-spacing: 0.18em; text-transform: uppercase; color: #cfd8ff; margin-bottom: 30px; transition: text-shadow 0.3s, color 0.3s; }
-  .section-title:hover { color: #fff; text-shadow: 0 0 10px var(--accent), 0 0 20px var(--accent-2); }
-  .section-title::before { content: ''; width: 30px; height: 2px; background: linear-gradient(90deg, var(--accent), var(--accent-2)); border-radius: 2px; box-shadow: 0 0 10px var(--accent); }
-  .section-title::after { content: ''; flex: 1; height: 1px; background: linear-gradient(90deg, rgba(110,168,255,0.3), transparent); }
-
-  .gradient-text {
-    background: linear-gradient(90deg, var(--accent), var(--accent-2), var(--accent-3));
-    background-size: 200% auto; -webkit-background-clip: text; background-clip: text;
-    -webkit-text-fill-color: transparent; animation: shine 3s linear infinite; font-weight: 700;
-  }
-  @keyframes shine { to { background-position: 200% center; } }
-
-  /* ===== CARDS ===== */
-  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
-  .card {
-    position: relative; padding: 26px 24px; border-radius: 20px;
-    background: var(--glass-bg); border: 1px solid var(--glass-border); backdrop-filter: var(--glass-blur);
-    overflow: hidden; transition: border-color 0.4s, box-shadow 0.4s, transform 0.2s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-    transform-style: preserve-3d; will-change: transform;
-  }
-  .card.pulse { animation: cardPulse 3s infinite alternate ease-in-out; }
-  @keyframes cardPulse { 0% { box-shadow: 0 0 10px rgba(110,168,255,0.05); } 100% { box-shadow: 0 0 30px rgba(110,168,255,0.2); } }
-  .card::before { content: ''; position: absolute; inset: 0; background: radial-gradient(600px circle at var(--mx, 50%) var(--my, 50%), rgba(110,168,255,0.15), transparent 40%); opacity: 0; transition: opacity 0.4s; pointer-events: none; }
-  .card:hover { border-color: rgba(110,168,255,0.6); box-shadow: 0 0 20px rgba(110,168,255,0.1); }
-  .card:hover::before { opacity: 1; }
-
-  .icon-box { width: 48px; height: 48px; display: grid; place-items: center; border-radius: 14px; background: linear-gradient(135deg, rgba(110,168,255,0.15), rgba(181,107,255,0.15)); border: 1px solid rgba(110,168,255,0.2); margin-bottom: 18px; color: var(--accent); transition: transform 0.4s var(--smooth); }
-  .card:hover .icon-box { transform: scale(1.1) rotate(-5deg); color: var(--accent-3); }
-  .icon-box svg { width: 24px; height: 24px; stroke: currentColor; fill: none; stroke-width: 2; }
-
-  .card h3 { font-size: 1.15rem; font-weight: 600; margin-bottom: 8px; color: #fff; }
-  .card p { font-size: 0.95rem; line-height: 1.6; color: var(--muted); }
-
-  /* ===== КРАСИВОЕ МЕНЮ ТЕХНОЛОГИЙ (КЛИКАБЕЛЬНОЕ) ===== */
-  .tech-menu { display: flex; flex-direction: column; gap: 30px; }
-  .tech-category-title {
-    font-family: 'Orbitron', sans-serif; font-size: 0.9rem; color: var(--accent-3);
-    text-transform: uppercase; letter-spacing: 0.15em; margin-bottom: 15px; display: flex; align-items: center; gap: 10px;
-  }
-  .tech-category-title::after { content: ''; flex: 1; height: 1px; background: linear-gradient(90deg, rgba(77,226,197,0.3), transparent); }
-
-  .tech-grid {
-    display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 15px;
-  }
-
-  .tech-item {
-    display: flex; align-items: center; gap: 15px; padding: 15px 20px;
-    background: var(--glass-bg); border: 1px solid var(--glass-border); border-radius: 16px;
-    backdrop-filter: var(--glass-blur); transition: all 0.3s var(--smooth);
-    position: relative; overflow: hidden; cursor: pointer;
-  }
-  .tech-item:hover {
-    transform: translateY(-5px) scale(1.02);
-    border-color: var(--accent);
-    box-shadow: 0 10px 30px -10px rgba(110,168,255,0.4);
-    background: rgba(110, 168, 255, 0.05);
-  }
-  .tech-item::before {
-    content: ''; position: absolute; inset: 0; background: radial-gradient(circle at 100% 0%, rgba(110,168,255,0.1), transparent 50%); opacity: 0; transition: opacity 0.3s;
-  }
-  .tech-item:hover::before { opacity: 1; }
-
-  .tech-icon {
-    width: 48px; height: 48px; flex-shrink: 0;
-    display: flex; align-items: center; justify-content: center;
-    border-radius: 12px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.1);
-    transition: transform 0.3s;
-  }
-  .tech-item:hover .tech-icon { transform: scale(1.1) rotate(-5deg); }
-  .tech-icon svg { width: 26px; height: 26px; fill: currentColor; }
-  .tech-icon img { width: 100%; height: 100%; border-radius: 10px; object-fit: cover; }
-
-  .tech-info h4 { font-size: 1.05rem; color: #fff; margin-bottom: 2px; }
-  .tech-info p { font-size: 0.75rem; color: var(--muted); }
-
-  /* ===== ТЕРМИНАЛ ===== */
-  .terminal {
-    background: var(--glass-bg); border-radius: 16px; border: 1px solid var(--glass-border);
-    overflow: hidden; margin-top: 25px; box-shadow: 0 20px 40px -20px rgba(0,0,0,0.9);
-    position: relative; backdrop-filter: var(--glass-blur); cursor: text !important;
-  }
-  .terminal::after { content: ''; position: absolute; inset: 0; border-radius: 16px; box-shadow: inset 0 0 20px rgba(110,168,255,0.1); pointer-events: none; }
-  .term-header { background: rgba(255,255,255,0.03); padding: 12px 16px; display: flex; align-items: center; gap: 8px; border-bottom: 1px solid var(--glass-border); }
-  .term-dot { width: 10px; height: 10px; border-radius: 50%; }
-  .term-dot.red { background: #ff5f56; } .term-dot.yellow { background: #ffbd2e; } .term-dot.green { background: #27c93f; }
-  .term-body { padding: 20px; font-family: 'JetBrains Mono', 'Courier New', monospace; font-size: 0.9rem; color: #a6b2d1; line-height: 1.6; height: 220px; overflow-y: auto; }
-  .term-body::-webkit-scrollbar { width: 6px; }
-  .term-body::-webkit-scrollbar-thumb { background: rgba(110,168,255,0.3); border-radius: 3px; }
-  .term-line { display: flex; gap: 10px; margin-bottom: 6px; }
-  .term-prompt { color: var(--accent-3); user-select: none; }
-  .term-cmd { color: #fff; }
-  .term-out { color: var(--muted); margin-left: 20px; white-space: pre-wrap; }
-  .term-input-line { display: flex; gap: 10px; margin-top: 5px; }
-  .term-input { background: transparent; border: none; outline: none; color: #fff; font-family: 'JetBrains Mono', monospace; font-size: 0.9rem; flex: 1; cursor: none !important; }
-  .term-blink { animation: blinkColor 2s step-end infinite; }
-  @keyframes blinkColor { 0%, 100% { color: var(--accent-3); opacity: 1; } 50% { color: var(--accent-2); opacity: 0; } }
-
-  /* ===== TIMELINE ===== */
-  .timeline { display: flex; flex-direction: column; gap: 20px; position: relative; padding-left: 30px; }
-  .timeline::before { content: ''; position: absolute; left: 8px; top: 0; width: 2px; height: 0; background: linear-gradient(to bottom, var(--accent), var(--accent-2), transparent); transition: height 2s ease-out; }
-  .timeline.drawn::before { height: 100%; }
-  .tl-item { position: relative; background: var(--glass-bg); border: 1px solid var(--glass-border); border-radius: 12px; padding: 16px 20px; backdrop-filter: var(--glass-blur); transition: transform 0.3s; }
-  .tl-item:hover { transform: translateX(5px); border-color: var(--accent); }
-  .tl-item::before { content: ''; position: absolute; left: -27px; top: 24px; width: 10px; height: 10px; background: var(--bg); border: 2px solid var(--accent); border-radius: 50%; box-shadow: 0 0 10px var(--accent); }
-  .tl-year { font-family: 'Orbitron', sans-serif; font-size: 0.85rem; color: var(--accent-3); margin-bottom: 4px; }
-  .tl-item h3 { font-size: 1.05rem; color: #fff; margin-bottom: 4px; }
-  .tl-item p { font-size: 0.9rem; color: var(--muted); }
-
-  /* ===== BIRTHDAY ===== */
-  .birthday-widget { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 30px; border-radius: 20px; background: linear-gradient(135deg, rgba(181,107,255,0.1), rgba(110,168,255,0.1)); border: 1px solid var(--accent-2); text-align: center; position: relative; overflow: hidden; }
-  .birthday-widget::before { content: '🎂'; position: absolute; top: -20px; left: -20px; font-size: 100px; opacity: 0.05; }
-  .timer-grid { display: flex; gap: 15px; margin-top: 15px; }
-  .timer-box { background: rgba(0,0,0,0.4); padding: 10px 15px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.1); min-width: 70px; }
-  .timer-val { font-family: 'JetBrains Mono', monospace; font-size: 1.5rem; font-weight: 700; color: var(--accent-3); display: block; }
-  .timer-label { font-size: 0.7rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.1em; }
-
-  /* ===== THANKS ===== */
-  .thanks-list { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 20px; }
-  .thanks-item { padding: 8px 16px; background: rgba(110,168,255,0.1); border: 1px solid var(--accent); border-radius: 999px; font-weight: 600; color: var(--accent-3); transition: all 0.3s var(--smooth); cursor: pointer; }
-  .thanks-item:hover { background: var(--accent); color: #000; transform: translateY(-4px) scale(1.05); box-shadow: 0 10px 20px -5px rgba(110,168,255,0.5); }
-
-  /* ===== BUTTONS & SOCIALS ===== */
-  .action-buttons { display: flex; flex-wrap: wrap; gap: 15px; justify-content: center; margin-top: 20px; }
-  .action-btn {
-    display: inline-flex; align-items: center; gap: 10px; padding: 12px 24px; border-radius: 12px;
-    text-decoration: none; color: #fff; font-weight: 600; font-size: 1rem; border: 1px solid var(--accent);
-    background: linear-gradient(120deg, rgba(110,168,255,0.2), rgba(181,107,255,0.2), rgba(77,226,197,0.2));
-    background-size: 200% 200%; animation: gradientMove 3s ease infinite;
-    transition: all 0.3s; cursor: pointer; position: relative; overflow: hidden;
-  }
-  @keyframes gradientMove { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
-  .action-btn:hover { color: #000; box-shadow: 0 0 20px var(--accent); transform: translateY(-3px); background: var(--accent); }
-  .action-btn.boosty { border-color: #ff8b5c; background: rgba(255,139,92,0.1); }
-  .action-btn.boosty:hover { background: #ff8b5c; box-shadow: 0 0 20px #ff8b5c; }
-
-  .socials { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-top: 30px; }
-  .social {
-    display: flex; align-items: center; gap: 16px; padding: 16px 20px; border-radius: 18px;
-    text-decoration: none; color: var(--text); background: var(--glass-bg);
-    border: 1px solid var(--glass-border); backdrop-filter: var(--glass-blur); 
-    transition: transform 0.3s var(--smooth), box-shadow 0.3s var(--smooth); 
-    position: relative; overflow: hidden; cursor: pointer;
-  }
-  .social:hover { transform: translateY(-4px); outline: 1px solid var(--accent); outline-offset: -1px; box-shadow: 0 20px 40px -20px rgba(110,168,255,0.5); }
-  
-  .social .s-icon { flex: 0 0 44px; width: 44px; height: 44px; display: grid; place-items: center; border-radius: 12px; background: rgba(110,168,255,0.1); border: 1px solid rgba(110,168,255,0.2); color: var(--accent); transition: transform 0.4s var(--smooth); }
-  .social:hover .s-icon { background: rgba(110,168,255,0.2); color: #fff; transform: scale(1.1); }
-  .social .s-icon svg { width: 22px; height: 22px; fill: currentColor; }
-  .social .s-body { flex: 1; min-width: 0; }
-  .social .s-label { font-size: 0.75rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
-  .social .s-value { font-size: 1rem; font-weight: 600; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-
-  /* Roblox специфичный размер и уменьшенный ромбик */
-  .social.roblox .s-icon svg { width: 30px; height: 30px; }
-
-  .social.roblox:hover .s-icon svg { animation: spin3D 1.5s ease-in-out infinite; }
-  .social.steam:hover .s-icon svg { animation: bounce 0.5s infinite alternate; }
-  .social.youtube:hover .s-icon svg { animation: pulse 0.5s infinite alternate; }
-  .social.tiktok:hover .s-icon svg { animation: shake 0.5s infinite; }
-  .social.github:hover .s-icon svg { animation: pop 0.3s forwards; }
-  .social.discord:hover .s-icon svg, .social.discord-server:hover .s-icon svg { animation: wobble 0.5s infinite alternate; }
-
-  @keyframes spin3D { 0% { transform: rotateY(0) scale(1); } 50% { transform: rotateY(180deg) scale(1.2); } 100% { transform: rotateY(360deg) scale(1); } }
-  @keyframes pulse { 100% { transform: scale(1.2); } }
-  @keyframes shake { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(10deg); } 75% { transform: rotate(-10deg); } }
-  @keyframes pop { 100% { transform: scale(1.2); } }
-  @keyframes glowIcon { 100% { filter: drop-shadow(0 0 8px var(--accent)); color: var(--accent); } }
-  @keyframes wobble { 0% { transform: rotate(0); } 100% { transform: rotate(15deg); } }
-
-  /* ===== FOOTER ===== */
-  footer { margin-top: 80px; padding-top: 30px; border-top: 1px dashed rgba(110,168,255,0.2); text-align: center; font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; color: var(--muted); line-height: 1.8; position: relative; }
-  footer .heart { color: #ff5f56; }
-
-  /* ===== CHIPS & ROCKET ===== */
-  .chips { display: flex; flex-wrap: wrap; gap: 10px; }
-  .chip {
-    padding: 8px 14px; border-radius: 10px; font-family: 'JetBrains Mono', monospace; font-size: 0.85rem;
-    background: rgba(110, 168, 255, 0.1); border: 1px solid rgba(110, 168, 255, 0.3); color: var(--accent-3);
-  }
-  #rocket-btn.show { opacity: 1 !important; pointer-events: auto !important; }
-  #rocket-btn.show:hover { transform: translateY(-4px) scale(1.08); }
-
-  /* ===== REVEAL ===== */
-  .reveal { opacity: 1; transform: translateY(0); transition: opacity 0.8s var(--smooth), transform 0.8s var(--smooth); }
-  .reveal.hidden-init { opacity: 0; transform: translateY(30px); }
-
-  /* ================= МОДАЛЬНЫЕ ОКНА ================= */
-  .overlay {
-    position: fixed; inset: 0; display: flex; align-items: center; justify-content: center;
-    opacity: 0; pointer-events: none; transition: opacity 0.3s var(--smooth); z-index: 100000;
-  }
-  .overlay.active { opacity: 1; pointer-events: auto; }
-  .modal-box {
-    padding: 30px; border-radius: 20px; text-align: center; position: relative;
-    transform: translateY(20px) scale(0.95); transition: transform 0.3s var(--smooth);
-    width: 90%; max-width: 400px;
-  }
-  .overlay.active .modal-box { transform: translateY(0) scale(1); }
-  
-  .modal-close {
-    position: absolute; top: 15px; right: 20px; background: none; border: none;
-    color: var(--muted); font-size: 28px; line-height: 1; cursor: pointer; transition: color 0.3s, transform 0.3s; z-index: 10;
-  }
-  .modal-close:hover { color: #ff5f56; transform: rotate(90deg); }
-
-  /* --- ПРОФИЛИ --- */
-  .profile-overlay { background: rgba(5, 6, 15, 0.7); backdrop-filter: blur(12px); }
-  .profile-content {
-    background: var(--glass-bg); border: 1px solid var(--accent);
-    box-shadow: 0 20px 60px rgba(110, 168, 255, 0.15); padding: 40px 30px;
-  }
-  .modal-avatar-wrap { width: 100px; height: 100px; margin: 0 auto 20px; border-radius: 50%; padding: 3px; background: linear-gradient(135deg, var(--accent), var(--accent-2)); box-shadow: 0 0 20px rgba(110, 168, 255, 0.4); }
-  .modal-avatar-wrap img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; background: var(--bg-2); }
-  
-  .modal-name { font-family: 'Orbitron', sans-serif; font-size: 1.6rem; color: #fff; margin-bottom: 5px; display: flex; align-items: center; justify-content: center; gap: 10px; }
-  .modal-role { font-size: 0.85rem; color: var(--accent-3); text-transform: uppercase; letter-spacing: 0.1em; font-weight: 600; margin-bottom: 15px; }
-  .modal-desc { font-size: 0.95rem; color: var(--muted); line-height: 1.6; margin-bottom: 15px; }
-
-  .magz-quote { background: rgba(0, 0, 0, 0.3); border-left: 3px solid var(--accent-2); padding: 10px 15px; border-radius: 0 8px 8px 0; text-align: left; margin-top: 15px; display: none; }
-  .magz-quote.active { display: block; }
-  .magz-quote .quote-label { font-size: 0.75rem; color: var(--accent-2); font-weight: 700; text-transform: uppercase; margin-bottom: 5px; }
-  .magz-quote .quote-text { font-style: italic; color: #fff; font-size: 1rem; }
-
-  /* --- ГАЛОЧКИ --- */
-  .badge { width: 24px; height: 24px; display: none; justify-content: center; align-items: center; flex-shrink: 0; }
-  .badge.active { display: flex; }
-  .badge svg { width: 16px; height: 16px; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; fill: none; }
-
-  .badge-crystal { background: linear-gradient(135deg, var(--accent), var(--accent-2)); border-radius: 4px; transform: rotate(45deg); color: #000; }
-  .badge-crystal svg { transform: rotate(-45deg); }
-  .badge-holo { border-radius: 50%; border: 2px solid var(--accent-3); background: rgba(77, 226, 197, 0.1); color: var(--accent-3); box-shadow: 0 0 10px rgba(77, 226, 197, 0.2); position: relative; overflow: hidden; }
-  .badge-holo::after { content: ''; position: absolute; top: -50%; left: -50%; width: 200%; height: 200%; background: linear-gradient(to right, transparent, rgba(255,255,255,0.4), transparent); transform: rotate(45deg); animation: shimmer 2s infinite; }
-  @keyframes shimmer { 0% { transform: translateX(-100%) rotate(45deg); } 100% { transform: translateX(100%) rotate(45deg); } }
-  
-  .badge-star { width: 28px; height: 28px; background: linear-gradient(135deg, #ffffff 0%, var(--accent) 40%, var(--accent-2) 100%); clip-path: polygon(50% 0%, 61% 39%, 100% 50%, 61% 61%, 50% 100%, 39% 61%, 0% 50%, 39% 39%); animation: starSpin 6s linear infinite, starPulse 2s ease-in-out infinite alternate; filter: drop-shadow(0 0 8px rgba(110, 168, 255, 0.8)); }
-  @keyframes starSpin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
-  @keyframes starPulse { 0% { transform: scale(0.9); filter: drop-shadow(0 0 4px rgba(110,168,255,0.5)); } 100% { transform: scale(1.15); filter: drop-shadow(0 0 15px rgba(181,107,255,0.9)); } }
-  .badge-star svg { display: none; }
-
-  .badge-minimal { border-radius: 50%; background: var(--accent); color: #fff; box-shadow: 0 0 10px var(--accent); }
-  .badge-orbit { border-radius: 50%; border: 2px solid var(--accent-2); color: #fff; position: relative; }
-  .badge-orbit::before { content: ''; position: absolute; inset: -5px; border-radius: 50%; border: 2px dashed var(--accent-3); animation: spinOrbit 3s linear infinite; }
-  @keyframes spinOrbit { 100% { transform: rotate(360deg); } }
-
-  /* --- РЕГИСТРАЦИЯ --- */
-  .reg-overlay { background: rgba(5, 6, 15, 0.8); backdrop-filter: blur(12px); }
-  .reg-box { background: linear-gradient(160deg, rgba(20, 26, 54, 0.8), rgba(10, 13, 31, 0.9)); border: 1px solid rgba(110, 168, 255, 0.3); box-shadow: 0 20px 60px rgba(0,0,0,0.6), inset 0 0 30px rgba(110, 168, 255, 0.05); }
-  .reg-box::before { content: ''; position: absolute; inset: -2px; z-index: -1; border-radius: 22px; background: linear-gradient(45deg, var(--accent), var(--accent-2), var(--accent-3), var(--accent)); background-size: 300% 300%; animation: borderGlow 4s linear infinite; opacity: 0.4; filter: blur(8px); }
-  @keyframes borderGlow { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
-  .reg-icon { font-size: 3rem; margin-bottom: 15px; color: var(--accent); filter: drop-shadow(0 0 10px var(--accent)); }
-  .reg-box h2 { font-family: 'Orbitron', sans-serif; margin-bottom: 25px; color: #fff; letter-spacing: 0.05em; }
-  .reg-input { width: 100%; padding: 15px; background: rgba(0,0,0,0.4); border: 2px solid rgba(110, 168, 255, 0.2); border-radius: 10px; color: #fff; font-family: 'JetBrains Mono', monospace; font-size: 1rem; outline: none; margin-bottom: 25px; transition: all 0.3s var(--smooth); }
-  .reg-input:focus { border-color: var(--accent); box-shadow: 0 0 20px rgba(110, 168, 255, 0.2); background: rgba(0,0,0,0.6); }
-  .reg-submit { width: 100%; padding: 15px; background: linear-gradient(90deg, var(--accent), var(--accent-2)); color: #000; font-weight: 800; border: none; border-radius: 10px; cursor: pointer; font-family: 'Orbitron', sans-serif; font-size: 1rem; transition: all 0.3s var(--smooth); letter-spacing: 0.05em; }
-  .reg-submit:hover { box-shadow: 0 0 25px rgba(110, 168, 255, 0.6); transform: translateY(-2px); background: linear-gradient(90deg, #fff, #fff); }
-  .reg-success { display: none; flex-direction: column; align-items: center; justify-content: center; }
-  .reg-success .spinner { width: 40px; height: 40px; border: 3px solid rgba(77, 226, 197, 0.2); border-top-color: var(--accent-3); border-radius: 50%; animation: spinnerSpin 1s linear infinite; margin-bottom: 20px; }
-  @keyframes spinnerSpin { 100% { transform: rotate(360deg); } }
-  .reg-success h2 { color: var(--accent-3); margin-bottom: 10px; font-size: 1.2rem; }
-  .joke-text { font-size: 0.7rem; margin-top: 20px; opacity: 0.4; font-family: 'JetBrains Mono', monospace; }
-
-  /* --- БАН --- */
-  .ban-overlay { background: rgba(50, 50, 50, 0.5); backdrop-filter: blur(4px); z-index: 100001; }
-  .ban-box { background: #0a0000; border: 2px solid var(--danger); box-shadow: 0 0 60px rgba(255, 42, 42, 0.4), inset 0 0 40px rgba(255, 42, 42, 0.1); color: #fff; overflow: hidden; animation: shake 0.6s cubic-bezier(.36,.07,.19,.97) both; }
-  .ban-box::before { content: ''; position: absolute; inset: 0; z-index: 0; pointer-events: none; background: repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,0,0,0.3) 2px, rgba(0,0,0,0.3) 4px); opacity: 0.5; }
-  .ban-box::after { content: ''; position: absolute; inset: 0; z-index: 0; pointer-events: none; box-shadow: inset 0 0 80px rgba(255, 42, 42, 0.3); }
-  .ban-content { position: relative; z-index: 1; }
-  .ban-header { background: var(--danger); color: #000; font-family: 'JetBrains Mono', monospace; padding: 8px 15px; font-weight: bold; font-size: 0.8rem; text-align: left; display: flex; justify-content: space-between; margin: -30px -30px 25px -30px; border-radius: 18px 18px 0 0; letter-spacing: 0.1em; }
-  .ban-box h2 { font-family: 'Orbitron', sans-serif; font-size: 1.8rem; color: var(--danger); margin-bottom: 15px; text-shadow: 0 0 15px rgba(255, 42, 42, 0.6); animation: glitchText 2s infinite alternate; }
-  @keyframes glitchText { 0% { text-shadow: 0 0 10px var(--danger); transform: translate(0); } 20% { text-shadow: -2px 0 var(--accent-3), 2px 0 var(--danger); transform: translate(1px, 1px); } 40% { text-shadow: 2px 0 var(--accent-3), -2px 0 var(--danger); transform: translate(-1px, -1px); } 60% { text-shadow: 0 0 15px var(--danger); transform: translate(0); } 100% { text-shadow: 0 0 15px var(--danger); transform: translate(0); } }
-  .ban-box p { font-size: 0.95rem; line-height: 1.6; margin-bottom: 25px; color: #ffcccc; font-family: 'JetBrains Mono', monospace; }
-  .ban-btn { background: transparent; border: 2px solid var(--danger); color: var(--danger); padding: 12px 30px; font-weight: bold; border-radius: 8px; cursor: pointer; transition: all 0.3s; font-family: 'Orbitron', sans-serif; letter-spacing: 0.1em; animation: btnPulse 1.5s infinite alternate; }
-  @keyframes btnPulse { 0% { box-shadow: 0 0 5px rgba(255, 42, 42, 0.2); } 100% { box-shadow: 0 0 20px rgba(255, 42, 42, 0.6); } }
-  .ban-btn:hover { background: var(--danger); color: #000; animation: none; box-shadow: 0 0 30px var(--danger); }
-  @keyframes shake { 10%, 90% { transform: translate3d(-2px, 0, 0); } 20%, 80% { transform: translate3d(4px, 0, 0); } 30%, 50%, 70% { transform: translate3d(-6px, 0, 0); } 40%, 60% { transform: translate3d(6px, 0, 0); } }
-
-  /* ===== MOBILE ===== */
-  @media (max-width: 768px) {
-    .synthwave-sun, .nebula { display: none; }
-    .av.main .av-inner { width: 95px; height: 95px; }
-    .av.side .av-inner { width: 70px; height: 70px; }
-    .wrap { padding: 40px 16px 60px; }
-    .cursor-dot, .cursor-glow { display: none; }
-    * { cursor: auto !important; }
-    .action-btn { width: 100%; justify-content: center; }
-    .floating-controls { bottom: 20px; right: 20px; }
-    .timezone-widget { top: 15px; right: 15px; }
-    .socials { grid-template-columns: 1fr; }
-    .tech-grid { grid-template-columns: 1fr; }
-  }
-</style>
-</head>
-<body>
-
-<!-- === НАЧАЛО ЗАГЛУШКИ MAGZIM === -->
-<style>
-  #magz-lock-screen {
-    position: fixed;
-    inset: 0;
-    z-index: 999999;
-    background-color: #0d0d12;
-    background-image: radial-gradient(circle at 18% 22%, rgba(239, 68, 68, 0.14) 0%, transparent 45%);
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-start;
-    align-items: flex-start;
-    padding: 12vh 10vw;
-    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Inter, sans-serif;
-    user-select: none;
-    transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.8s;
-  }
-
-  #magz-lock-screen.hidden {
-    opacity: 0;
-    visibility: hidden;
-    pointer-events: none;
-  }
-
-  /* Плавное появление элементов при загрузке */
-  .magz-fade-in {
-    opacity: 0;
-    transform: translateY(18px);
-    animation: magzAppear 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-  }
-  .magz-delay-1 { animation-delay: 0.1s; }
-  .magz-delay-2 { animation-delay: 0.25s; }
-  .magz-delay-3 { animation-delay: 0.4s; }
-
-  @keyframes magzAppear {
-    to {
+    #magz-pass-box.visible {
+      display: flex;
       opacity: 1;
       transform: translateY(0);
     }
-  }
 
-  /* Аккуратная минималистичная иконка */
-  .magz-lock-icon {
-    width: 48px;
-    height: 48px;
-    margin-bottom: 24px;
-    color: #ef4444;
-    filter: drop-shadow(0 0 16px rgba(239, 68, 68, 0.35));
-  }
+    #magz-pass-input {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 8px;
+      padding: 10px 14px;
+      color: #ffffff;
+      font-size: 0.95rem;
+      outline: none;
+      width: 210px;
+      transition: border-color 0.2s;
+    }
 
-  .magz-lock-title {
-    margin: 0 0 12px 0;
-    font-size: clamp(2.2rem, 5vw, 3.8rem);
-    font-weight: 800;
-    letter-spacing: -0.02em;
-    color: #ef4444;
-    line-height: 1.1;
-  }
+    #magz-pass-input:focus {
+      border-color: rgba(239, 68, 68, 0.7);
+    }
 
-  .magz-lock-sub {
-    margin: 0;
-    font-size: clamp(1.05rem, 2vw, 1.35rem);
-    font-weight: 400;
-    color: #d4d4d8;
-    line-height: 1.5;
-  }
+    #magz-pass-input.error {
+      border-color: #ef4444;
+      animation: magzShake 0.35s ease;
+    }
 
-  #magz-secret-word {
-    cursor: default;
-    transition: color 0.2s;
-  }
+    #magz-pass-btn {
+      background: #ef4444;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 10px 18px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.15s;
+    }
 
-  /* Скрытое поле ввода пароля */
-  #magz-pass-box {
-    margin-top: 28px;
-    display: none;
-    align-items: center;
-    gap: 10px;
-    opacity: 0;
-    transform: translateY(8px);
-    transition: opacity 0.35s ease, transform 0.35s ease;
-  }
+    #magz-pass-btn:hover { background: #dc2626; }
+    #magz-pass-btn:active { transform: scale(0.96); }
 
-  #magz-pass-box.visible {
-    display: flex;
-    opacity: 1;
-    transform: translateY(0);
-  }
+    @keyframes magzShake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-6px); }
+      75% { transform: translateX(6px); }
+    }
 
-  #magz-pass-input {
-    background: rgba(255, 255, 255, 0.05);
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    border-radius: 8px;
-    padding: 10px 14px;
-    color: #ffffff;
-    font-size: 0.95rem;
-    outline: none;
-    width: 210px;
-    transition: border-color 0.25s, box-shadow 0.25s;
-  }
+    /* Пункт 12: Дата закрытия внизу */
+    .magz-lock-footer {
+      position: relative;
+      z-index: 2;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.82rem;
+      color: #71717a;
+      opacity: 0;
+      animation: magzAppear 0.8s ease 0.45s forwards;
+    }
 
-  #magz-pass-input:focus {
-    border-color: rgba(239, 68, 68, 0.6);
-    box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.15);
-  }
+    /* Пункт 10: Кнопка «Закрыть сайт обратно» после разблокировки */
+    #magz-relock-btn {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 99990;
+      display: none;
+      align-items: center;
+      gap: 8px;
+      background: rgba(24, 24, 34, 0.9);
+      border: 1px solid rgba(239, 68, 68, 0.4);
+      color: #fca5a5;
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      font-family: 'JetBrains Mono', monospace;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.15s;
+    }
 
-  #magz-pass-input.error {
-    border-color: #ef4444;
-    animation: magzShake 0.35s ease;
-  }
+    #magz-relock-btn:hover {
+      background: rgba(239, 68, 68, 0.2);
+      transform: translateY(-2px);
+    }
 
-  #magz-pass-btn {
-    background: #ef4444;
-    color: #fff;
-    border: none;
-    border-radius: 8px;
-    padding: 10px 16px;
-    font-size: 0.95rem;
-    font-weight: 600;
-    cursor: pointer;
-    transition: background 0.2s, transform 0.15s;
-  }
+    /* === ОПТИМИЗИРОВАННЫЕ СТИЛИ ОСНОВНОГО САЙТА === */
+    #starfield {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+    }
 
-  #magz-pass-btn:hover {
-    background: #dc2626;
-  }
+    .bg-glow {
+      position: fixed;
+      width: 50vw;
+      height: 50vw;
+      max-width: 600px;
+      max-height: 600px;
+      top: -15%;
+      left: 50%;
+      transform: translateX(-50%);
+      background: radial-gradient(circle, rgba(139, 92, 246, 0.14) 0%, transparent 70%);
+      pointer-events: none;
+      z-index: 0;
+    }
 
-  #magz-pass-btn:active {
-    transform: scale(0.96);
-  }
+    /* Кастомный курсор только для ПК с мышкой */
+    @media (hover: hover) and (pointer: fine) {
+      body:not(.site-is-locked) {
+        cursor: none;
+      }
+      body:not(.site-is-locked) a,
+      body:not(.site-is-locked) button,
+      body:not(.site-is-locked) input {
+        cursor: none;
+      }
+      .cursor-dot {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 8px;
+        height: 8px;
+        background: #c4b5fd;
+        border-radius: 50%;
+        pointer-events: none;
+        z-index: 100000;
+        transform: translate3d(-100px, -100px, 0);
+        will-change: transform;
+      }
+      .cursor-glow {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 36px;
+        height: 36px;
+        border: 1.5px solid rgba(167, 139, 250, 0.55);
+        border-radius: 50%;
+        pointer-events: none;
+        z-index: 99999;
+        transform: translate3d(-100px, -100px, 0);
+        transition: width 0.2s, height 0.2s, border-color 0.2s;
+        will-change: transform;
+      }
+    }
 
-  @keyframes magzShake {
-    0%, 100% { transform: translateX(0); }
-    25% { transform: translateX(-6px); }
-    75% { transform: translateX(6px); }
-  }
-</style>
+    @media (hover: none), (pointer: coarse) {
+      .cursor-dot, .cursor-glow {
+        display: none !important;
+      }
+    }
 
-<div id="magz-lock-screen">
-  <!-- Иконка отключённого сервера / домена -->
-  <svg class="magz-lock-icon magz-fade-in magz-delay-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-    <circle cx="12" cy="12" r="10"></circle>
-    <line x1="4.93" y1="4.93" x2="19.07" y2="19.07"></line>
-  </svg>
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 28px 20px 80px;
+    }
 
-  <h1 class="magz-lock-title magz-fade-in magz-delay-2">Сайт недоступен.</h1>
-  <p class="magz-lock-sub magz-fade-in magz-delay-3">
-    <span id="magz-secret-word">магзим</span> закрыл этот домен.
-  </p>
+    /* Верхняя панель */
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding: 12px 18px;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 16px;
+      margin-bottom: 36px;
+    }
 
-  <div id="magz-pass-box">
-    <input type="password" id="magz-pass-input" placeholder="Пароль доступа..." autocomplete="off">
-    <button id="magz-pass-btn">Войти</button>
+    .status-pill {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      background: #22c55e;
+      border-radius: 50%;
+      box-shadow: 0 0 8px #22c55e;
+    }
+
+    .top-actions {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: var(--text-main);
+      padding: 7px 14px;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.2s, border-color 0.2s;
+    }
+
+    .btn-ghost:hover {
+      background: rgba(139, 92, 246, 0.18);
+      border-color: var(--accent);
+    }
+
+    /* Профиль Hero */
+    .hero {
+      text-align: center;
+      margin-bottom: 48px;
+    }
+
+    .avatar-wrap {
+      width: 112px;
+      height: 112px;
+      margin: 0 auto 18px;
+      border-radius: 50%;
+      padding: 3px;
+      background: linear-gradient(135deg, #8b5cf6, #ec4899);
+    }
+
+    .avatar-wrap img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      background: #13131c;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 5vw, 3rem);
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      background: linear-gradient(90deg, #ffffff, #c4b5fd);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 8px;
+    }
+
+    .hero p {
+      color: var(--text-muted);
+      font-size: 1rem;
+      max-width: 540px;
+      margin: 0 auto;
+    }
+
+    /* Секции и карточки */
+    .section {
+      margin-bottom: 42px;
+    }
+
+    .section-title {
+      font-size: 1.35rem;
+      font-weight: 700;
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #fff;
+    }
+
+    .section-title::before {
+      content: '';
+      width: 4px;
+      height: 20px;
+      background: var(--accent);
+      border-radius: 4px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 16px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 16px;
+      padding: 20px;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    @media (hover: hover) {
+      .card:hover {
+        transform: translateY(-3px);
+        border-color: rgba(139, 92, 246, 0.55);
+      }
+    }
+
+    .badge {
+      display: inline-block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      color: #c4b5fd;
+      background: rgba(139, 92, 246, 0.16);
+      padding: 3px 9px;
+      border-radius: 6px;
+      margin-bottom: 10px;
+    }
+
+    .card h3 {
+      font-size: 1.08rem;
+      margin-bottom: 6px;
+      color: #fff;
+    }
+
+    .card p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    /* AI Стек */
+    .ai-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .ai-item img {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      object-fit: cover;
+      background: #1e1e2e;
+    }
+
+    /* Терминал MagzimOS */
+    .terminal {
+      background: #0c0c12;
+      border: 1px solid rgba(139, 92, 246, 0.35);
+      border-radius: 16px;
+      overflow: hidden;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .terminal-header {
+      background: rgba(255, 255, 255, 0.04);
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .dot { width: 10px; height: 10px; border-radius: 50%; }
+    .dot-r { background: #ef4444; }
+    .dot-y { background: #eab308; }
+    .dot-g { background: #22c55e; }
+
+    .terminal-body {
+      padding: 16px;
+      font-size: 0.88rem;
+      max-height: 240px;
+      overflow-y: auto;
+    }
+
+    .term-line { margin-bottom: 6px; color: #d4d4d8; }
+    .term-prompt { color: #a78bfa; }
+
+    .term-input-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    #term-input {
+      background: transparent;
+      border: none;
+      color: #fff;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.88rem;
+      outline: none;
+      width: 100%;
+    }
+
+    /* Чипсы благодарностей и соцсетей */
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .chip {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      padding: 8px 14px;
+      border-radius: 12px;
+      font-size: 0.9rem;
+      color: var(--text-main);
+      text-decoration: none;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .chip:hover {
+      border-color: var(--accent);
+      background: rgba(139, 92, 246, 0.15);
+    }
+
+    /* Таймер ДР */
+    .countdown-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .cd-box {
+      background: rgba(139, 92, 246, 0.1);
+      border: 1px solid rgba(139, 92, 246, 0.25);
+      border-radius: 12px;
+      padding: 12px 6px;
+      text-align: center;
+    }
+
+    .cd-num {
+      display: block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .cd-label {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    /* Модалка */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.75);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 90000;
+      padding: 20px;
+    }
+
+    .modal-overlay.active { display: flex; }
+
+    .modal-card {
+      background: #14141f;
+      border: 1px solid var(--card-border);
+      border-radius: 18px;
+      padding: 24px;
+      max-width: 380px;
+      width: 100%;
+      text-align: center;
+    }
+
+    .footer {
+      text-align: center;
+      margin-top: 50px;
+      padding-top: 24px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    @media (max-width: 600px) {
+      #magz-lock-screen { padding: 10vh 7vw 5vh 7vw; }
+      .topbar { flex-direction: column; align-items: stretch; text-align: center; }
+      .top-actions { justify-content: center; }
+      .cd-num { font-size: 1.15rem; }
+    }
+  </style>
+</head>
+<body class="site-is-locked">
+
+  <!-- === ЭКРАН ЗАГЛУШКИ === -->
+  <div id="magz-lock-screen">
+    <div class="magz-red-breath"></div>
+
+    <div class="magz-lock-content">
+      <svg class="magz-lock-icon magz-fade-in magz-delay-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="10"></circle>
+        <line x1="4.93" y1="4.93" x2="19.07" y2="19.07"></line>
+      </svg>
+
+      <h1 class="magz-lock-title magz-fade-in magz-delay-2">Сайт недоступен.</h1>
+      <p class="magz-lock-sub magz-fade-in magz-delay-3">
+        <span id="magz-secret-word">магзим</span> закрыл этот домен.
+      </p>
+
+      <div id="magz-pass-box">
+        <input type="password" id="magz-pass-input" placeholder="Пароль доступа..." autocomplete="off">
+        <button id="magz-pass-btn">Войти</button>
+      </div>
+    </div>
+
+    <div class="magz-lock-footer">
+      Статус зафиксирован: 26.12.2026
+    </div>
   </div>
-</div>
 
-<script>
-  (function() {
-    // === ГЛАВНЫЙ ПЕРЕКЛЮЧАТЕЛЬ (true = сайт закрыт, false = сайт открыт) ===
-    const SITE_CLOSED = true;
-
-    const lockScreen = document.getElementById('magz-lock-screen');
-    const secretWord = document.getElementById('magz-secret-word');
-    const passBox = document.getElementById('magz-pass-box');
-    const passInput = document.getElementById('magz-pass-input');
-    const passBtn = document.getElementById('magz-pass-btn');
-
-    // Хеш SHA-256 (сам пароль в коде не хранится)
-    const TARGET_HASH = "fa9ced7de0c39e344b6695158a430d53026802a7a278962c6b7ca94b51a68a95";
-
-    function unlockSite() {
-      lockScreen.classList.add('hidden');
-      document.body.style.overflow = '';
-      setTimeout(() => lockScreen.remove(), 850);
-    }
-
-    if (!SITE_CLOSED) {
-      lockScreen.remove();
-      return;
-    }
-
-    // Блокируем прокрутку основного сайта, пока висит заглушка
-    document.body.style.overflow = 'hidden';
-
-    // Счётчик 10 кликов по слову "магзим"
-    let clicks = 0;
-    let resetTimer = null;
-
-    secretWord.addEventListener('click', () => {
-      clicks++;
-      clearTimeout(resetTimer);
-      resetTimer = setTimeout(() => { clicks = 0; }, 3000);
-
-      if (clicks >= 10) {
-        passBox.style.display = 'flex';
-        requestAnimationFrame(() => passBox.classList.add('visible'));
-        passInput.focus();
-      }
-    });
-
-    // Криптографическая проверка пароля через Web Crypto API
-    async function checkPassword() {
-      const val = passInput.value;
-      const msgBuffer = new TextEncoder().encode(val);
-      const hashBuffer = await crypto.subtle.digest('SHA-256', msgBuffer);
-      const hashArray = Array.from(new Uint8Array(hashBuffer));
-      const hashHex = hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
-
-      if (hashHex === TARGET_HASH) {
-        unlockSite();
-      } else {
-        passInput.classList.remove('error');
-        void passInput.offsetWidth; // перезапуск анимации тряски
-        passInput.classList.add('error');
-        passInput.value = '';
-      }
-    }
-
-    passBtn.addEventListener('click', checkPassword);
-    passInput.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter') checkPassword();
-    });
-  })();
-</script>
-<!-- === КОНЕЦ ЗАГЛУШКИ MAGZIM === -->
-
-<!-- Custom Cursor -->
-<div class="cursor-dot"><div class="center-dot"></div></div>
-<div class="cursor-glow"></div>
-
-<!-- Scroll Progress -->
-<div id="scroll-progress"></div>
-
-<!-- Timezone -->
-<div class="timezone-widget">
-  <div class="tz-label">Орёл</div>
-  <div class="tz-time" id="tz-time">00:00</div>
-</div>
-
-<!-- Music Audio -->
-<audio id="bg-music" src="https://raw.githubusercontent.com/magz1m/magz1m-projects-assets/main/bio-music.mp3" loop></audio>
-
-<!-- Floating Controls -->
-<div class="floating-controls">
-  <button id="music-btn" class="floating-btn music" aria-label="Включить музыку">
-    <svg class="music-icon-play" viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3" fill="currentColor"/></svg>
-    <svg class="music-icon-pause" viewBox="0 0 24 24"><rect x="6" y="4" width="4" height="16" fill="currentColor"/><rect x="14" y="4" width="4" height="16" fill="currentColor"/></svg>
-    <div class="equalizer"><span></span><span></span><span></span></div>
+  <!-- Пункт 10: Кнопка возврата заглушки после разблокировки -->
+  <button id="magz-relock-btn" title="Вернуть заглушку">
+    🔒 Закрыть сайт обратно
   </button>
-  <button id="lang-toggle" class="floating-btn lang">EN</button>
-</div>
 
-<!-- Backgrounds -->
-<div class="bg-gradient" id="bg-gradient"></div>
-<div class="parallax-bg">
-  <div class="nebula n1"></div>
-  <div class="nebula n2"></div>
-</div>
-<canvas id="stars"></canvas>
-<div class="synthwave-sun"></div>
-<div class="noise"></div>
+  <!-- === ФОН И КУРСОР ОСНОВНОГО САЙТА === -->
+  <canvas id="starfield"></canvas>
+  <div class="bg-glow"></div>
+  <div class="cursor-dot" id="cursor-dot"></div>
+  <div class="cursor-glow" id="cursor-glow"></div>
 
-<!-- Rocket Up -->
-<button id="rocket-btn" aria-label="Наверх" onclick="window.scrollTo({top: 0, behavior: 'smooth'})" style="position: fixed; bottom: 30px; left: 30px; width: 50px; height: 50px; background: var(--accent); border-radius: 50%; display: grid; place-items: center; z-index: 99; cursor: pointer; box-shadow: 0 0 20px var(--accent); opacity: 0; pointer-events: none; transition: all 0.4s var(--smooth); border: none;">
-  <svg viewBox="0 0 24 24" style="width: 24px; height: 24px; fill: #000;"><path d="M12 2L2 22l10-5 10 5-10-20z"/></svg>
-</button>
+  <!-- === ОСНОВНОЙ КОНТЕНТ САЙТА === -->
+  <div class="container">
+    <header class="topbar">
+      <div class="status-pill">
+        <span class="status-dot"></span>
+        <span>Орёл · <span id="orel-time">00:00</span></span>
+      </div>
+      <div class="top-actions">
+        <a href="https://boosty.to" target="_blank" rel="noopener" class="btn-ghost">Boosty</a>
+        <button class="btn-ghost" id="share-btn">Поделиться</button>
+        <button class="btn-ghost" id="reg-btn">Регистрация</button>
+      </div>
+    </header>
 
-<div class="wrap">
+    <section class="hero">
+      <div class="avatar-wrap">
+        <img src="https://raw.githubusercontent.com/magz1m/quantai-assets/main/magz1m-avatar.png" alt="magz1m" loading="lazy">
+      </div>
+      <h1>МАГЗИМ</h1>
+      <p>Разработчик игр на Lua, Python-утилит и минималистичных веб-интерфейсов.</p>
+    </section>
 
-  <!-- ============ HERO ============ -->
-  <header class="hero">
-    <div class="avatars-container">
-      <div class="orbit-ring r1"></div>
-      <div class="orbit-ring r2"></div>
-      <div class="avatars" id="main-avatars">
-        <div class="av side" data-profile="deepseek">
-          <div class="av-inner"><img src="https://raw.githubusercontent.com/magz1m/magz1m-projects-assets/main/deepseek-avatar-fix.png" alt="DeepSeek" onload="this.classList.add('loaded')"></div>
-          <span class="av-tag">DeepSeek</span>
+    <section class="section">
+      <h2 class="section-title">Мой путь в коде</h2>
+      <div class="grid-3">
+        <div class="card">
+          <span class="badge">2025</span>
+          <h3>Roblox Studio</h3>
+          <p>Начало пути в Lua и создание первых игр.</p>
         </div>
-        <div class="av main" data-profile="magz1m">
-          <div class="av-inner"><img src="https://raw.githubusercontent.com/magz1m/quantai-assets/main/magz1m-avatar.png" alt="magz1m" onload="this.classList.add('loaded')"></div>
-          <span class="av-tag">magz1m</span>
+        <div class="card">
+          <span class="badge">Начало 2026</span>
+          <h3>Python</h3>
+          <p>Переход на Python, написание скриптов и автоматизация.</p>
         </div>
-        <div class="av side" data-profile="harness">
-          <div class="av-inner"><img src="https://raw.githubusercontent.com/magz1m/quantai-assets/main/deepseek-harness-avatar.png" alt="DeepSeek Harness" onload="this.classList.add('loaded')"></div>
-          <span class="av-tag">Harness</span>
+        <div class="card">
+          <span class="badge">2026</span>
+          <h3>Первый ИИ и Чекеры</h3>
+          <p>Создание первого ИИ на системных ответах и чекеров для Roblox.</p>
         </div>
       </div>
-    </div>
+    </section>
 
-    <div class="name-wrapper">
-      <h1 class="name" data-ru="МАГЗИМ" data-en="MAGZIM">МАГЗИМ</h1>
-    </div>
-    
-    <div class="typewriter-container">
-      <span class="typewriter" id="typewriter"></span>
-    </div>
-  </header>
+    <section class="section">
+      <h2 class="section-title">Чем я занимаюсь</h2>
+      <div class="grid-3">
+        <div class="card">
+          <h3>Игры на Lua</h3>
+          <p>Создаю игры в Roblox Studio. Пишу скрипты и придумываю геймплей.</p>
+        </div>
+        <div class="card">
+          <h3>Сайты</h3>
+          <p>Верстаю лендинги и интерфейсы на HTML/CSS. Этот сайт — живой пример.</p>
+        </div>
+        <div class="card">
+          <h3>Программы</h3>
+          <p>Пишу утилиты на Python для автоматизации и работы с данными.</p>
+        </div>
+      </div>
+    </section>
 
-  <!-- ============ ТАЙМЛАЙН ============ -->
-  <section class="reveal">
-    <h2 class="section-title" data-ru="Мой путь в коде" data-en="My Coding Journey">Мой путь в коде</h2>
-    <div class="timeline">
-      <div class="tl-item">
-        <div class="tl-year">2025</div>
-        <h3 data-ru="Roblox Studio" data-en="Roblox Studio">Roblox Studio</h3>
-        <p data-ru="Начало пути в Lua и создание первых игр." data-en="Starting the journey in Lua and creating first games.">Начало пути в <span class="gradient-text">Lua</span> и создание первых игр.</p>
+    <section class="section">
+      <h2 class="section-title">Мой стек и нейросети</h2>
+      <div class="grid-2">
+        <div class="card">
+          <h3>Языки программирования</h3>
+          <p style="margin-top: 8px;"><strong>Python</strong> — скрипты и автоматизация<br>
+          <strong>Lua</strong> — Roblox Studio и игры<br>
+          <strong>HTML/CSS</strong> — вёрстка сайтов<br>
+          <strong>Batch</strong> — скрипты для Windows</p>
+        </div>
+        <div class="card">
+          <h3>Нейросети-помощники</h3>
+          <div style="display: grid; gap: 12px; margin-top: 12px;">
+            <div class="ai-item">
+              <img src="https://raw.githubusercontent.com/magz1m/magz1m-projects-assets/main/deepseek-avatar-fix.png" alt="DeepSeek" loading="lazy">
+              <div><strong>DeepSeek</strong><p>Генерация кода</p></div>
+            </div>
+            <div class="ai-item">
+              <img src="https://raw.githubusercontent.com/magz1m/magz1m-projects-assets/main/chatgpt-avatar.png" alt="ChatGPT" loading="lazy">
+              <div><strong>ChatGPT</strong><p>Помощь с идеями</p></div>
+            </div>
+            <div class="ai-item">
+              <img src="https://raw.githubusercontent.com/magz1m/magz1m-projects-assets/main/claude-avatar.png" alt="Claude" loading="lazy">
+              <div><strong>Claude</strong><p>Работа с текстом</p></div>
+            </div>
+            <div class="ai-item">
+              <img src="https://raw.githubusercontent.com/magz1m/magz1m-projects-assets/main/gemini-avatar.png" alt="Gemini" loading="lazy">
+              <div><strong>Gemini</strong><p>Мультимодальный ИИ</p></div>
+            </div>
+          </div>
+        </div>
       </div>
-      <div class="tl-item">
-        <div class="tl-year" data-ru="Начало 2026" data-en="Early 2026">Начало 2026</div>
-        <h3 data-ru="Python" data-en="Python">Python</h3>
-        <p data-ru="Переход на Python, написание скриптов и автоматизация." data-en="Transition to Python, writing scripts and automation.">Переход на <span class="gradient-text">Python</span>, написание скриптов и автоматизация.</p>
-      </div>
-      <div class="tl-item">
-        <div class="tl-year">2026</div>
-        <h3 data-ru="Первый ИИ и Чекеры" data-en="First AI and Checkers">Первый ИИ и Чекеры</h3>
-        <p data-ru="Создание первого ИИ на системных ответах и чекеров для Roblox." data-en="Creating the first AI based on system responses and checkers for Roblox.">Создание первого <span class="gradient-text">ИИ</span> на системных ответах и чекеров для Roblox.</p>
-      </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- ============ ЧЕМ ЗАНИМАЮСЬ ============ -->
-  <section class="reveal">
-    <h2 class="section-title" data-ru="Чем я занимаюсь" data-en="What I Do">Чем я занимаюсь</h2>
-    <div class="grid">
-      <div class="card pulse tilt">
-        <div class="icon-box"><svg viewBox="0 0 24 24"><path d="M6 12h4m-2-2v4m6-1h.01M18 11h.01M4 6h16a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z"/></svg></div>
-        <h3 data-ru="Игры на Lua" data-en="Lua Games">Игры на Lua</h3>
-        <p data-ru="Создаю игры в Roblox Studio. Пишу скрипты и придумываю геймплей." data-en="Creating games in Roblox Studio. Scripting and gameplay design.">Создаю игры в Roblox Studio. Пишу скрипты и придумываю геймплей.</p>
+    <section class="section">
+      <h2 class="section-title">MagzimOS v1.0</h2>
+      <div class="terminal">
+        <div class="terminal-header">
+          <span class="dot dot-r"></span>
+          <span class="dot dot-y"></span>
+          <span class="dot dot-g"></span>
+          <span>sys@magz1m:~</span>
+        </div>
+        <div class="terminal-body" id="term-output">
+          <div class="term-line">Welcome to MagzimOS v1.0</div>
+          <div class="term-line">Введите <strong>help</strong>, чтобы увидеть доступные команды.</div>
+          <div class="term-input-row">
+            <span class="term-prompt">sys@magz1m:~$</span>
+            <input type="text" id="term-input" autocomplete="off" spellcheck="false">
+          </div>
+        </div>
       </div>
-      <div class="card pulse tilt">
-        <div class="icon-box"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></div>
-        <h3 data-ru="Сайты" data-en="Websites">Сайты</h3>
-        <p data-ru="Верстаю лендинги и интерфейсы на HTML/CSS. Этот сайт — живой пример." data-en="Building landing pages and UIs with HTML/CSS. This site is a live example.">Верстаю лендинги и интерфейсы на HTML/CSS. Этот сайт — живой пример.</p>
-      </div>
-      <div class="card pulse tilt">
-        <div class="icon-box"><svg viewBox="0 0 24 24"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg></div>
-        <h3 data-ru="Программы" data-en="Software">Программы</h3>
-        <p data-ru="Пишу утилиты на Python для автоматизации и работы с данными." data-en="Writing Python utilities for automation and data processing.">Пишу утилиты на Python для автоматизации и работы с данными.</p>
-      </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- ============ DEEPSEEK ============ -->
-  <section class="reveal">
-    <h2 class="section-title" data-ru="Как я использую DeepSeek" data-en="How I use DeepSeek">Как я использую DeepSeek</h2>
-    <div class="card tilt" style="margin-bottom: 20px;">
-      <p style="margin-bottom: 15px;" data-ru="Нейросети — мои главные помощники. Вот примеры промптов, которые я использую:" data-en="Neural networks are my main assistants. Here are examples of prompts I use:">Нейросети — мои главные помощники. Вот примеры промптов, которые я использую:</p>
+    <section class="section">
+      <h2 class="section-title">Спасибо этим людям</h2>
       <div class="chips">
-        <span class="chip" data-ru='"Сделай мне 3D игру на Html"' data-en='"Make me a 3D game in Html"'>"Сделай мне 3D игру на Html"</span>
-        <span class="chip" data-ru='"Сделай мне как-бы Checker для Roblox Executor(ов)"' data-en='"Make me a Checker for Roblox Executors"'>"Сделай мне как-бы Checker для Roblox Executor(ов)"</span>
-        <span class="chip" data-ru='"Напиши скрипт на Python для автоматизации"' data-en='"Write a Python script for automation"'>"Напиши скрипт на Python для автоматизации"</span>
+        <span class="chip">Ribasos</span>
+        <span class="chip">kitfuns</span>
+        <span class="chip">Werbex</span>
+        <span class="chip">vanya238xx</span>
+        <span class="chip">Xini</span>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- ============ СТЕК (КЛИКАБЕЛЬНОЕ МЕНЮ) ============ -->
-  <section class="reveal">
-    <h2 class="section-title" data-ru="Мой стек" data-en="My Stack">Мой стек</h2>
-    
-    <div class="tech-menu">
-      
-      <!-- Категория 1: Языки -->
-      <div class="tech-category">
-        <h3 class="tech-category-title" data-ru="Языки программирования" data-en="Programming Languages">Языки программирования</h3>
-        <div class="tech-grid">
-          
-          <div class="tech-item" data-profile="python">
-            <div class="tech-icon" style="color: #ffe873;">
-              <svg viewBox="0 0 24 24"><path d="M11.914 0C5.82 0 6.2 2.656 6.2 2.656l.007 2.752h5.814v.826H3.9S0 5.789 0 11.969c0 6.18 3.403 5.96 3.403 5.96h2.03v-2.867s-.109-3.403 3.35-3.403h5.768s3.238.052 3.238-3.132V3.191S18.25 0 11.914 0zM8.708 1.85c.578 0 1.046.469 1.046 1.047 0 .578-.468 1.046-1.046 1.046-.578 0-1.047-.468-1.047-1.046 0-.578.469-1.047 1.047-1.047zM12.086 24c6.094 0 5.714-2.656 5.714-2.656l-.007-2.752h-5.814v-.826h8.121S24 18.211 24 12.031c0-6.18-3.403-5.96-3.403-5.96h-2.03v2.867s.109 3.403-3.35 3.403H9.45s-3.238-.052-3.238 3.132v5.336S5.75 24 12.086 24zm3.206-1.85c-.578 0-1.046-.469-1.046-1.047 0-.578.468-1.046 1.046-1.046.578 0 1.047.468 1.047 1.046 0 .578-.469 1.047-1.047 1.047z"/></svg>
-            </div>
-            <div class="tech-info">
-              <h4>Python</h4>
-              <p data-ru="Скрипты и автоматизация" data-en="Scripts and automation">Скрипты и автоматизация</p>
-            </div>
-          </div>
-
-          <div class="tech-item" data-profile="lua">
-            <div class="tech-icon" style="color: #6ea8ff;">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M15.5 8.5a3.5 3.5 0 1 0 0 7 7 7 0 1 1 0-7z" fill="currentColor"/></svg>
-            </div>
-            <div class="tech-info">
-              <h4>Lua</h4>
-              <p data-ru="Roblox Studio и игры" data-en="Roblox Studio and games">Roblox Studio и игры</p>
-            </div>
-          </div>
-
-          <div class="tech-item" data-profile="html">
-            <div class="tech-icon" style="color: #ff8b5c;">
-              <svg viewBox="0 0 24 24"><path d="M1.5 0h21l-1.91 21.563L11.977 24l-8.565-2.438L1.5 0zm7.031 9.75l-.232-2.718 10.059.003.23-2.622L5.412 4.41l.698 8.01h9.126l-.326 3.426-2.91.804-2.955-.81-.188-2.11H6.248l.33 4.171L12 19.351l5.379-1.443.744-8.157H8.531z"/></svg>
-            </div>
-            <div class="tech-info">
-              <h4>HTML/CSS</h4>
-              <p data-ru="Вёрстка сайтов" data-en="Website layout">Вёрстка сайтов</p>
-            </div>
-          </div>
-
-          <div class="tech-item" data-profile="batch">
-            <div class="tech-icon" style="color: #4de2c5;">
-              <svg viewBox="0 0 24 24"><path d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zm3 5l-3 3 3 3 1.5-1.5L7 12l1.5-1.5L7 9zm6 6v2h5v-2h-5z"/></svg>
-            </div>
-            <div class="tech-info">
-              <h4>Batch</h4>
-              <p data-ru="Скрипты для Windows" data-en="Windows scripts">Скрипты для Windows</p>
-            </div>
-          </div>
-
+    <section class="section">
+      <h2 class="section-title">До моего Дня Рождения (31 Января)</h2>
+      <div class="card">
+        <div class="countdown-grid">
+          <div class="cd-box"><span class="cd-num" id="cd-days">0</span><span class="cd-label">Дней</span></div>
+          <div class="cd-box"><span class="cd-num" id="cd-hours">0</span><span class="cd-label">Часов</span></div>
+          <div class="cd-box"><span class="cd-num" id="cd-mins">0</span><span class="cd-label">Минут</span></div>
+          <div class="cd-box"><span class="cd-num" id="cd-secs">0</span><span class="cd-label">Секунд</span></div>
         </div>
       </div>
+    </section>
 
-      <!-- Категория 2: Нейросети -->
-      <div class="tech-category">
-        <h3 class="tech-category-title" data-ru="Нейросети" data-en="Neural Networks">Нейросети</h3>
-        <div class="tech-grid">
-          
-          <div class="tech-item" data-profile="deepseek">
-            <div class="tech-icon">
-              <img src="https://raw.githubusercontent.com/magz1m/magz1m-projects-assets/main/deepseek-avatar-fix.png" alt="DeepSeek">
-            </div>
-            <div class="tech-info">
-              <h4>DeepSeek</h4>
-              <p data-ru="Генерация кода" data-en="Code generation">Генерация кода</p>
-            </div>
-          </div>
-
-          <div class="tech-item" data-profile="chatgpt">
-            <div class="tech-icon">
-              <img src="https://raw.githubusercontent.com/magz1m/magz1m-projects-assets/main/chatgpt-avatar.png" alt="ChatGPT">
-            </div>
-            <div class="tech-info">
-              <h4>ChatGPT</h4>
-              <p data-ru="Помощь с идеями" data-en="Idea assistance">Помощь с идеями</p>
-            </div>
-          </div>
-
-          <div class="tech-item" data-profile="claude">
-            <div class="tech-icon">
-              <img src="https://raw.githubusercontent.com/magz1m/magz1m-projects-assets/main/claude-avatar.png" alt="Claude">
-            </div>
-            <div class="tech-info">
-              <h4>Claude</h4>
-              <p data-ru="Работа с текстом" data-en="Text processing">Работа с текстом</p>
-            </div>
-          </div>
-
-          <div class="tech-item" data-profile="gemini">
-            <div class="tech-icon">
-              <img src="https://raw.githubusercontent.com/magz1m/magz1m-projects-assets/main/gemini-avatar.png" alt="Gemini">
-            </div>
-            <div class="tech-info">
-              <h4>Gemini</h4>
-              <p data-ru="Мультимодальный ИИ" data-en="Multimodal AI">Мультимодальный ИИ</p>
-            </div>
-          </div>
-
-        </div>
+    <section class="section">
+      <h2 class="section-title">Где меня найти</h2>
+      <div class="chips">
+        <span class="chip">Discord: real_magzim</span>
+        <span class="chip">Roblox: IMIN_EDIT</span>
+        <a href="https://steamcommunity.com/id/magz1m" target="_blank" rel="noopener" class="chip">Steam: magz1m</a>
+        <a href="https://youtube.com/@real_magz1m" target="_blank" rel="noopener" class="chip">YouTube: real_magz1m</a>
+        <span class="chip">TikTok: _magzim</span>
+        <a href="https://github.com/magz1m" target="_blank" rel="noopener" class="chip">GitHub: magz1m</a>
       </div>
-    </div>
+    </section>
 
-    <!-- ТЕРМИНАЛ -->
-    <div class="terminal" id="terminal">
-      <div class="term-header">
-        <div class="term-dot red"></div>
-        <div class="term-dot yellow"></div>
-        <div class="term-dot green"></div>
-      </div>
-      <div class="term-body" id="term-body">
-        <div class="term-line"><span class="term-prompt">sys@magz1m:~$</span> <span class="term-cmd">Welcome to MagzimOS v1.0</span></div>
-        <div class="term-out" data-ru="Введите 'help', чтобы увидеть доступные команды." data-en="Type 'help' to see available commands.">Введите 'help', чтобы увидеть доступные команды.</div>
-        <div class="term-input-line">
-          <span class="term-prompt">sys@magz1m:~$</span>
-          <input type="text" class="term-input" id="term-input" autocomplete="off" spellcheck="false">
-          <span class="term-blink">_</span>
-        </div>
-      </div>
-    </div>
-  </section>
+    <footer class="footer">
+      <div>[SYS] Сделано с ♥ и магией космоса · magz1m</div>
+      <div style="margin-top: 4px;">Последнее обновление: 26 Декабря 2026</div>
+    </footer>
+  </div>
 
-  <!-- ============ ДРУЗЬЯ ============ -->
-  <section class="reveal">
-    <h2 class="section-title" data-ru="Спасибо этим людям" data-en="Thanks to these people">Спасибо этим людям</h2>
-    <p style="text-align: center; color: var(--muted); margin-bottom: 15px;" data-ru="За поддержку, идеи и просто хорошее настроение:" data-en="For support, ideas and good vibes:">За поддержку, идеи и просто хорошее настроение:</p>
-    <div class="thanks-list">
-      <span class="thanks-item" data-profile="ribasos">Ribasos</span>
-      <span class="thanks-item" data-profile="kitfuns">kitfuns</span>
-      <span class="thanks-item" data-profile="werbex">Werbex</span>
-      <span class="thanks-item" data-profile="vanya238xx">vanya238xx</span>
-      <span class="thanks-item" data-profile="xini">Xini</span>
-    </div>
-  </section>
-
-  <!-- ============ ТАЙМЕР ДР ============ -->
-  <section class="reveal">
-    <h2 class="section-title" data-ru="До моего Дня Рождения" data-en="Countdown to my Birthday">До моего Дня Рождения</h2>
-    <div class="birthday-widget">
-      <h3 style="font-size: 1.5rem; color: #fff; margin-bottom: 5px;" data-ru="31 Января" data-en="January 31st">31 Января</h3>
-      <p style="color: var(--muted); font-size: 0.9rem;" data-ru="Осталось совсем немного!" data-en="Not long left!">Осталось совсем немного!</p>
-      <div class="timer-grid" id="countdown">
-        <div class="timer-box"><span class="timer-val" id="days">0</span><span class="timer-label" data-ru="Дней" data-en="Days">Дней</span></div>
-        <div class="timer-box"><span class="timer-val" id="hours">0</span><span class="timer-label" data-ru="Часов" data-en="Hours">Часов</span></div>
-        <div class="timer-box"><span class="timer-val" id="minutes">0</span><span class="timer-label" data-ru="Минут" data-en="Minutes">Минут</span></div>
-        <div class="timer-box"><span class="timer-val" id="seconds">0</span><span class="timer-label" data-ru="Секунд" data-en="Seconds">Секунд</span></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ ССЫЛКИ ============ -->
-  <section class="reveal">
-    <h2 class="section-title" data-ru="Где меня найти" data-en="Where to find me">Где меня найти</h2>
-    
-    <div class="action-buttons">
-      <a href="https://boosty.to/magz1m" target="_blank" class="action-btn boosty">
-        <img src="https://raw.githubusercontent.com/magz1m/magz1m-projects-assets/main/boosty-avatar.png" style="width: 24px; height: 24px; border-radius: 50%;">
-        <span data-ru="Поддержать на Boosty" data-en="Support on Boosty">Поддержать на Boosty</span>
-      </a>
-      <button class="action-btn" onclick="shareSite()">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92 1.61 0 2.92-1.31 2.92-2.92s-1.31-2.92-2.92-2.92z"/></svg>
-        <span data-ru="Поделиться" data-en="Share">Поделиться</span>
-      </button>
-      <!-- КНОПКА РЕГИСТРАЦИИ -->
-      <button class="action-btn" id="open-reg-btn">.classList.add('active')">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
-        <span data-ru="Регистрация" data-en="Register">Регистрация</span>
-      </button>
-    </div>
-
-    <div class="socials">
-      <!-- Discord -->
-      <div class="social discord" id="discord-card" onclick="copyDiscord()">
-        <div class="s-icon"><svg viewBox="0 0 24 24"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189z"/></svg></div>
-        <div class="s-body">
-          <div class="s-label" data-ru="Discord" data-en="Discord">Discord</div>
-          <div class="s-value">real_magzim</div>
-        </div>
-      </div>
-
-      <!-- Discord Server -->
-      <a href="https://discord.gg/na9D9WtbK" target="_blank" class="social discord-server">
-        <div class="s-icon">
-          <svg viewBox="0 0 24 24"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/></svg>
-        </div>
-        <div class="s-body">
-          <div class="s-label" data-ru="Discord Сервер" data-en="Discord Server">Discord Сервер</div>
-          <div class="s-value" data-ru="Мой сервер" data-en="My Server">Мой сервер</div>
-        </div>
-      </a>
-
-      <!-- Roblox (УВЕЛИЧЕНА ИКОНКА И УМЕНЬШЕН РОМБИК) -->
-      <a href="https://www.roblox.com/users/9611647975/profile" target="_blank" class="social roblox">
-        <div class="s-icon">
-          <svg viewBox="0 0 24 24"><path d="M12 2L2 12l10 10 10-10L12 2zm0 7l3 3-3 3-3-3 3-3z"/></svg>
-        </div>
-        <div class="s-body">
-          <div class="s-label">Roblox</div>
-          <div class="s-value">IMIN_EDIT</div>
-        </div>
-      </a>
-
-      <!-- Steam -->
-      <a href="https://steamcommunity.com/profiles/76561199565929943/" target="_blank" class="social steam">
-        <div class="s-icon">
-          <svg viewBox="0 0 24 24"><path d="M11.979 0C5.678 0 .511 4.86.022 11.037l6.432 2.658c.545-.371 1.203-.59 1.912-.59.063 0 .125.004.188.006l2.861-4.142V8.91c0-2.495 2.028-4.524 4.524-4.524 2.494 0 4.524 2.031 4.524 4.527s-2.03 4.525-4.524 4.525h-.105l-4.076 2.911c0 .052.004.105.004.159 0 1.875-1.515 3.396-3.39 3.396-1.635 0-3.016-1.173-3.331-2.727L.436 15.27C1.862 20.307 6.486 24 11.979 24c6.627 0 11.999-5.373 11.999-12S18.605 0 11.979 0zM7.54 18.21l-1.473-.61c.262.543.714.999 1.314 1.25 1.297.539 2.793-.076 3.332-1.375.263-.63.264-1.319.005-1.949s-.75-1.121-1.377-1.383c-.624-.26-1.29-.249-1.878-.03l1.523.63c.956.4 1.409 1.5 1.009 2.455-.397.957-1.497 1.41-2.454 1.012zm11.415-9.303c0-1.662-1.353-3.015-3.015-3.015-1.665 0-3.015 1.353-3.015 3.015 0 1.665 1.35 3.015 3.015 3.015 1.663 0 3.015-1.35 3.015-3.015zm-5.273-.005c0-1.252 1.013-2.266 2.265-2.266 1.249 0 2.266 1.014 2.266 2.266 0 1.251-1.017 2.265-2.266 2.265-1.253 0-2.265-1.014-2.265-2.265z"/></svg>
-        </div>
-        <div class="s-body">
-          <div class="s-label">Steam</div>
-          <div class="s-value">magz1m</div>
-        </div>
-      </a>
-
-      <!-- YouTube -->
-      <a href="https://www.youtube.com/@real_magz1m" target="_blank" class="social youtube">
-        <div class="s-icon"><svg viewBox="0 0 24 24"><path fill-rule="evenodd" clip-rule="evenodd" d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></div>
-        <div class="s-body">
-          <div class="s-label">YouTube</div>
-          <div class="s-value">real_magz1m</div>
-        </div>
-      </a>
-
-      <!-- TikTok -->
-      <a href="https://www.tiktok.com/@_magzim" target="_blank" class="social tiktok">
-        <div class="s-icon"><svg viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg></div>
-        <div class="s-body">
-          <div class="s-label">TikTok</div>
-          <div class="s-value">_magzim</div>
-        </div>
-      </a>
-
-      <!-- GitHub -->
-      <a href="https://github.com/magz1m" target="_blank" class="social github">
-        <div class="s-icon">
-          <svg viewBox="0 0 24 24"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
-        </div>
-        <div class="s-body">
-          <div class="s-label">GitHub</div>
-          <div class="s-value">magz1m</div>
-        </div>
-      </a>
-    </div>
-  </section>
-
-  <footer>
-    <div data-ru="[SYS] Сделано с ♥ и магией космоса · magz1m" data-en="[SYS] Made with ♥ and space magic · magz1m">[SYS] Сделано с ♥ и магией космоса · magz1m</div>
-    <div style="margin-top: 10px; opacity: 0.6;" data-ru="[INFO] Дизайн и код созданы с помощью DeepSeek AI" data-en="[INFO] Design and code created with DeepSeek AI">[INFO] Дизайн и код созданы с помощью DeepSeek AI</div>
-    <div style="margin-top: 10px; font-size: 0.75rem; opacity: 0.6;" data-ru="Последнее обновление: 11 Ноября 2026" data-en="Last updated: November 11, 2026">Последнее обновление: 11 Ноября 2026</div>
-  </footer>
-
-</div>
-
-<!-- ================= МОДАЛЬНЫЕ ОКНА ================= -->
-
-<!-- Окно Профиля -->
-<div id="profile-modal" class="overlay profile-overlay">
-  <div class="modal-box profile-content">
-    <button class="modal-close" id="modal-close" aria-label="Закрыть">&times;</button>
-    <div class="modal-avatar-wrap">
-      <img id="modal-avatar" src="" alt="Avatar">
-    </div>
-    <h2 id="modal-name" class="modal-name">
-      <span id="modal-name-text">Имя</span>
-      <div id="badge-crystal" class="badge badge-crystal"><svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg></div>
-      <div id="badge-holo" class="badge badge-holo"><svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg></div>
-      <div id="badge-star" class="badge badge-star"></div>
-      <div id="badge-minimal" class="badge badge-minimal"><svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg></div>
-      <div id="badge-orbit" class="badge badge-orbit"><svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg></div>
-    </h2>
-    <div id="modal-role" class="modal-role">Роль</div>
-    <p id="modal-desc" class="modal-desc">Описание профиля</p>
-    <div id="magz-quote" class="magz-quote">
-      <div class="quote-label">Комментарий от magz1m:</div>
-      <div id="magz-quote-text" class="quote-text">Текст</div>
+  <!-- Модальное окно регистрации -->
+  <div class="modal-overlay" id="reg-modal">
+    <div class="modal-card">
+      <h3 style="margin-bottom: 8px;">Регистрация в разработке...</h3>
+      <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 16px;">[ STATUS: JOKE ]</p>
+      <button class="btn-ghost" id="close-modal">Закрыть</button>
     </div>
   </div>
-</div>
 
-<!-- Окно Регистрации -->
-<div class="overlay reg-overlay" id="reg-overlay">
-  <div class="modal-box reg-box">
-    <button class="modal-close" onclick="document.getElementById('reg-overlay').classList.remove('active')" aria-label="Закрыть">&times;</button>
-    <div id="reg-form">
-      <div class="reg-icon">&lt;/&gt;</div>
-      <h2>Создать аккаунт</h2>
-      <input type="text" class="reg-input" id="nick-input" placeholder="Введите ваш ник..." autocomplete="off">
-      <button class="reg-submit" id="submit-reg">Зарегистрироваться</button>
-    </div>
-    <div id="reg-success" class="reg-success">
-      <div class="spinner"></div>
-      <h2>Регистрация в разработке...</h2>
-      <span class="joke-text">[ STATUS: JOKE ]</span>
-      <button class="reg-submit" style="margin-top: 25px; background: var(--accent-3);" onclick="document.getElementById('reg-overlay').classList.remove('active')">Закрыть</button>
-    </div>
-  </div>
-</div>
+  <script>
+    (function() {
+      // === 1. УПРАВЛЕНИЕ ЗАГЛУШКОЙ ===
+      const SITE_CLOSED = true; // true = сайт закрыт, false = открыт
+      const TARGET_HASH = "fa9ced7de0c39e344b6695158a430d53026802a7a278962c6b7ca94b51a68a95";
 
-<!-- Окно Бана -->
-<div class="overlay ban-overlay" id="ban-overlay">
-  <div class="modal-box ban-box">
-    <button class="modal-close" onclick="document.getElementById('ban-overlay').classList.remove('active')" aria-label="Закрыть" style="color: var(--danger);">&times;</button>
-    <div class="ban-content">
-      <div class="ban-header">
-        <span>[ FATAL_ERROR ]</span>
-        <span>ACCESS_DENIED</span>
-      </div>
-      <h2>ДОСТУП ЗАПРЕЩЕН</h2>
-      <p>Попытка входа под аккаунтом создателя.<br>Ваш IP-адрес записан и передан в отдел кибербезопасности.</p>
-      <span class="joke-text" style="color: var(--danger); opacity: 0.7;">[ SYSTEM: JOKE ]</span>
-      <br>
-      <button class="ban-btn" onclick="document.getElementById('ban-overlay').classList.remove('active')">Вернуться</button>
-    </div>
-  </div>
-</div>
+      const lockScreen = document.getElementById('magz-lock-screen');
+      const secretWord = document.getElementById('magz-secret-word');
+      const passBox = document.getElementById('magz-pass-box');
+      const passInput = document.getElementById('magz-pass-input');
+      const passBtn = document.getElementById('magz-pass-btn');
+      const relockBtn = document.getElementById('magz-relock-btn');
+      const favicon = document.getElementById('dynamic-favicon');
 
-<script>
-document.addEventListener('DOMContentLoaded', () => {
-  // ================= CLICK WAVES =================
-  document.addEventListener('click', (e) => {
-    if (!e.target.closest('.action-btn, .social, .card, .av, .thanks-item, .modal-close, .reg-submit, .ban-btn, .reg-input, .tech-item')) {
-      const wave = document.createElement('div');
-      wave.className = 'click-wave';
-      wave.style.left = e.clientX + 'px';
-      wave.style.top = e.clientY + 'px';
-      document.body.appendChild(wave);
-      setTimeout(() => wave.remove(), 800);
-    }
-  });
+      const ICON_LOCKED = "data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><circle cx=%2250%22 cy=%2250%22 r=%2245%22 fill=%22%23ef4444%22/></svg>";
+      const ICON_OPEN = "data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><circle cx=%2250%22 cy=%2250%22 r=%2245%22 fill=%22%238b5cf6%22/></svg>";
 
-  // ================= SMART CURSOR =================
-  const dot = document.querySelector('.cursor-dot');
-  const glow = document.querySelector('.cursor-glow');
-  let mouseX = -100, mouseY = -100, glowX = -100, glowY = -100;
-  const isTouch = window.matchMedia('(pointer: coarse)').matches;
-
-  if (!isTouch && dot && glow) {
-    window.addEventListener('mousemove', (e) => {
-      mouseX = e.clientX; mouseY = e.clientY;
-      dot.style.left = mouseX + 'px';
-      dot.style.top = mouseY + 'px';
-      dot.classList.add('visible');
-      glow.classList.add('visible');
-    });
-    document.addEventListener('mouseleave', () => {
-      dot.classList.remove('visible');
-      glow.classList.remove('visible');
-    });
-    function animateGlow() {
-      glowX += (mouseX - glowX) * 0.12;
-      glowY += (mouseY - glowY) * 0.12;
-      glow.style.left = glowX + 'px';
-      glow.style.top = glowY + 'px';
-      requestAnimationFrame(animateGlow);
-    }
-    animateGlow();
-
-    document.querySelectorAll('a, button, .av, .card, .chip, .social, .thanks-item, .term-input, input, .modal-close, .tech-item').forEach(el => {
-      el.addEventListener('mouseenter', () => dot.classList.add('hovering'));
-      el.addEventListener('mouseleave', () => dot.classList.remove('hovering'));
-    });
-  }
-
-  // ================= PARALLAX =================
-  const parallaxBg = document.querySelector('.parallax-bg');
-  if (parallaxBg) {
-    window.addEventListener('mousemove', (e) => {
-      const x = (e.clientX / window.innerWidth - 0.5) * 30;
-      const y = (e.clientY / window.innerHeight - 0.5) * 30;
-      parallaxBg.style.transform = `translate(${x}px, ${y}px)`;
-    });
-  }
-
-  // ================= TIMELINE DRAW =================
-  const timelineObs = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('drawn');
-        timelineObs.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.2 });
-  document.querySelectorAll('.timeline').forEach(tl => timelineObs.observe(tl));
-
-  // ================= RIPPLE =================
-  document.addEventListener('click', function(e) {
-    const target = e.target.closest('.action-btn, .social, .card');
-    if (!target) return;
-    const rect = target.getBoundingClientRect();
-    const x = e.clientX - rect.left;
-    const y = e.clientY - rect.top;
-    const ripple = document.createElement('span');
-    ripple.className = 'ripple';
-    ripple.style.left = x + 'px';
-    ripple.style.top = y + 'px';
-    target.appendChild(ripple);
-    setTimeout(() => ripple.remove(), 600);
-  });
-
-  // ================= AVATAR SPIN =================
-  document.querySelectorAll('.av').forEach(av => {
-    av.addEventListener('click', function() {
-      this.classList.add('spin-anim');
-      setTimeout(() => this.classList.remove('spin-anim'), 800);
-    });
-  });
-
-  // ================= TIMEZONE =================
-  function updateTimezone() {
-    const el = document.getElementById('tz-time');
-    if (el) {
-      const now = new Date();
-      const formatted = now.toLocaleTimeString('ru-RU', { timeZone: 'Europe/Moscow', hour: '2-digit', minute: '2-digit' });
-      el.textContent = formatted;
-    }
-  }
-  setInterval(updateTimezone, 1000);
-  updateTimezone();
-
-  // ================= MUSIC =================
-  const audio = document.getElementById('bg-music');
-  const musicBtn = document.getElementById('music-btn');
-
-  musicBtn.addEventListener('click', (e) => {
-    e.stopPropagation();
-    if (audio.paused) { audio.play(); musicBtn.classList.add('playing'); }
-    else { audio.pause(); musicBtn.classList.remove('playing'); }
-  });
-
-  // ================= REVEAL =================
-  const revealElements = document.querySelectorAll('.reveal');
-  revealElements.forEach(el => el.classList.add('hidden-init'));
-  const io = new IntersectionObserver(entries => {
-    entries.forEach(en => {
-      if (en.isIntersecting) { en.target.classList.remove('hidden-init'); io.unobserve(en.target); }
-    });
-  }, { threshold: 0.1 });
-  revealElements.forEach(el => io.observe(el));
-
-  // ================= TRANSLATION =================
-  let currentLang = 'ru';
-  const bioRu = "Меня зовут Максим, в сети — магзим. Делаю игры, сайты и другие штуки вместе с ИИ DeepSeek. Живу в космосе кода.";
-  const bioEn = "My name is Maxim, online I'm magzim. I make games, websites and other stuff with DeepSeek AI. Living in the code space.";
-  let typeWriterTimeout, charIndex = 0;
-
-  function startTypewriter(text) {
-    clearTimeout(typeWriterTimeout);
-    const tw = document.getElementById("typewriter");
-    if (!tw) return;
-    tw.innerHTML = "";
-    charIndex = 0;
-    function type() {
-      if (charIndex < text.length) {
-        tw.innerHTML += text.charAt(charIndex);
-        charIndex++;
-        typeWriterTimeout = setTimeout(type, 40);
-      }
-    }
-    type();
-  }
-
-  document.getElementById('lang-toggle').addEventListener('click', () => {
-    currentLang = currentLang === 'ru' ? 'en' : 'ru';
-    document.getElementById('lang-toggle').textContent = currentLang === 'ru' ? 'EN' : 'RU';
-    document.querySelectorAll('[data-ru]').forEach(el => {
-      const text = el.getAttribute(currentLang === 'en' ? 'data-en' : 'data-ru');
-      if (text) el.textContent = text;
-    });
-    document.documentElement.style.setProperty('--glitch-text', `'${currentLang === 'ru' ? 'МАГЗИМ' : 'MAGZIM'}'`);
-    startTypewriter(currentLang === 'ru' ? bioRu : bioEn);
-  });
-
-  setTimeout(() => startTypewriter(bioRu), 500);
-
-  // ================= COUNTDOWN =================
-  let targetDate = new Date(new Date().getFullYear(), 0, 31).getTime();
-  if (Date.now() > targetDate) targetDate = new Date(new Date().getFullYear() + 1, 0, 31).getTime();
-  setInterval(() => {
-    const diff = targetDate - Date.now();
-    if (diff < 0) return;
-    document.getElementById('days').textContent = Math.floor(diff / (1000 * 60 * 60 * 24));
-    document.getElementById('hours').textContent = Math.floor((diff / (1000 * 60 * 60)) % 24);
-    document.getElementById('minutes').textContent = Math.floor((diff / 1000 / 60) % 60);
-    document.getElementById('seconds').textContent = Math.floor((diff / 1000) % 60);
-  }, 1000);
-
-  // ================= SCROLL =================
-  window.addEventListener('scroll', () => {
-    const h = document.documentElement;
-    const p = (h.scrollTop / (h.scrollHeight - h.clientHeight)) * 100;
-    document.getElementById('scroll-progress').style.width = p + '%';
-    const rocket = document.getElementById('rocket-btn');
-    if (h.scrollTop > 300) rocket.classList.add('show'); else rocket.classList.remove('show');
-    const bg = document.getElementById('bg-gradient');
-    const hue = 220 + (h.scrollTop / 10);
-    bg.style.background = `radial-gradient(ellipse at top, hsl(${hue}, 40%, 15%) 0%, #05060f 45%, #02030a 100%)`;
-  });
-
-  // ================= 3D TILT =================
-  document.querySelectorAll('.tilt').forEach(card => {
-    card.addEventListener('mousemove', e => {
-      const r = card.getBoundingClientRect();
-      const x = e.clientX - r.left, y = e.clientY - r.top;
-      const cx = r.width / 2, cy = r.height / 2;
-      const rotX = ((y - cy) / cy) * -10, rotY = ((x - cx) / cx) * 10;
-      card.style.transform = `perspective(1000px) rotateX(${rotX}deg) rotateY(${rotY}deg) scale3d(1.02, 1.02, 1.02)`;
-    });
-    card.addEventListener('mouseleave', () => {
-      card.style.transform = `perspective(1000px) rotateX(0) rotateY(0) scale3d(1,1,1)`;
-    });
-  });
-
-  // ================= DISCORD COPY =================
-  window.copyDiscord = function() {
-    navigator.clipboard.writeText('real_magzim');
-    const card = document.getElementById('discord-card');
-    const el = card.querySelector('.s-value');
-    const original = el.textContent;
-    el.textContent = currentLang === 'ru' ? 'Скопировано!' : 'Copied!';
-    el.style.color = '#27c93f';
-    setTimeout(() => { el.textContent = original; el.style.color = '#fff'; }, 2000);
-  };
-
-  // ================= ТЕРМИНАЛ =================
-  const input = document.getElementById('term-input');
-  const body = document.getElementById('term-body');
-  const terminal = document.getElementById('terminal');
-  const inputLine = document.querySelector('.term-input-line');
-  let commandHistory = [];
-
-  if (terminal) {
-    terminal.addEventListener('click', () => input.focus());
-
-    const commands = {
-      'help': 'Доступные команды: help, about, stack, clear, date, echo, ascii, history, sudo, secret',
-      'about': 'magz1m (Максим) — разработчик игр и сайтов. Использует DeepSeek для генерации кода.',
-      'stack': 'Python, Lua, HTML, CSS, Batch, PowerShell.',
-      'date': new Date().toLocaleString(),
-      'ascii': `
-   _____   _____   _____   _____  ______  __  __
-  / ____| /  _  \\ |  __ \\ |___  / |  ____| |  \\/  |
- | |  __  | |_| | | |  \\ \\   / /  | |__    | \\  / |
- | | |_ | |  _  | | |  | |  / /   |  __|   | |\\/| |
- | |__| | | | | | | |__/ / / /_   | |____  | |  | |
-  \\_____| |_| |_| |_____/ /_____| |______| |_|  |_|
-      `,
-      'sudo': 'Permission denied. You are not the creator.',
-      'secret': (() => {
-        const now = new Date();
-        const month = now.getMonth();
-        const date = now.getDate();
-        
-        if (month === 11) {
-          if (date >= 12 && date <= 30) return 'скоро новый год йоу';
-          if (date === 31) return 'с новым годом гайс';
-        } else if (month === 0) {
-          if (date >= 12 && date <= 30) return 'скоро мой др!!!!';
-          if (date === 31) return 'это моё день рожденье! (задонатьте на бусти :( )';
-        }
-        return 'йоу гайс';
-      })()
-    };
-
-    function typeOutput(text, color = null) {
-      return new Promise(resolve => {
-        const outLine = document.createElement('div');
-        outLine.className = 'term-out';
-        if (color) outLine.style.color = color;
-        body.insertBefore(outLine, inputLine);
-        
-        let i = 0;
-        function typeChar() {
-          if (i < text.length) {
-            outLine.textContent += text.charAt(i);
-            i++;
-            body.scrollTop = body.scrollHeight;
-            setTimeout(typeChar, 15);
-          } else {
-            resolve();
-          }
-        }
-        typeChar();
-      });
-    }
-
-    input.addEventListener('keydown', async (e) => {
-      if (e.key === 'Enter') {
-        const val = input.value.trim().toLowerCase();
-        if (!val) return;
-
-        commandHistory.push(val);
-
-        const userLine = document.createElement('div');
-        userLine.className = 'term-line';
-        userLine.innerHTML = `<span class="term-prompt">sys@magz1m:~$</span> <span class="term-cmd">${input.value}</span>`;
-        body.insertBefore(userLine, inputLine);
-        input.value = '';
-
-        if (val === 'clear') {
-          while (body.firstChild && body.firstChild !== inputLine) body.removeChild(body.firstChild);
-        } else if (val === 'history') {
-          await typeOutput(`История: ${commandHistory.join(', ')}`);
-        } else if (val === 'sudo' || val === 'secret' || val === 'ascii') {
-          await typeOutput(commands[val], val === 'sudo' ? '#ff5f56' : (val === 'secret' ? '#4de2c5' : '#a6b2d1'));
-        } else if (commands[val]) {
-          await typeOutput(commands[val]);
-        } else if (val.startsWith('echo ')) {
-          await typeOutput(val.substring(5));
+      function setLockedState(locked) {
+        if (locked) {
+          document.body.classList.add('site-is-locked');
+          lockScreen.classList.remove('hidden');
+          relockBtn.style.display = 'none';
+          passBox.classList.remove('visible');
+          passBox.style.display = 'none';
+          passInput.value = '';
+          // Пункт 13: Заголовок и красная иконка при закрытии
+          document.title = "Сайт недоступен.";
+          favicon.href = ICON_LOCKED;
         } else {
-          await typeOutput(`Command not found: ${val}. Type 'help' for a list.`, '#ff5f56');
+          document.body.classList.remove('site-is-locked');
+          lockScreen.classList.add('hidden');
+          // Пункт 10: Показываем кнопку возврата заглушки
+          relockBtn.style.display = 'flex';
+          // Пункт 13: Возвращаем обычный заголовок и иконку
+          document.title = "magz1m Био";
+          favicon.href = ICON_OPEN;
         }
       }
-    });
-  }
 
-  // ================= МОДАЛЬНЫЕ ОКНА (ПРОФИЛИ) =================
-  const profileModal = document.getElementById('profile-modal');
-  const modalClose = document.getElementById('modal-close');
-  const modalAvatar = document.getElementById('modal-avatar');
-  const modalNameText = document.getElementById('modal-name-text');
-  const modalRole = document.getElementById('modal-role');
-  const modalDesc = document.getElementById('modal-desc');
-  const magzQuote = document.getElementById('magz-quote');
-  const magzQuoteText = document.getElementById('magz-quote-text');
-
-  const badges = {
-    crystal: document.getElementById('badge-crystal'),
-    holo: document.getElementById('badge-holo'),
-    star: document.getElementById('badge-star'),
-    minimal: document.getElementById('badge-minimal'),
-    orbit: document.getElementById('badge-orbit')
-  };
-
-  const profiles = {
-    // Люди
-    'magz1m': {
-      name: 'magz1m', role: 'Создатель', desc: 'Главный по тарелочкам. Пишет на Python, Lua, HTML. Любит космос и DeepSeek.',
-      badge: 'star', avatar: 'https://raw.githubusercontent.com/magz1m/quantai-assets/main/magz1m-avatar.png'
-    },
-    'deepseek': {
-      name: 'DeepSeek', role: 'Искусственный интеллект', desc: 'Нейросеть, которая генерирует код, подсказывает идеи и спасает от багов.',
-      badge: 'holo', avatar: 'https://raw.githubusercontent.com/magz1m/magz1m-projects-assets/main/deepseek-avatar-fix.png'
-    },
-    'harness': {
-      name: 'DeepSeek Harness', role: 'Экспериментальный ИИ', desc: 'Продвинутая версия DeepSeek. Очень мощная, но у создателя нет на неё токенов :(',
-      badge: 'holo', avatar: 'https://raw.githubusercontent.com/magz1m/quantai-assets/main/deepseek-harness-avatar.png'
-    },
-    'kitfuns': {
-      name: 'kitfuns', role: 'ЛУЧШИЙ друг', desc: 'Помогает с идеями для Roblox Studio и не только.',
-      quote: 'ТЫ ОСВИНЕЛ?', badge: 'minimal', avatar: 'https://raw.githubusercontent.com/magz1m/magz1m-projects-assets/main/kitfuns-avatar.png'
-    },
-    'werbex': {
-      name: 'Werbex', role: 'ЛУЧШИЙ друг', desc: 'Подкидывает крутые задачи и дает советы по коду.',
-      quote: 'хрюч', badge: 'crystal', avatar: 'https://raw.githubusercontent.com/magz1m/magz1m-projects-assets/main/werbex-avatar.png'
-    },
-    'vanya238xx': {
-      name: 'vanya238xx', role: 'ЛУЧШИЙ друг', desc: 'Находит баги там, где их не должно быть.',
-      quote: 'вп', badge: 'orbit', avatar: 'https://raw.githubusercontent.com/magz1m/magz1m-projects-assets/main/vanya238xx-avatar.png'
-    },
-    'ribasos': {
-      name: 'Ribasos', role: 'Интернет-друг', desc: 'Человек, который всегда поддержит и поможет с тестированием.',
-      quote: 'фембой', badge: 'none', avatar: 'https://raw.githubusercontent.com/magz1m/magz1m-projects-assets/main/ribasos-avatar.png'
-    },
-    'xini': {
-      name: 'Xini', role: 'Интернет-друг', desc: 'Просто хороший человек.',
-      badge: 'none', avatar: 'https://raw.githubusercontent.com/magz1m/magz1m-projects-assets/main/xini-avatar.png'
-    },
-    // Стек
-    'python': {
-      name: 'Python', role: 'Язык программирования', desc: 'Использую для написания скриптов автоматизации и работы с данными.',
-      badge: 'none', avatar: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg'
-    },
-    'lua': {
-      name: 'Lua', role: 'Язык программирования', desc: 'Основной язык для создания игр в Roblox Studio.',
-      badge: 'none', avatar: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/lua/lua-original.svg'
-    },
-    'html': {
-      name: 'HTML/CSS', role: 'Языки разметки', desc: 'С их помощью я верстаю сайты, в том числе этот.',
-      badge: 'none', avatar: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg'
-    },
-    'batch': {
-      name: 'Batch', role: 'Скриптовый язык', desc: 'Пишу простые системные скрипты для Windows.',
-      badge: 'none', avatar: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/windows8/windows8-original.svg'
-    },
-    'chatgpt': {
-      name: 'ChatGPT', role: 'Нейросеть', desc: 'Использую для генерации идей и помощи в сложных задачах.',
-      badge: 'none', avatar: 'https://raw.githubusercontent.com/magz1m/magz1m-projects-assets/main/chatgpt-avatar.png'
-    },
-    'claude': {
-      name: 'Claude', role: 'Нейросеть', desc: 'Отлично справляется с работой с большими текстами.',
-      badge: 'none', avatar: 'https://raw.githubusercontent.com/magz1m/magz1m-projects-assets/main/claude-avatar.png'
-    },
-    'gemini': {
-      name: 'Gemini', role: 'Нейросеть', desc: 'Мультимодальный ИИ от Google.',
-      badge: 'none', avatar: 'https://raw.githubusercontent.com/magz1m/magz1m-projects-assets/main/gemini-avatar.png'
-    }
-  };
-
-  function openProfile(profileKey) {
-    const data = profiles[profileKey];
-    if (!data) return;
-
-    Object.values(badges).forEach(b => b.classList.remove('active'));
-    magzQuote.classList.remove('active');
-
-    modalAvatar.src = data.avatar;
-    modalNameText.textContent = data.name;
-    modalRole.textContent = data.role;
-    modalDesc.textContent = data.desc;
-
-    if (data.badge && data.badge !== 'none') {
-      badges[data.badge].classList.add('active');
-    }
-
-    if (data.quote) {
-      magzQuoteText.textContent = `"${data.quote}"`;
-      magzQuote.classList.add('active');
-    }
-
-    profileModal.classList.add('active');
-  }
-
-  function closeProfile() { profileModal.classList.remove('active'); }
-
-  modalClose.addEventListener('click', closeProfile);
-  profileModal.addEventListener('click', (e) => { if (e.target === profileModal) closeProfile(); });
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && profileModal.classList.contains('active')) closeProfile(); });
-
-  document.querySelectorAll('[data-profile]').forEach(el => {
-    el.addEventListener('click', (e) => {
-      e.preventDefault(); 
-      openProfile(el.getAttribute('data-profile'));
-    });
-  });
-
-  // ================= ШУТОЧНАЯ РЕГИСТРАЦИЯ =================
-  const regOverlay = document.getElementById('reg-overlay');
-  const banOverlay = document.getElementById('ban-overlay');
-  const regForm = document.getElementById('reg-form');
-  const regSuccess = document.getElementById('reg-success');
-  const nickInput = document.getElementById('nick-input');
-  const submitBtn = document.getElementById('submit-reg');
-
-  // Открытие окна регистрации
-  document.querySelectorAll('button').forEach(btn => {
-    if (btn.textContent.includes('Регистрация') || btn.textContent.includes('Register')) {
-      btn.addEventListener('click', () => {
-        regForm.style.display = 'block';
-        regSuccess.style.display = 'none';
-        nickInput.value = '';
-        regOverlay.classList.add('active');
-        setTimeout(() => nickInput.focus(), 100);
-      });
-    }
-  });
-
-  // Обработка кнопки "Зарегистрироваться"
-  if (submitBtn) {
-    submitBtn.addEventListener('click', () => {
-      const nick = nickInput.value.trim();
-      if (!nick) return;
-
-      const lowerNick = nick.toLowerCase();
-      const bannedNicks = ['magz1m', 'magzim', 'магзим'];
-
-      if (bannedNicks.includes(lowerNick)) {
-        regOverlay.classList.remove('active');
-        setTimeout(() => {
-          banOverlay.classList.add('active');
-          const banBox = document.querySelector('.ban-box');
-          if (banBox) {
-            banBox.style.animation = 'none';
-            banBox.offsetHeight; 
-            banBox.style.animation = null; 
-          }
-        }, 300);
+      if (!SITE_CLOSED) {
+        document.body.classList.remove('site-is-locked');
+        lockScreen.remove();
+        relockBtn.remove();
       } else {
-        regForm.style.display = 'none';
-        regSuccess.style.display = 'flex';
+        setLockedState(true);
       }
-    });
-  }
 
-  if (nickInput) {
-    nickInput.addEventListener('keypress', (e) => {
-      if (e.key === 'Enter') submitBtn.click();
-    });
-  }
-
-  if (regOverlay) {
-    regOverlay.addEventListener('click', (e) => {
-      if (e.target === regOverlay) regOverlay.classList.remove('active');
-    });
-  }
-  
-  if (banOverlay) {
-    banOverlay.addEventListener('click', (e) => {
-      if (e.target === banOverlay) banOverlay.classList.remove('active');
-    });
-  }
-
-  // ================= SHARE =================
-  window.shareSite = function() {
-    if (navigator.share) {
-      navigator.share({ title: 'magz1m Био', text: 'Космическое био magz1m', url: window.location.href });
-    } else {
-      navigator.clipboard.writeText(window.location.href);
-      alert(currentLang === 'ru' ? 'Ссылка скопирована!' : 'Link copied!');
-    }
-  };
-
-  // ================= STARFIELD =================
-  const sCanvas = document.getElementById('stars');
-  if (sCanvas) {
-    const sCtx = sCanvas.getContext('2d');
-    let W, H, stars = [];
-    function resizeStars() {
-      W = sCanvas.width = window.innerWidth; H = sCanvas.height = window.innerHeight;
-      stars = [];
-      for (let i = 0; i < 150; i++) stars.push({ x: Math.random()*W, y: Math.random()*H, r: Math.random()*1.5, a: Math.random() });
-    }
-    window.addEventListener('resize', resizeStars); resizeStars();
-    function drawStars() {
-      sCtx.clearRect(0, 0, W, H);
-      stars.forEach(s => {
-        s.a += 0.02; sCtx.beginPath(); sCtx.fillStyle = `rgba(255,255,255,${Math.abs(Math.sin(s.a))})`;
-        sCtx.arc(s.x, s.y, s.r, 0, Math.PI*2); sCtx.fill();
+      // 10 кликов по слову "магзим"
+      let clicks = 0;
+      let resetTimer = null;
+      secretWord.addEventListener('click', () => {
+        clicks++;
+        clearTimeout(resetTimer);
+        resetTimer = setTimeout(() => { clicks = 0; }, 3000);
+        if (clicks >= 10) {
+          passBox.style.display = 'flex';
+          requestAnimationFrame(() => passBox.classList.add('visible'));
+          passInput.focus();
+        }
       });
-      requestAnimationFrame(drawStars);
-    }
-    drawStars();
-  }
-});
-</script>
+
+      async function checkPassword() {
+        const val = passInput.value;
+        const msgBuffer = new TextEncoder().encode(val);
+        const hashBuffer = await crypto.subtle.digest('SHA-256', msgBuffer);
+        const hashHex = Array.from(new Uint8Array(hashBuffer)).map(b => b.toString(16).padStart(2, '0')).join('');
+
+        if (hashHex === TARGET_HASH) {
+          clicks = 0;
+          setLockedState(false);
+        } else {
+          passInput.classList.remove('error');
+          void passInput.offsetWidth;
+          passInput.classList.add('error');
+          passInput.value = '';
+        }
+      }
+
+      passBtn.addEventListener('click', checkPassword);
+      passInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') checkPassword();
+      });
+
+      // Кнопка «Закрыть сайт обратно»
+      relockBtn.addEventListener('click', () => {
+        setLockedState(true);
+      });
+
+      // === 2. ЛЁГКИЙ ЗВЁЗДНЫЙ ФОН НА CANVAS (60 FPS на телефонах) ===
+      const canvas = document.getElementById('starfield');
+      const ctx = canvas.getContext('2d');
+      let stars = [];
+      const isMobile = window.innerWidth < 768;
+
+      function initStars() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        const count = isMobile ? 35 : 80;
+        stars = Array.from({ length: count }, () => ({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height,
+          r: Math.random() * 1.4 + 0.4,
+          a: Math.random() * 0.7 + 0.2,
+          s: Math.random() * 0.15 + 0.05
+        }));
+      }
+
+      function drawStars() {
+        if (!document.body.classList.contains('site-is-locked')) {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          ctx.fillStyle = '#c4b5fd';
+          for (let i = 0; i < stars.length; i++) {
+            const st = stars[i];
+            st.y -= st.s;
+            if (st.y < 0) st.y = canvas.height;
+            ctx.globalAlpha = st.a;
+            ctx.beginPath();
+            ctx.arc(st.x, st.y, st.r, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+        requestAnimationFrame(drawStars);
+      }
+
+      initStars();
+      drawStars();
+      window.addEventListener('resize', initStars, { passive: true });
+
+      // === 3. КАСТОМНЫЙ КУРСОР ТОЛЬКО ДЛЯ ПК (без лагов) ===
+      const dot = document.getElementById('cursor-dot');
+      const glow = document.getElementById('cursor-glow');
+      if (window.matchMedia('(hover: hover) and (pointer: fine)').matches && dot && glow) {
+        let mx = -100, my = -100, gx = -100, gy = -100;
+        window.addEventListener('mousemove', (e) => {
+          mx = e.clientX;
+          my = e.clientY;
+        }, { passive: true });
+
+        function renderCursor() {
+          if (!document.body.classList.contains('site-is-locked')) {
+            gx += (mx - gx) * 0.2;
+            gy += (my - gy) * 0.2;
+            dot.style.transform = `translate3d(${mx - 4}px, ${my - 4}px, 0)`;
+            glow.style.transform = `translate3d(${gx - 18}px, ${gy - 18}px, 0)`;
+          }
+          requestAnimationFrame(renderCursor);
+        }
+        renderCursor();
+      }
+
+      // === 4. ВРЕМЯ В ОРЛЕ И ТАЙМЕР ДР ===
+      function updateClocks() {
+        const now = new Date();
+        const orelStr = now.toLocaleTimeString('ru-RU', { timeZone: 'Europe/Moscow', hour: '2-digit', minute: '2-digit' });
+        document.getElementById('orel-time').textContent = orelStr;
+
+        let year = now.getFullYear();
+        let bday = new Date(year, 0, 31, 0, 0, 0);
+        if (now > bday) bday = new Date(year + 1, 0, 31, 0, 0, 0);
+        const diff = bday - now;
+
+        document.getElementById('cd-days').textContent = Math.floor(diff / 86400000);
+        document.getElementById('cd-hours').textContent = Math.floor((diff / 3600000) % 24);
+        document.getElementById('cd-mins').textContent = Math.floor((diff / 60000) % 60);
+        document.getElementById('cd-secs').textContent = Math.floor((diff / 1000) % 60);
+      }
+      updateClocks();
+      setInterval(updateClocks, 1000);
+
+      // === 5. ТЕРМИНАЛ MAGZIMOS ===
+      const termInput = document.getElementById('term-input');
+      const termOutput = document.getElementById('term-output');
+      const inputRow = termInput.parentElement;
+
+      termInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          const cmd = termInput.value.trim().toLowerCase();
+          termInput.value = '';
+          const line = document.createElement('div');
+          line.className = 'term-line';
+          line.innerHTML = `<span class="term-prompt">sys@magz1m:~$</span> ${cmd}`;
+          termOutput.insertBefore(line, inputRow);
+
+          const resp = document.createElement('div');
+          resp.className = 'term-line';
+          if (cmd === 'help') {
+            resp.textContent = 'Доступные команды: help, about, stack, clear';
+          } else if (cmd === 'about') {
+            resp.textContent = 'magz1m — разработчик из Орла (Lua, Python, Web).';
+          } else if (cmd === 'stack') {
+            resp.textContent = 'Python, Lua, HTML/CSS, Batch + DeepSeek AI.';
+          } else if (cmd === 'clear') {
+            Array.from(termOutput.querySelectorAll('.term-line')).forEach(el => el.remove());
+            return;
+          } else if (cmd !== '') {
+            resp.textContent = `Команда '${cmd}' не найдена. Введите help.`;
+          }
+          if (resp.textContent) termOutput.insertBefore(resp, inputRow);
+          termOutput.scrollTop = termOutput.scrollHeight;
+        }
+      });
+
+      // === 6. КНОПКИ ПОДЕЛИТЬСЯ И РЕГИСТРАЦИЯ ===
+      const regModal = document.getElementById('reg-modal');
+      document.getElementById('reg-btn').addEventListener('click', () => regModal.classList.add('active'));
+      document.getElementById('close-modal').addEventListener('click', () => regModal.classList.remove('active'));
+      document.getElementById('share-btn').addEventListener('click', () => {
+        navigator.clipboard?.writeText(window.location.href);
+        const btn = document.getElementById('share-btn');
+        btn.textContent = 'Ссылка скопирована!';
+        setTimeout(() => { btn.textContent = 'Поделиться'; }, 2000);
+      });
+    })();
+  </script>
 </body>
 </html>
